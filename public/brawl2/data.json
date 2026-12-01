@@ -139,12 +139,12 @@
       "slug": "hero-vera-vendetta",
       "archetype": "Dual-card techniques / adaptable duelist",
       "trait": "Techniques",
-      "traitText": "Start with 1 Technique; hold up to 3. After your first damaging attack each round, gain 1. On your attacking reaction, spend 1 to use the active Dual card’s Reaction half. Pay its normal costs and follow its restrictions. Once per attack.",
+      "traitText": "Start with 1 Technique; hold up to 3. After your first damaging attack each round, gain 1. On your reaction turn during either attack in a revealed pair, spend 1 to use your revealed Dual card’s Reaction half. Once per revealed card, including after its attack resolves. Pay its normal costs and follow printed timing restrictions.",
       "ultimate": {
         "name": "Twin Blades",
-        "text": "After using a Technique to play your active card’s Reaction, your attack ignores 1 additional Block. Once per attack; no extra movement."
+        "text": "When you use a Technique before your revealed attack has resolved, that attack ignores 1 additional Block. Keep this bonus through its activation. A Technique after its attack resolves gives no penetration to a later card."
       },
-      "weakness": "Techniques only reuse your active Dual attack’s Reaction half. Its timing, costs and once-per-attack limit still apply.",
+      "weakness": "Techniques need a revealed Dual card and a ready token. Use each revealed card once; attacker-only Reactions still need your own active attack.",
       "combo": "I have an answer—and a sharp follow-up.",
       "core": true,
       "pool": [
@@ -11460,7 +11460,7 @@
     ],
     [
       "Attack cleanup",
-      "If no lethal effect ended the fight, resolve on-hit effects and each delayed per-card effect, then already-active Helga reflection and victory. If still fighting, settle pending Ultimates and attack-end token effects. Discard the finished attack. Clear temporary attack modifiers before the next attack; the defender’s unused Block clears after this enemy attack; the attacker’s prepared Block stays until their next enemy attack or round end. Smasherton no longer pins; his finishing shove resolves after printed attack effects, before delayed penalties and cleanup."
+      "If no lethal effect ended the fight, resolve on-hit effects and each delayed per-card effect, then already-active Helga reflection and victory. If still fighting, settle pending Ultimates and attack-end token effects. Discard the finished attack. Exception: Vera keeps a finished Dual attack face-up until the revealed pair ends, then discards it once. It cannot be redrawn while held. Clear temporary attack modifiers before the next attack; the defender’s unused Block clears after this enemy attack; the attacker’s prepared Block stays until their next enemy attack or round end. Smasherton no longer pins; his finishing shove resolves after printed attack effects, before delayed penalties and cleanup."
     ],
     [
       "Wall slam",
@@ -11497,9 +11497,13 @@
     [
       "Physical Ultimates",
       "Survive at 5 Health or less to unlock Ultimate after the current card finishes; it stays unlocked after healing. Marcus plants a Pavise and Alf a Perch on their current space. These fixtures do not occupy or block a space, cannot be attacked and never move; only their owner benefits. The eight-space arena, normal reactions and printed timing still apply. Franc’s chest holds his ordinary Loot, not extra stock: maximum two held Loot, and the opponent responds after an Emergency Stash purchase before he may play it."
+    ],
+    [
+      "Vera · Technique window",
+      "Spend 1 Technique on your normal reaction turn during either attack of the current revealed pair to use your own revealed Dual card’s Reaction. Once per revealed card, even if its attack has already resolved. Keep that card face-up until the pair ends; it is not in hand, deck or discard until then. Printed role restrictions, costs, Range gates and one-draw-effect limits still apply. An attacker-only Reaction needs Vera’s own active attack. No use during planning, between attacks or during the rival’s reaction turn. Twin Blades adds 1 penetration only to that revealed attack if it has not resolved; never to a later card."
     ]
   ],
-  "version": "brawl2-identity-1",
+  "version": "brawl2-technique-1",
   "builds": [
     {
       "id": "sma-lab-0",
@@ -13636,5 +13640,6 @@
     }
   ],
   "experimentMode": "shove-wall",
-  "identityRevision": 1
+  "identityRevision": 1,
+  "techniqueWindow": "pair"
 }

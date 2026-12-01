@@ -1,0 +1,3 @@
+// Public resource presentation; no combat calculation or hidden information.
+const shield='<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M32 3 59 13v25c0 17-17 29-27 35C22 67 5 55 5 38V13Z"/><path d="M32 10 52 18v20c0 12-11 22-20 28C23 60 12 50 12 38V18Z"/></svg>';
+export function blockIndicator(player){const amount=Number(player.block)||0;if(amount<=0)return '';return `<strong class="fighter-guard" role="img" aria-label="${amount} Block stacked">${shield}<b>${amount}</b><small>BLOCK</small><span class="guard-pips" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<amount?'filled':''}"></i>`).join('')}</span></strong>`;}

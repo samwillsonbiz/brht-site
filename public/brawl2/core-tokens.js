@@ -6,10 +6,10 @@ function spend(g,i,n){const p=g.s.players[i];g.need(p.tokens>=n,'Not enough read
 export function tokenActions(g,i){const s=g.s,p=s.players[i];if(!p||s.phase!=='reaction'||s.turn!==i||s.prompt)return [];
  if(p.hero==='MAR'&&s.active===i)return [...(p.tokens>=1&&!p.pinned&&!s.mods[i].formationAdvanced?[{id:'advance',label:'Advance · 1 Formation',text:'Move up to 1. Once per attack.'}]:[])];
  if(p.hero==='MEI'&&!p.pinned&&p.wind.includes(p.pos)&&p.windStepRound!==s.round)return [{id:'wind-step',label:'Ride the Wind · 1 marker',text:'Consume the Wind beneath you. Move up to 1. Once per round.',cost:0,ops:[{op:'move',n:1}]}];
- if(p.hero==='VER'&&p.tokens>0&&s.active===i&&!s.mods[i].techniqueUsed&&g.def(s.mains[i])?.kind==='Dual'&&g.canPlay(i,s.mains[i],true))return [{id:'technique',label:'Technique · 1 token',text:'Use your active attack’s Reaction half. Pay its normal costs.'}];return [];
+ if(p.hero==='VER'&&g.techniqueWindow(i,s.mains[i])&&g.canPlay(i,s.mains[i],true))return [{id:'technique',label:'Technique · 1 token',text:g.pairTechniqueMode()?'Use your revealed card’s Reaction once this pair, during either attack. Pay its normal costs and follow printed restrictions.':'Use your active attack’s Reaction half. Pay its normal costs.'}];return [];
 }
 export function useToken(g,i,id){const a=tokenActions(g,i).find(a=>a.id===id);g.need(a,'That token action is not available.');const s=g.s,p=s.players[i];if(id==='wind-step'){consumeWind(g,i);p.windStepRound=s.round;g.abilityReaction(i,'Ride the Wind',[{op:'move',n:1}],null,a.text);return;}spend(g,i,1);
- if(id==='technique'){s.mods[i].techniqueUsed=true;g.playReaction(i,s.mains[i],false,true);return;}
+ if(id==='technique'){g.event('techniques');if(s.active!==i){g.event('defensiveTechniques');g.event(s.plans[i][s.reveal]?.spent?'techniqueAfterOwn':'techniqueBeforeOwn');}if(g.pairTechniqueMode())(s.techniqueUsed??=[false,false])[i]=true;s.mods[i].techniqueUsed=true;g.playReaction(i,s.mains[i],false,true);return;}
  s.mods[i].formationAdvanced=true;
  g.abilityReaction(i,'Formation Advance',[{op:'move',n:1}],null,a.text);
 }
@@ -35,7 +35,7 @@ export function handleOp(g,t){const s=g.s,p=s.players[t.i],i=t.i,m=s.mods[i],c=g
   const d=g.def(t.card),hit=s.context.hit;
   if(s.players[1-i].hero==='MAR'&&s.lastResult.hits.some(h=>h.blocked>0))gain(g,1-i);
   
-  if(p.hero==='VER'&&hit&&p.techniqueEarnedRound!==s.round){p.techniqueEarnedRound=s.round;gain(g,i);}
+  if(p.hero==='VER'&&hit&&!(g.data.techniqueEarn==='hero'&&d.category==='Basic')&&p.techniqueEarnedRound!==s.round){p.techniqueEarnedRound=s.round;gain(g,i);}
   if(p.hero==='MEI'&&hit&&!m.windPlaced&&p.windEarnedRound!==s.round)windPlacement(g,i);
   break;}
  default:return false;

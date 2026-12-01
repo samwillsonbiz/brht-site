@@ -4,7 +4,7 @@ export const ULTIMATE_COMPONENTS=Object.freeze({
  ALF:{name:'Eagle’s Perch',art:'assets/ultimate/perch.webp',kind:'fixture',field:'perchSpace',use:'Activate an attack here: Scry 1 and ignore 1 Block. It never follows Alf.'},
  FRA:{name:'Emergency Stash',art:'assets/ultimate/stash.webp',kind:'holder',field:'stashSpace',use:'Holds ordinary Loot, maximum two. Buy for 1 Coin on your reaction turn once per attack; your rival responds before use.'},
  SIB:{name:'Stormhead rack',art:'assets/ultimate/stormhead.webp',kind:'equipment',use:'Commit one ready spear before reactions. Its attack ignores 2 additional Block.'},
- VER:{name:'Twin Blades',art:'assets/ultimate/twin-blades.webp',kind:'equipment',use:'A Technique reuses the active Dual reaction and ignores 1 additional Block.'},
+ VER:{name:'Twin Blades',art:'assets/ultimate/twin-blades.webp',kind:'equipment',use:'Technique reuses the revealed Dual reaction once per pair; add 1 penetration if its attack has not resolved.'},
  SMA:{name:'Spike Wall',art:'assets/arena-pieces/spike-wall.webp',kind:'terrain',use:'Close an empty original end once per fight. A slam against it deals 2 total wall damage.'},
  RAV:{name:'Shadow',art:'assets/hero-raven-madison.webp',kind:'shadow',use:'Once per round, swap places with the black silhouette as your reaction.'},
  SHE:{name:'Flight support',art:'assets/last-stand/SHE.webp',kind:'standee',use:'Your attacks gain +1 maximum Range. Your location and enemy attacks are unchanged.'},

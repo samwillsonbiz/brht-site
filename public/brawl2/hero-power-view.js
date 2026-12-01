@@ -31,8 +31,8 @@ export const HERO_POWER_VIEW={
     "actions": [
       [
         "Technique · 1 token",
-        "Your attacking reaction",
-        "Use the active Dual attack’s Reaction half, paying normal costs and following its restrictions. Once per attack."
+        "Your reaction turn · either attack in the revealed pair",
+        "Use your revealed Dual card’s Reaction half once, even after its attack resolves. Pay normal costs and follow printed restrictions. Discard the held card when the pair ends."
       ]
     ]
   },
