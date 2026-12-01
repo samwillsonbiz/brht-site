@@ -18,11 +18,20 @@ export function preloadHeroAnimations(players=[]){
   cache.set(url,entry);image.src=new URL(url,import.meta.url).href;return entry.ready;
  })));
 }
-export function choreography(hero,style){
- const core={MAR:{...HERO_MOTION.HEL,color:'#e9b978'},SIB:{...HERO_MOTION.SMA,color:'#ffd37a',release:440},VER:{...HERO_MOTION.RAV,color:'#ffe866',release:230},MEI:{...HERO_MOTION.SHE,color:'#88e6ce',release:280}};const p=core[hero]||HERO_MOTION[hero]||HERO_MOTION.SMA;
- const travel=['arrow','stone','arcane'].includes(style)?(p.travel||170):0;
- return {...p,travel,impact:p.release+travel};
+// The four core Heroes have their own physical timing, rather than copying another Hero.
+export const CORE_MOTION=Object.freeze({
+ MAR:{beats:[0,210,430,650],duration:1080,release:430,travel:0,reach:28,back:4,lift:0,size:1.08,color:'#dfc49a',style:'shield'},
+ SIB:{beats:[0,240,500,700],duration:1150,release:500,travel:180,reach:108,back:28,lift:0,size:1.2,color:'#ffcf72',style:'spear'},
+ VER:{beats:[0,65,190,310],duration:640,release:190,travel:0,reach:72,back:5,lift:2,size:1.12,color:'#ffe87b',style:'slash'},
+ MEI:{beats:[0,110,280,470],duration:850,release:280,travel:240,reach:14,back:3,lift:24,size:1.1,color:'#8be9ca',style:'current'}
+});
+export function choreography(hero,style,action=''){
+ const p=CORE_MOTION[hero]||HERO_MOTION[hero]||HERO_MOTION.SMA;
+ const travel=['arrow','volley','stone','arcane','javelin','blood','disc','sand'].includes(style)?(p.travel||170):style==='current'?240:style==='quake'?180:0;
+ const hold=action==='aimed-arrow'?120:action==='fortress-punch'?90:0;
+ return {...p,travel,release:p.release+hold,impact:p.release+hold+travel,duration:Math.max(p.duration,p.release+hold+travel+280)};
 }
+
 export function playHeroPose(actor,hero,lastStand,dir,profile,distance){
  const entry=cache.get(animationAsset(hero,lastStand));
  if(!entry?.loaded)return false; // Keep existing artwork visible if downloading fails.

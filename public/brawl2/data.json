@@ -9,8 +9,8 @@
       "trait": "Formation",
       "traitText": "Start with 0 Formation; hold up to 3. After surviving an enemy attack, gain 1 if your Block prevented strike damage. On your attacking reaction, spend 1 to move up to 1. Once per attack.",
       "ultimate": {
-        "name": "Walking Wall",
-        "text": "Once per enemy attack, after playing a non-Loot card Reaction while defending, move up to 1 in either direction. Token actions do not trigger this."
+        "name": "The Iron Pavise",
+        "text": "Plant your Pavise on your space when Ultimate unlocks. Once per enemy attack, after your first non-Loot card Reaction while defending on that space, gain 1 Block. The Pavise does not block movement or follow you."
       },
       "weakness": "Formation comes from Block actually spent against an attack. Piercing attacks and misses do not generate it.",
       "combo": "Every card can keep me standing.",
@@ -64,7 +64,8 @@
         "L-MAR-08",
         "L-MAR-11"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "pavise"
     },
     {
       "id": "SIB",
@@ -77,7 +78,7 @@
         "name": "Stormhead",
         "text": "Your spear-boosted attacks ignore 2 additional Block. Attacks without a committed spear do not gain this bonus."
       },
-      "weakness": "A committed spear is spent even on a miss. Recover one only with a damaging non-Fury Hero attack that used no spear.",
+      "weakness": "A committed spear is spent even on a miss. Ready 1 at round end; Thunderstrike can ready one through its printed effect.",
       "combo": "One opening. One enormous hit.",
       "core": true,
       "pool": [
@@ -129,7 +130,8 @@
         "L-SIB-10",
         "L-SIB-11"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "stormhead"
     },
     {
       "id": "VER",
@@ -140,7 +142,7 @@
       "traitText": "Start with 1 Technique; hold up to 3. After your first damaging attack each round, gain 1. On your attacking reaction, spend 1 to use the active Dual card’s Reaction half. Pay its normal costs and follow its restrictions. Once per attack.",
       "ultimate": {
         "name": "Twin Blades",
-        "text": "After using a Technique to play your active card’s Reaction, you may move up to 1 before your opponent responds."
+        "text": "After using a Technique to play your active card’s Reaction, your attack ignores 1 additional Block. Once per attack; no extra movement."
       },
       "weakness": "Techniques only reuse your active Dual attack’s Reaction half. Its timing, costs and once-per-attack limit still apply.",
       "combo": "I have an answer—and a sharp follow-up.",
@@ -194,7 +196,8 @@
         "L-VER-10",
         "L-VER-12"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "twin-blades"
     },
     {
       "id": "MEI",
@@ -207,7 +210,7 @@
         "name": "Walk on Air",
         "text": "Once each round, place Wind at your first attack’s activation instead of earning it after a hit. Only one Wind earning per round."
       },
-      "weakness": "Wind extends a move that starts on its space; it never grants a free move. Several attacks cannot hit adjacent rivals.",
+      "weakness": "Ride the Wind consumes a marker beneath you for a separate Move 1, once per round. It never extends another move. Several attacks cannot hit adjacent rivals.",
       "combo": "Your strike finds empty air. Mine reaches you.",
       "core": true,
       "pool": [
@@ -259,7 +262,8 @@
         "L-MEI-10",
         "L-MEI-12"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "cloud"
     },
     {
       "id": "SMA",
@@ -272,7 +276,7 @@
         "name": "Spike Wall",
         "text": "Once per fight, on your reaction turn, close empty original end space 1 or 8 with a Spike Wall. Pushing into it deals 2 total wall damage ignoring Block. Either fighter can be slammed into it. The wall replaces pin."
       },
-      "weakness": "Slow, short-range attacks need movement or pulls. Impact must be saved for a wall slam or spent on Launch.",
+      "weakness": "Short-range attacks need movement or pulls. Impact pushes only after an in-range strike; wall positioning matters.",
       "recommended": {
         "chosen": [
           "T-S01",
@@ -344,7 +348,8 @@
         "L-SMA-10",
         "L-SMA-11"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "wall"
     },
     {
       "id": "ALF",
@@ -354,8 +359,8 @@
       "trait": "Aim",
       "traitText": "Start with 1 Aim; hold up to 2. After your attack deals Health damage at distance 3 or more, gain 1. On your attacking reaction, spend 1 to give your attack +2 maximum Range and ignore 1 additional Block. Once per attack.",
       "ultimate": {
-        "name": "Emergency Spring Boots",
-        "text": "When your attack activates, you may move 1 space before its printed movement. The rival then reacts normally."
+        "name": "Eagle’s Perch",
+        "text": "Place your Perch on your space when Ultimate unlocks. When your attack activates while you are on it, Scry 1 and ignore 1 additional Block this attack. The Perch does not block movement or follow you."
       },
       "weakness": "Several attacks cannot hit adjacent rivals. Aim extends maximum Range; it does not lower minimum Range.",
       "recommended": {
@@ -429,7 +434,8 @@
         "L-ALF-10",
         "L-ALF-12"
       ],
-      "tokenCount": 2
+      "tokenCount": 2,
+      "ultimateComponent": "perch"
     },
     {
       "id": "SHE",
@@ -442,7 +448,7 @@
         "name": "Malpractical Flight",
         "text": "Your attacks gain +1 maximum Range. Your arena position, minimum Range and enemy attacks are unchanged."
       },
-      "weakness": "Health payments can unlock Fury and Last Stand, but leave you easier to finish. Research spent on healing cannot also pay for cards or power Blood Bolt.",
+      "weakness": "Health payments can unlock Fury and Ultimate, but leave you easier to finish. Research spent on healing cannot also pay for cards or power Blood Bolt.",
       "recommended": {
         "chosen": [
           "T-D01",
@@ -514,7 +520,8 @@
         "L-SHE-11",
         "L-SHE-12"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "flight"
     },
     {
       "id": "HEL",
@@ -599,7 +606,8 @@
         "L-HEL-10",
         "L-HEL-12"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "spiked-shield"
     },
     {
       "id": "RAV",
@@ -684,7 +692,8 @@
         "L-RAV-10",
         "L-RAV-12"
       ],
-      "tokenCount": 2
+      "tokenCount": 2,
+      "ultimateComponent": "shadow"
     },
     {
       "id": "FRA",
@@ -769,7 +778,8 @@
         "L-FRA-10",
         "L-FRA-12"
       ],
-      "tokenCount": 3
+      "tokenCount": 3,
+      "ultimateComponent": "stash"
     }
   ],
   "cards": [
@@ -1148,7 +1158,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-slam",
+      "reactionPresentation": "hammer-slam"
     },
     {
       "id": "S02",
@@ -1188,7 +1200,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-sweep",
+      "reactionPresentation": "drag"
     },
     {
       "id": "S03",
@@ -1231,7 +1245,9 @@
         "n": 2,
         "speed": 3
       },
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-charge",
+      "reactionPresentation": "hammer-charge"
     },
     {
       "id": "S04",
@@ -1271,7 +1287,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-slam",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "S05",
@@ -1314,7 +1332,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-charge",
+      "reactionPresentation": "hammer-charge"
     },
     {
       "id": "S06",
@@ -1354,7 +1374,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "drag",
+      "reactionPresentation": "drag"
     },
     {
       "id": "S07",
@@ -1393,7 +1415,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-slam",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "S08",
@@ -1436,7 +1460,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "kick",
+      "reactionPresentation": "kick"
     },
     {
       "id": "S09",
@@ -1475,7 +1501,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-charge",
+      "reactionPresentation": "hammer-slam"
     },
     {
       "id": "S10",
@@ -1516,52 +1544,62 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "hammer-charge",
+      "reactionPresentation": "hammer-charge"
     },
     {
       "id": "FS1",
       "name": "Meteor Smash",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SMA",
       "hero": "Lord Smasherton",
       "speed": 1,
       "ops": [
         {
-          "op": "move",
-          "n": 2
-        },
-        {
           "op": "hit",
-          "n": 8,
+          "n": 7,
           "min": 1,
-          "max": 1
+          "max": 4
         },
         {
           "op": "push",
-          "n": 2,
+          "n": 1,
           "onHit": true
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 2
+        },
+        {
+          "op": "launch",
+          "n": 1
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
-      "attackText": "Move up to 2. Hit for 8 at Range 1. On hit, push the rival up to 2.",
-      "reactionText": "",
-      "text": "Move up to 2. Hit for 8 at Range 1. On hit, push the rival up to 2.",
+      "attackText": "Hit for 7 at Range 1–4. On hit, push the rival up to 1.",
+      "reactionText": "Your attack gets +2 damage. On hit, push the rival up to 1 extra space.",
+      "text": "Hit for 7 at Range 1–4. On hit, push the rival up to 1. OR Your attack gets +2 damage. On hit, push the rival up to 1 extra space.",
       "art": "assets/hero-atlas-SMA.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Hit for 7 at Range 1–4. On hit, push the rival up to 1. OR Your attack gets +2 damage. On hit, push the rival up to 1 extra space.",
+      "presentation": "ground-quake",
+      "reactionPresentation": "hammer-slam"
     },
     {
       "id": "FS2",
       "name": "Demolition Derby",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SMA",
       "hero": "Lord Smasherton",
       "speed": 4,
@@ -1582,25 +1620,40 @@
           "inRange": true
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "pull",
+          "n": 2
+        },
+        {
+          "op": "shred",
+          "n": 2
+        }
+      ],
       "side": "either",
-      "reactionRange": null,
+      "reactionRange": [
+        1,
+        4
+      ],
       "attackText": "Move up to 3. Hit for 5 at Range 1. If the strike was in range, push the rival up to 3.",
-      "reactionText": "",
-      "text": "Move up to 3. Hit for 5 at Range 1. If the strike was in range, push the rival up to 3.",
+      "reactionText": "At Range 1–4: pull the rival up to 2. Remove up to 2 rival Block.",
+      "text": "Move up to 3. Hit for 5 at Range 1. If the strike was in range, push the rival up to 3. OR At Range 1–4: pull the rival up to 2. Remove up to 2 rival Block.",
       "art": "assets/hero-atlas-SMA.webp",
       "artIndex": 2,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Move up to 3. Hit for 5 at Range 1. If the strike was in range, push the rival up to 3. OR At Range 1–4: pull the rival up to 2. Remove up to 2 rival Block.",
+      "presentation": "hammer-charge",
+      "reactionPresentation": "drag"
     },
     {
       "id": "FS3",
       "name": "The Last Word",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SMA",
       "hero": "Lord Smasherton",
       "speed": 1,
@@ -1613,19 +1666,31 @@
           "pierce": true
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "block",
+          "n": 2
+        },
+        {
+          "op": "ignore",
+          "n": 3
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "attackText": "Hit for 9 at Range 1, ignoring all Block.",
-      "reactionText": "",
-      "text": "Hit for 9 at Range 1, ignoring all Block.",
+      "reactionText": "Gain 2 Block. Your attack ignores 3 additional Block.",
+      "text": "Hit for 9 at Range 1, ignoring all Block. OR Gain 2 Block. Your attack ignores 3 additional Block.",
       "art": "assets/hero-atlas-SMA.webp",
       "artIndex": 0,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Hit for 9 at Range 1, ignoring all Block. OR Gain 2 Block. Your attack ignores 3 additional Block.",
+      "presentation": "hammer-slam",
+      "reactionPresentation": "hammer-slam"
     },
     {
       "id": "A01",
@@ -1655,7 +1720,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "aimed-arrow",
+      "reactionPresentation": "aimed-arrow"
     },
     {
       "id": "A02",
@@ -1690,7 +1757,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "quick-arrow",
+      "reactionPresentation": "vault-arrow"
     },
     {
       "id": "A03",
@@ -1733,7 +1802,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "vault-arrow",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "A04",
@@ -1769,7 +1840,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "piercing-arrow",
+      "reactionPresentation": "piercing-arrow"
     },
     {
       "id": "A05",
@@ -1811,7 +1884,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "vault-arrow",
+      "reactionPresentation": "vault-arrow"
     },
     {
       "id": "A06",
@@ -1846,7 +1921,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "trick-arrow",
+      "reactionPresentation": "trick-arrow"
     },
     {
       "id": "A07",
@@ -1895,7 +1972,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "pin-arrow",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "A08",
@@ -1942,7 +2021,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "prepared-arrow",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "A09",
@@ -1989,7 +2070,9 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "prepare",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "A10",
@@ -2038,13 +2121,15 @@
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "presentation": "prepare",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "FA1",
       "name": "Skybound Volley",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "ALF",
       "hero": "Alf Featherbottom",
       "speed": 4,
@@ -2064,25 +2149,37 @@
           "max": 6
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "scry",
+          "n": 2
+        },
+        {
+          "op": "draw",
+          "n": 1
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "attackText": "Move up to 2. Scry 2. Hit for 6 at Range 2–6.",
-      "reactionText": "",
-      "text": "Move up to 2. Scry 2. Hit for 6 at Range 2–6.",
+      "reactionText": "Scry 2. Draw 1. One draw effect per attack.",
+      "text": "Move up to 2. Scry 2. Hit for 6 at Range 2–6. OR Scry 2. Draw 1. One draw effect per attack.",
       "art": "assets/hero-atlas-ALF.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Move up to 2. Scry 2. Hit for 6 at Range 2–6. OR Scry 2. Draw 1. One draw effect per attack.",
+      "presentation": "volley",
+      "reactionPresentation": "prepare"
     },
     {
       "id": "FA2",
       "name": "Impossible Shot",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "ALF",
       "hero": "Alf Featherbottom",
       "speed": 2,
@@ -2095,25 +2192,36 @@
           "pierce": true
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "forecast"
+        },
+        {
+          "op": "ignore",
+          "n": 1
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "attackText": "Hit for 7 at Range 2–7, ignoring all Block.",
-      "reactionText": "",
-      "text": "Hit for 7 at Range 2–7, ignoring all Block.",
+      "reactionText": "Reveal then bottom your top card. Attack-capable: +2 damage, ignore 3 Block. Otherwise: minimum Range 1, +2 maximum Range, ignore 1 Block.",
+      "text": "Hit for 7 at Range 2–7, ignoring all Block. OR Reveal then bottom your top card. Attack-capable: +2 damage, ignore 3 Block. Otherwise: minimum Range 1, +2 maximum Range, ignore 1 Block.",
       "art": "assets/hero-atlas-ALF.webp",
       "artIndex": 0,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Hit for 7 at Range 2–7, ignoring all Block. OR Reveal then bottom your top card. Attack-capable: +2 damage, ignore 3 Block. Otherwise: minimum Range 1, +2 maximum Range, ignore 1 Block.",
+      "presentation": "piercing-arrow",
+      "reactionPresentation": "prepared-arrow"
     },
     {
       "id": "FA3",
       "name": "Escape Plan",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "ALF",
       "hero": "Alf Featherbottom",
       "speed": 6,
@@ -2129,19 +2237,32 @@
           "max": 4
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "move",
+          "n": 2
+        },
+        {
+          "op": "minimum",
+          "n": 1,
+          "attackingOnly": true
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "attackText": "Move up to 3. Hit for 4 at Range 1–4.",
-      "reactionText": "",
-      "text": "Move up to 3. Hit for 4 at Range 1–4.",
+      "reactionText": "Move up to 2. During your attack, its minimum Range becomes 1.",
+      "text": "Move up to 3. Hit for 4 at Range 1–4. OR Move up to 2. During your attack, its minimum Range becomes 1.",
       "art": "assets/hero-atlas-ALF.webp",
       "artIndex": 2,
       "artCols": 3,
       "artRows": 3,
       "cost": null,
       "reveal": null,
-      "slow": 0
+      "slow": 0,
+      "purpose": "Move up to 3. Hit for 4 at Range 1–4. OR Move up to 2. During your attack, its minimum Range becomes 1.",
+      "presentation": "vault-arrow",
+      "reactionPresentation": "vault-arrow"
     },
     {
       "id": "D01",
@@ -2178,7 +2299,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "injection",
+      "reactionPresentation": "injection"
     },
     {
       "id": "D02",
@@ -2222,7 +2345,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "blood-bolt",
+      "reactionPresentation": "injection"
     },
     {
       "id": "D03",
@@ -2263,7 +2388,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "transfusion",
+      "reactionPresentation": "treatment"
     },
     {
       "id": "D04",
@@ -2307,7 +2434,9 @@
         "speed": 4
       },
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "injection",
+      "reactionPresentation": "medical-dash"
     },
     {
       "id": "D05",
@@ -2347,7 +2476,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "medical-dash",
+      "reactionPresentation": "medical-dash"
     },
     {
       "id": "D06",
@@ -2388,7 +2519,9 @@
       "reveal": null,
       "slow": 0,
       "reactionRange": null,
-      "discardCost": true
+      "discardCost": true,
+      "presentation": "transfusion",
+      "reactionPresentation": "transfusion"
     },
     {
       "id": "D07",
@@ -2433,7 +2566,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "diagnosis",
+      "reactionPresentation": "diagnosis"
     },
     {
       "id": "D08",
@@ -2472,7 +2607,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "blood-bolt",
+      "reactionPresentation": "treatment"
     },
     {
       "id": "D09",
@@ -2517,7 +2654,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "research",
+      "reactionPresentation": "research"
     },
     {
       "id": "D10",
@@ -2559,13 +2698,15 @@
       "artRows": 3,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "treatment",
+      "reactionPresentation": "treatment"
     },
     {
       "id": "FD1",
       "name": "Miracle Malpractice",
       "speed": 3,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -2584,27 +2725,39 @@
         }
       ],
       "attackText": "Heal 3. Move up to 1. Hit for 4 at Range 1–2.",
-      "reactionText": "",
+      "reactionText": "Heal 2. Gain 1 Block.",
       "artId": "T-FD",
       "heroId": "SHE",
       "hero": "Dr. Shealer",
-      "text": "Heal 3. Move up to 1. Hit for 4 at Range 1–2.",
+      "text": "Heal 3. Move up to 1. Hit for 4 at Range 1–2. OR Heal 2. Gain 1 Block.",
       "side": "either",
       "art": "assets/hero-atlas-SHE.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "heal",
+          "n": 2
+        },
+        {
+          "op": "block",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Heal 3. Move up to 1. Hit for 4 at Range 1–2. OR Heal 2. Gain 1 Block.",
+      "presentation": "transfusion",
+      "reactionPresentation": "treatment"
     },
     {
       "id": "FD2",
       "name": "Do No Harm?",
       "speed": 3,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -2621,27 +2774,38 @@
         }
       ],
       "attackText": "Before reactions, you may pay 3 Health for +5 damage. Hit for 5 at Range 1–3.",
-      "reactionText": "",
+      "reactionText": "Pay 2 Health. Your attack gets +3 damage.",
       "artId": "T-D02",
       "heroId": "SHE",
       "hero": "Dr. Shealer",
-      "text": "Before reactions, you may pay 3 Health for +5 damage. Hit for 5 at Range 1–3.",
-      "side": "either",
+      "text": "Before reactions, you may pay 3 Health for +5 damage. Hit for 5 at Range 1–3. OR Pay 2 Health. Your attack gets +3 damage.",
+      "side": "attacker",
       "art": "assets/hero-atlas-SHE.webp",
       "artIndex": 1,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
-      "cost": null,
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 3
+        }
+      ],
+      "cost": {
+        "resource": "hp",
+        "n": 2
+      },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Before reactions, you may pay 3 Health for +5 damage. Hit for 5 at Range 1–3. OR Pay 2 Health. Your attack gets +3 damage.",
+      "presentation": "injection",
+      "reactionPresentation": "injection"
     },
     {
       "id": "FD3",
       "name": "Borrowed Time",
       "speed": 1,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -2657,21 +2821,33 @@
         }
       ],
       "attackText": "Hit for 6 at Range 1–2. On hit, heal 4.",
-      "reactionText": "",
+      "reactionText": "Heal 2. Draw 1. One draw effect per attack.",
       "artId": "T-D03",
       "heroId": "SHE",
       "hero": "Dr. Shealer",
-      "text": "Hit for 6 at Range 1–2. On hit, heal 4.",
+      "text": "Hit for 6 at Range 1–2. On hit, heal 4. OR Heal 2. Draw 1. One draw effect per attack.",
       "side": "either",
       "art": "assets/hero-atlas-SHE.webp",
       "artIndex": 2,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "heal",
+          "n": 2
+        },
+        {
+          "op": "draw",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Hit for 6 at Range 1–2. On hit, heal 4. OR Heal 2. Draw 1. One draw effect per attack.",
+      "presentation": "transfusion",
+      "reactionPresentation": "transfusion"
     },
     {
       "id": "H01",
@@ -2708,7 +2884,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "fortress-punch",
+      "reactionPresentation": "fortress-punch"
     },
     {
       "id": "H02",
@@ -2748,7 +2926,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-bash",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "H03",
@@ -2796,7 +2976,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-charge",
+      "reactionPresentation": "shield-charge"
     },
     {
       "id": "H04",
@@ -2838,7 +3020,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-throw",
+      "reactionPresentation": "fortress-punch"
     },
     {
       "id": "H05",
@@ -2882,7 +3066,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-charge",
+      "reactionPresentation": "shield-charge"
     },
     {
       "id": "H06",
@@ -2925,7 +3111,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "H07",
@@ -2962,7 +3150,9 @@
       "reveal": null,
       "slow": 0,
       "reactionRange": null,
-      "discardCost": true
+      "discardCost": true,
+      "presentation": "shield-brace",
+      "reactionPresentation": "repair"
     },
     {
       "id": "H08",
@@ -3005,7 +3195,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-brace",
+      "reactionPresentation": "coin-strike"
     },
     {
       "id": "H09",
@@ -3047,7 +3239,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "H10",
@@ -3089,13 +3283,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "repair",
+      "reactionPresentation": "repair"
     },
     {
       "id": "FH1",
       "name": "Unbreakable Express",
       "speed": 2,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3119,27 +3315,42 @@
         }
       ],
       "attackText": "Gain 4 Block. Move up to 2. Hit for 4 at Range 1. On hit, push the rival up to 2.",
-      "reactionText": "",
+      "reactionText": "At Range 1–2: gain 2 Block, then push the rival up to 1.",
       "artId": "T-FH",
       "heroId": "HEL",
       "hero": "Helga Stonewall",
-      "text": "Gain 4 Block. Move up to 2. Hit for 4 at Range 1. On hit, push the rival up to 2.",
+      "text": "Gain 4 Block. Move up to 2. Hit for 4 at Range 1. On hit, push the rival up to 2. OR At Range 1–2: gain 2 Block, then push the rival up to 1.",
       "side": "either",
       "art": "assets/hero-atlas-HEL.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "block",
+          "n": 2
+        },
+        {
+          "op": "push",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": [
+        1,
+        2
+      ],
+      "purpose": "Gain 4 Block. Move up to 2. Hit for 4 at Range 1. On hit, push the rival up to 2. OR At Range 1–2: gain 2 Block, then push the rival up to 1.",
+      "presentation": "shield-charge",
+      "reactionPresentation": "shield-bash"
     },
     {
       "id": "FH2",
       "name": "Living Fortress",
       "speed": 1,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3160,27 +3371,38 @@
         }
       ],
       "attackText": "Gain 6 Block. At strike, you may spend 5 Block for +6 damage. Hit for 4 at Range 1–2.",
-      "reactionText": "",
+      "reactionText": "Pay 2 Block. Your attack gets +4 damage.",
       "artId": "T-H02",
       "heroId": "HEL",
       "hero": "Helga Stonewall",
-      "text": "Gain 6 Block. At strike, you may spend 5 Block for +6 damage. Hit for 4 at Range 1–2.",
-      "side": "either",
+      "text": "Gain 6 Block. At strike, you may spend 5 Block for +6 damage. Hit for 4 at Range 1–2. OR Pay 2 Block. Your attack gets +4 damage.",
+      "side": "attacker",
       "art": "assets/hero-atlas-HEL.webp",
       "artIndex": 1,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
-      "cost": null,
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 4
+        }
+      ],
+      "cost": {
+        "resource": "block",
+        "n": 2
+      },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Gain 6 Block. At strike, you may spend 5 Block for +6 damage. Hit for 4 at Range 1–2. OR Pay 2 Block. Your attack gets +4 damage.",
+      "presentation": "fortress-punch",
+      "reactionPresentation": "fortress-punch"
     },
     {
       "id": "FH3",
       "name": "Flying Fortress",
       "speed": 5,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3195,21 +3417,33 @@
         }
       ],
       "attackText": "Move up to 2. Hit for 5 at Range 1–3.",
-      "reactionText": "",
+      "reactionText": "Your attack gets +2 maximum Range and +1 damage.",
       "artId": "T-H04",
       "heroId": "HEL",
       "hero": "Helga Stonewall",
-      "text": "Move up to 2. Hit for 5 at Range 1–3.",
-      "side": "either",
+      "text": "Move up to 2. Hit for 5 at Range 1–3. OR Your attack gets +2 maximum Range and +1 damage.",
+      "side": "attacker",
       "art": "assets/hero-atlas-HEL.webp",
       "artIndex": 3,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "reach",
+          "n": 2
+        },
+        {
+          "op": "boost",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Move up to 2. Hit for 5 at Range 1–3. OR Your attack gets +2 maximum Range and +1 damage.",
+      "presentation": "shield-throw",
+      "reactionPresentation": "shield-throw"
     },
     {
       "id": "R01",
@@ -3241,7 +3475,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "knife-cut",
+      "reactionPresentation": "knife-cut"
     },
     {
       "id": "R02",
@@ -3285,7 +3521,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "theft",
+      "reactionPresentation": "shadow-step"
     },
     {
       "id": "R03",
@@ -3321,7 +3559,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "knife-throw",
+      "reactionPresentation": "shadow-step"
     },
     {
       "id": "R04",
@@ -3361,7 +3601,9 @@
       "cost": null,
       "reveal": null,
       "slow": 3,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "tripwire",
+      "reactionPresentation": "tripwire"
     },
     {
       "id": "R05",
@@ -3404,7 +3646,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "crosscut",
+      "reactionPresentation": "crosscut"
     },
     {
       "id": "R06",
@@ -3444,7 +3688,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "smoke",
+      "reactionPresentation": "smoke"
     },
     {
       "id": "R07",
@@ -3489,7 +3735,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "theft",
+      "reactionPresentation": "theft"
     },
     {
       "id": "R08",
@@ -3530,7 +3778,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "disarm",
+      "reactionPresentation": "shadow-step"
     },
     {
       "id": "R09",
@@ -3567,7 +3817,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "shadow-step",
+      "reactionPresentation": "shadow-step"
     },
     {
       "id": "R10",
@@ -3609,13 +3861,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "poison",
+      "reactionPresentation": "poison"
     },
     {
       "id": "FR1",
       "name": "Now You See Me",
       "speed": 5,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3635,27 +3889,42 @@
         }
       ],
       "attackText": "Move up to 3. Hit for 4 at Range 1–2. On hit, steal up to 1 Coin.",
-      "reactionText": "",
+      "reactionText": "At Range 1–2: steal up to 1 Coin, then move up to 1.",
       "artId": "T-FR",
       "heroId": "RAV",
       "hero": "Raven Madison",
-      "text": "Move up to 3. Hit for 4 at Range 1–2. On hit, steal up to 1 Coin.",
+      "text": "Move up to 3. Hit for 4 at Range 1–2. On hit, steal up to 1 Coin. OR At Range 1–2: steal up to 1 Coin, then move up to 1.",
       "side": "either",
       "art": "assets/hero-atlas-RAV.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "steal",
+          "n": 1
+        },
+        {
+          "op": "move",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": [
+        1,
+        2
+      ],
+      "purpose": "Move up to 3. Hit for 4 at Range 1–2. On hit, steal up to 1 Coin. OR At Range 1–2: steal up to 1 Coin, then move up to 1.",
+      "presentation": "shadow-step",
+      "reactionPresentation": "theft"
     },
     {
       "id": "FR2",
       "name": "Nothing Personal",
       "speed": 3,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3672,27 +3941,35 @@
         }
       ],
       "attackText": "Hit for 6 at Range 1–2, ignoring 3 Block. On hit, the rival chooses and discards 1 card from their remaining hand.",
-      "reactionText": "",
+      "reactionText": "The rival chooses and discards 1 card from their remaining hand.",
       "artId": "T-R02",
       "heroId": "RAV",
       "hero": "Raven Madison",
-      "text": "Hit for 6 at Range 1–2, ignoring 3 Block. On hit, the rival chooses and discards 1 card from their remaining hand.",
-      "side": "either",
+      "text": "Hit for 6 at Range 1–2, ignoring 3 Block. On hit, the rival chooses and discards 1 card from their remaining hand. OR The rival chooses and discards 1 card from their remaining hand.",
+      "side": "attacker",
       "art": "assets/hero-atlas-RAV.webp",
       "artIndex": 1,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "disrupt",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Hit for 6 at Range 1–2, ignoring 3 Block. On hit, the rival chooses and discards 1 card from their remaining hand. OR The rival chooses and discards 1 card from their remaining hand.",
+      "presentation": "disarm",
+      "reactionPresentation": "disarm"
     },
     {
       "id": "FR3",
       "name": "Exit Wound",
       "speed": 6,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -3712,21 +3989,33 @@
         }
       ],
       "attackText": "Move up to 2. Hit for 4 at Range 1–2. On hit, move up to 2.",
-      "reactionText": "",
+      "reactionText": "Move up to 1. Gain 2 Block.",
       "artId": "T-R08",
       "heroId": "RAV",
       "hero": "Raven Madison",
-      "text": "Move up to 2. Hit for 4 at Range 1–2. On hit, move up to 2.",
+      "text": "Move up to 2. Hit for 4 at Range 1–2. On hit, move up to 2. OR Move up to 1. Gain 2 Block.",
       "side": "either",
       "art": "assets/hero-atlas-RAV.webp",
       "artIndex": 7,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "move",
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 2
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Move up to 2. Hit for 4 at Range 1–2. On hit, move up to 2. OR Move up to 1. Gain 2 Block.",
+      "presentation": "crosscut",
+      "reactionPresentation": "smoke"
     },
     {
       "id": "P01",
@@ -3763,7 +4052,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "coin-strike",
+      "reactionPresentation": "coin-strike"
     },
     {
       "id": "P02",
@@ -3812,7 +4103,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "belly-flop",
+      "reactionPresentation": "belly-flop"
     },
     {
       "id": "P03",
@@ -3852,7 +4145,9 @@
         "speed": 4
       },
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "coin-strike",
+      "reactionPresentation": "belly-flop"
     },
     {
       "id": "P04",
@@ -3894,7 +4189,9 @@
       "reveal": null,
       "slow": 0,
       "reactionRange": null,
-      "discardCost": true
+      "discardCost": true,
+      "presentation": "theft",
+      "reactionPresentation": "theft"
     },
     {
       "id": "P05",
@@ -3915,26 +4212,34 @@
         }
       ],
       "attackText": "Move up to 1. Hit for 2 at Range 1.",
-      "reactionText": "Move up to 2.",
+      "reactionText": "Move up to 1. Gain 1 Coin.",
       "artId": "T-P05",
       "reactionOps": [
         {
           "op": "move",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "coin",
+          "n": 1
         }
       ],
       "side": "either",
       "heroId": "FRA",
       "hero": "Friar Franc",
-      "text": "Move up to 1. Hit for 2 at Range 1. OR Move up to 2.",
-      "art": "assets/hero-atlas-FRA.webp",
-      "artIndex": 4,
-      "artCols": 3,
-      "artRows": 3,
+      "text": "Move up to 1. Hit for 2 at Range 1. OR Move up to 1. Gain 1 Coin.",
+      "art": "assets/identity-cards/P05.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "belly-flop",
+      "reactionPresentation": "coin-strike",
+      "purpose": "Move up to 1. Hit for 2 at Range 1. OR Move up to 1. Gain 1 Coin.",
+      "artRatio": 1.7777777777777777
     },
     {
       "id": "P06",
@@ -3973,7 +4278,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "prayer",
+      "reactionPresentation": "prayer"
     },
     {
       "id": "P07",
@@ -4013,7 +4320,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "coin-strike",
+      "reactionPresentation": "coin-strike"
     },
     {
       "id": "P08",
@@ -4055,7 +4364,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "coin-strike",
+      "reactionPresentation": "read"
     },
     {
       "id": "P09",
@@ -4092,7 +4403,9 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "refund",
+      "reactionPresentation": "refund"
     },
     {
       "id": "P10",
@@ -4129,13 +4442,15 @@
       },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "presentation": "prayer",
+      "reactionPresentation": "prayer"
     },
     {
       "id": "FP1",
       "name": "Divine Intervention",
       "speed": 3,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -4155,27 +4470,39 @@
         }
       ],
       "attackText": "Move up to 1. Hit for 5 at Range 1–2. On hit, gain 2 Coins.",
-      "reactionText": "",
+      "reactionText": "Gain 1 Coin and 1 Block.",
       "artId": "T-FP",
       "heroId": "FRA",
       "hero": "Friar Franc",
-      "text": "Move up to 1. Hit for 5 at Range 1–2. On hit, gain 2 Coins.",
+      "text": "Move up to 1. Hit for 5 at Range 1–2. On hit, gain 2 Coins. OR Gain 1 Coin and 1 Block.",
       "side": "either",
       "art": "assets/hero-atlas-FRA.webp",
       "artIndex": 8,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "coin",
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Move up to 1. Hit for 5 at Range 1–2. On hit, gain 2 Coins. OR Gain 1 Coin and 1 Block.",
+      "presentation": "coin-strike",
+      "reactionPresentation": "coin-strike"
     },
     {
       "id": "FP2",
       "name": "The House Always Wins",
       "speed": 2,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -4192,27 +4519,38 @@
         }
       ],
       "attackText": "At strike, you may spend 3 Coins for +6 damage. Hit for 4 at Range 1–3.",
-      "reactionText": "",
+      "reactionText": "Pay 1 Coin. Your attack gets +3 damage.",
       "artId": "T-P03",
       "heroId": "FRA",
       "hero": "Friar Franc",
-      "text": "At strike, you may spend 3 Coins for +6 damage. Hit for 4 at Range 1–3.",
-      "side": "either",
+      "text": "At strike, you may spend 3 Coins for +6 damage. Hit for 4 at Range 1–3. OR Pay 1 Coin. Your attack gets +3 damage.",
+      "side": "attacker",
       "art": "assets/hero-atlas-FRA.webp",
       "artIndex": 2,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
-      "cost": null,
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 3
+        }
+      ],
+      "cost": {
+        "resource": "coins",
+        "n": 1
+      },
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "At strike, you may spend 3 Coins for +6 damage. Hit for 4 at Range 1–3. OR Pay 1 Coin. Your attack gets +3 damage.",
+      "presentation": "coin-strike",
+      "reactionPresentation": "coin-strike"
     },
     {
       "id": "FP3",
       "name": "Blessed Brawl",
       "speed": 4,
-      "kind": "Attack",
+      "kind": "Dual",
       "category": "Special",
       "ops": [
         {
@@ -4231,21 +4569,32 @@
         }
       ],
       "attackText": "Move up to 2. Draw 2 (one draw effect per attack). Hit for 4 at Range 1.",
-      "reactionText": "",
+      "reactionText": "Return a Basic Reaction you played this exchange from discard to hand. Gain 1 Profit.",
       "artId": "T-P02",
       "heroId": "FRA",
       "hero": "Friar Franc",
-      "text": "Move up to 2. Draw 2 (one draw effect per attack). Hit for 4 at Range 1.",
+      "text": "Move up to 2. Draw 2 (one draw effect per attack). Hit for 4 at Range 1. OR Return a Basic Reaction you played this exchange from discard to hand. Gain 1 Profit.",
       "side": "either",
       "art": "assets/hero-atlas-FRA.webp",
       "artIndex": 1,
       "artCols": 3,
       "artRows": 3,
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "recover"
+        },
+        {
+          "op": "profitGain",
+          "n": 1
+        }
+      ],
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "reactionRange": null
+      "reactionRange": null,
+      "purpose": "Move up to 2. Draw 2 (one draw effect per attack). Hit for 4 at Range 1. OR Return a Basic Reaction you played this exchange from discard to hand. Gain 1 Profit.",
+      "presentation": "prayer",
+      "reactionPresentation": "refund"
     },
     {
       "id": "M01",
@@ -4278,7 +4627,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-break",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "M02",
@@ -4323,7 +4674,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-march",
+      "reactionPresentation": "shield-march"
     },
     {
       "id": "M03",
@@ -4360,7 +4713,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "thrust",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "M04",
@@ -4402,7 +4757,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sand",
+      "reactionPresentation": "sand"
     },
     {
       "id": "M05",
@@ -4443,7 +4800,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-march"
     },
     {
       "id": "M06",
@@ -4488,7 +4847,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-bash",
+      "reactionPresentation": "shield-bash"
     },
     {
       "id": "M07",
@@ -4530,7 +4891,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "M08",
@@ -4570,7 +4933,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "M09",
@@ -4604,7 +4969,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "M10",
@@ -4638,13 +5005,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "shield-march",
+      "reactionPresentation": "shield-march"
     },
     {
       "id": "FM1",
       "name": "Unbroken",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MAR",
       "hero": "Marcus Ironheart",
       "speed": 2,
@@ -4661,13 +5030,22 @@
           "onHit": true
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "block",
+          "n": 3
+        },
+        {
+          "op": "heal",
+          "n": 1
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 4 at Range 1–2. On hit: heal 2.",
-      "reactionText": "",
-      "text": "Hit for 4 at Range 1–2. On hit: heal 2.",
+      "reactionText": "Gain 3 Block. Heal 1.",
+      "text": "Hit for 4 at Range 1–2. On hit: heal 2. OR Gain 3 Block. Heal 1.",
       "art": "assets/core-cards-v1/FM1.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -4675,13 +5053,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 4 at Range 1–2. On hit: heal 2. OR Gain 3 Block. Heal 1.",
+      "presentation": "shield-brace",
+      "reactionPresentation": "shield-brace"
     },
     {
       "id": "FM2",
       "name": "Arena Champion",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MAR",
       "hero": "Marcus Ironheart",
       "speed": 3,
@@ -4697,13 +5078,22 @@
           "max": 1
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "move",
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 2
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 5 at Range 1. Activate: move up to 2.",
-      "reactionText": "",
-      "text": "Hit for 5 at Range 1. Activate: move up to 2.",
+      "reactionText": "Move up to 1. Gain 2 Block.",
+      "text": "Hit for 5 at Range 1. Activate: move up to 2. OR Move up to 1. Gain 2 Block.",
       "art": "assets/core-cards-v1/FM2.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -4711,13 +5101,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 5 at Range 1. Activate: move up to 2. OR Move up to 1. Gain 2 Block.",
+      "presentation": "shield-march",
+      "reactionPresentation": "shield-march"
     },
     {
       "id": "FM3",
       "name": "Last Man Standing",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MAR",
       "hero": "Marcus Ironheart",
       "speed": 1,
@@ -4734,13 +5127,22 @@
           "onHit": true
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "formation",
+          "n": 1
+        },
+        {
+          "op": "ignore",
+          "n": 2
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 6 at Range 1. On hit: gain 2 Formation.",
-      "reactionText": "",
-      "text": "Hit for 6 at Range 1. On hit: gain 2 Formation.",
+      "reactionText": "Gain 1 Formation. Your attack ignores 2 additional Block.",
+      "text": "Hit for 6 at Range 1. On hit: gain 2 Formation. OR Gain 1 Formation. Your attack ignores 2 additional Block.",
       "art": "assets/core-cards-v1/FM3.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -4748,7 +5150,10 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 6 at Range 1. On hit: gain 2 Formation. OR Gain 1 Formation. Your attack ignores 2 additional Block.",
+      "presentation": "shield-break",
+      "reactionPresentation": "shield-break"
     },
     {
       "id": "Z01",
@@ -4785,7 +5190,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-thrust"
     },
     {
       "id": "Z02",
@@ -4826,7 +5233,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-thrust"
     },
     {
       "id": "Z03",
@@ -4864,7 +5273,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-hook",
+      "reactionPresentation": "spear-hook"
     },
     {
       "id": "Z04",
@@ -4901,7 +5312,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-cast",
+      "reactionPresentation": "spear-cast"
     },
     {
       "id": "Z05",
@@ -4925,24 +5338,30 @@
       ],
       "reactionOps": [
         {
-          "op": "move",
+          "op": "pull",
           "n": 2
         }
       ],
       "side": "either",
-      "reactionRange": null,
+      "reactionRange": [
+        1,
+        3
+      ],
       "discardCost": false,
       "attackText": "Hit for 3 at Range 1. Activate: move up to 2.",
-      "reactionText": "Move up to 2.",
-      "text": "Hit for 3 at Range 1. Activate: move up to 2. OR Move up to 2.",
-      "art": "assets/core-cards-v1/Z05.webp",
+      "reactionText": "At Range 1–3: pull the rival up to 2.",
+      "text": "Hit for 3 at Range 1. Activate: move up to 2. OR At Range 1–3: pull the rival up to 2.",
+      "art": "assets/identity-cards/Z05.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7777777777777777,
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-hook",
+      "purpose": "Hit for 3 at Range 1. Activate: move up to 2. OR At Range 1–3: pull the rival up to 2."
     },
     {
       "id": "Z06",
@@ -4988,7 +5407,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-sweep",
+      "reactionPresentation": "spear-brace"
     },
     {
       "id": "Z07",
@@ -5028,7 +5449,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-hook",
+      "reactionPresentation": "spear-hook"
     },
     {
       "id": "Z08",
@@ -5068,7 +5491,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-brace",
+      "reactionPresentation": "spear-brace"
     },
     {
       "id": "Z09",
@@ -5098,7 +5523,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-thrust"
     },
     {
       "id": "Z10",
@@ -5127,13 +5554,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "spear-hook",
+      "reactionPresentation": "spear-hook"
     },
     {
       "id": "FZ1",
       "name": "Break the Horizon",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SIB",
       "hero": "Sibu Stormspear",
       "speed": 1,
@@ -5145,13 +5574,18 @@
           "max": 1
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 3
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 9 at Range 1.",
-      "reactionText": "",
-      "text": "Hit for 9 at Range 1.",
+      "reactionText": "Your attack gets +3 damage.",
+      "text": "Hit for 9 at Range 1. OR Your attack gets +3 damage.",
       "art": "assets/core-cards-v1/FZ1.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5159,13 +5593,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 9 at Range 1. OR Your attack gets +3 damage.",
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-thrust"
     },
     {
       "id": "FZ2",
       "name": "Storm Hunt",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SIB",
       "hero": "Sibu Stormspear",
       "speed": 4,
@@ -5181,13 +5618,25 @@
           "max": 2
         }
       ],
-      "reactionOps": null,
-      "side": "either",
-      "reactionRange": null,
+      "reactionOps": [
+        {
+          "op": "pull",
+          "n": 2
+        },
+        {
+          "op": "ignore",
+          "n": 1
+        }
+      ],
+      "side": "attacker",
+      "reactionRange": [
+        1,
+        4
+      ],
       "discardCost": false,
       "attackText": "Hit for 6 at Range 1–2. Activate: move up to 2.",
-      "reactionText": "",
-      "text": "Hit for 6 at Range 1–2. Activate: move up to 2.",
+      "reactionText": "At Range 1–4: pull the rival up to 2. Your attack ignores 1 additional Block.",
+      "text": "Hit for 6 at Range 1–2. Activate: move up to 2. OR At Range 1–4: pull the rival up to 2. Your attack ignores 1 additional Block.",
       "art": "assets/core-cards-v1/FZ2.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5195,13 +5644,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 6 at Range 1–2. Activate: move up to 2. OR At Range 1–4: pull the rival up to 2. Your attack ignores 1 additional Block.",
+      "presentation": "spear-thrust",
+      "reactionPresentation": "spear-hook"
     },
     {
       "id": "FZ3",
       "name": "The Spear Answers",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "SIB",
       "hero": "Sibu Stormspear",
       "speed": 2,
@@ -5214,13 +5666,22 @@
           "ignore": 2
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "reach",
+          "n": 1
+        },
+        {
+          "op": "ignore",
+          "n": 3
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 7 at Range 2–3. Ignore 2 Block.",
-      "reactionText": "",
-      "text": "Hit for 7 at Range 2–3. Ignore 2 Block.",
+      "reactionText": "Your attack gets +1 maximum Range and ignores 3 additional Block.",
+      "text": "Hit for 7 at Range 2–3. Ignore 2 Block. OR Your attack gets +1 maximum Range and ignores 3 additional Block.",
       "art": "assets/core-cards-v1/FZ3.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5228,7 +5689,10 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 7 at Range 2–3. Ignore 2 Block. OR Your attack gets +1 maximum Range and ignores 3 additional Block.",
+      "presentation": "spear-cast",
+      "reactionPresentation": "spear-cast"
     },
     {
       "id": "V01",
@@ -5261,7 +5725,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "precision-cut",
+      "reactionPresentation": "precision-cut"
     },
     {
       "id": "V02",
@@ -5298,7 +5764,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "draw-cut",
+      "reactionPresentation": "draw-cut"
     },
     {
       "id": "V03",
@@ -5339,7 +5807,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "dash-cut",
+      "reactionPresentation": "dash-cut"
     },
     {
       "id": "V04",
@@ -5377,7 +5847,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "precision-cut",
+      "reactionPresentation": "precision-cut"
     },
     {
       "id": "V05",
@@ -5414,7 +5886,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "parry",
+      "reactionPresentation": "parry"
     },
     {
       "id": "V06",
@@ -5455,7 +5929,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "parry",
+      "reactionPresentation": "parry"
     },
     {
       "id": "V07",
@@ -5497,7 +5973,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "precision-cut",
+      "reactionPresentation": "precision-cut"
     },
     {
       "id": "V08",
@@ -5534,7 +6012,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "precision-cut",
+      "reactionPresentation": "precision-cut"
     },
     {
       "id": "V09",
@@ -5568,7 +6048,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "read",
+      "reactionPresentation": "read"
     },
     {
       "id": "V10",
@@ -5602,13 +6084,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "parry",
+      "reactionPresentation": "parry"
     },
     {
       "id": "FV1",
       "name": "One Clean Finish",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "VER",
       "hero": "Vera Vendetta",
       "speed": 3,
@@ -5621,13 +6105,22 @@
           "ignore": 2
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "boost",
+          "n": 1
+        },
+        {
+          "op": "ignore",
+          "n": 3
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 8 at Range 1–1. Ignore 2 Block.",
-      "reactionText": "",
-      "text": "Hit for 8 at Range 1–1. Ignore 2 Block.",
+      "reactionText": "Your attack gets +1 damage and ignores 3 additional Block.",
+      "text": "Hit for 8 at Range 1–1. Ignore 2 Block. OR Your attack gets +1 damage and ignores 3 additional Block.",
       "art": "assets/core-cards-v1/FV1.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5635,13 +6128,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 8 at Range 1–1. Ignore 2 Block. OR Your attack gets +1 damage and ignores 3 additional Block.",
+      "presentation": "precision-cut",
+      "reactionPresentation": "precision-cut"
     },
     {
       "id": "FV2",
       "name": "Steel in Motion",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "VER",
       "hero": "Vera Vendetta",
       "speed": 5,
@@ -5657,13 +6153,22 @@
           "max": 2
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "shred",
+          "n": 2
+        },
+        {
+          "op": "block",
+          "n": 2
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 5 at Range 1–2. Activate: move up to 2.",
-      "reactionText": "",
-      "text": "Hit for 5 at Range 1–2. Activate: move up to 2.",
+      "reactionText": "Remove up to 2 rival Block. Gain 2 Block.",
+      "text": "Hit for 5 at Range 1–2. Activate: move up to 2. OR Remove up to 2 rival Block. Gain 2 Block.",
       "art": "assets/core-cards-v1/FV2.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5671,13 +6176,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 5 at Range 1–2. Activate: move up to 2. OR Remove up to 2 rival Block. Gain 2 Block.",
+      "presentation": "dash-cut",
+      "reactionPresentation": "parry"
     },
     {
       "id": "FV3",
       "name": "The Long Fight",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "VER",
       "hero": "Vera Vendetta",
       "speed": 3,
@@ -5694,13 +6202,22 @@
           "onHit": true
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "scry",
+          "n": 2
+        },
+        {
+          "op": "draw",
+          "n": 1
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 5 at Range 1–2. On hit: draw 2.",
-      "reactionText": "",
-      "text": "Hit for 5 at Range 1–2. On hit: draw 2.",
+      "reactionText": "Scry 2. Draw 1. One draw effect per attack.",
+      "text": "Hit for 5 at Range 1–2. On hit: draw 2. OR Scry 2. Draw 1. One draw effect per attack.",
       "art": "assets/core-cards-v1/FV3.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5708,7 +6225,10 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 5 at Range 1–2. On hit: draw 2. OR Scry 2. Draw 1. One draw effect per attack.",
+      "presentation": "precision-cut",
+      "reactionPresentation": "read"
     },
     {
       "id": "W01",
@@ -5744,7 +6264,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "sword-current"
     },
     {
       "id": "W02",
@@ -5785,7 +6307,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "wind-step"
     },
     {
       "id": "W03",
@@ -5822,7 +6346,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "sword-current"
     },
     {
       "id": "W04",
@@ -5846,24 +6372,34 @@
       ],
       "reactionOps": [
         {
-          "op": "move",
+          "op": "block",
           "n": 2
+        },
+        {
+          "op": "push",
+          "n": 1
         }
       ],
       "side": "either",
-      "reactionRange": null,
+      "reactionRange": [
+        1,
+        2
+      ],
       "discardCost": false,
       "attackText": "Hit for 3 at Range 1–2. Activate: move up to 2.",
-      "reactionText": "Move up to 2.",
-      "text": "Hit for 3 at Range 1–2. Activate: move up to 2. OR Move up to 2.",
-      "art": "assets/core-cards-v1/W04.webp",
+      "reactionText": "At Range 1–2: gain 2 Block, then push the rival up to 1.",
+      "text": "Hit for 3 at Range 1–2. Activate: move up to 2. OR At Range 1–2: gain 2 Block, then push the rival up to 1.",
+      "art": "assets/identity-cards/W04.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7777777777777777,
+      "presentation": "aerial-cut",
+      "reactionPresentation": "wind-reversal",
+      "purpose": "Hit for 3 at Range 1–2. Activate: move up to 2. OR At Range 1–2: gain 2 Block, then push the rival up to 1."
     },
     {
       "id": "W05",
@@ -5901,7 +6437,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "sword-current"
     },
     {
       "id": "W06",
@@ -5943,7 +6481,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "wind-step"
     },
     {
       "id": "W07",
@@ -5988,7 +6528,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "wind-reversal",
+      "reactionPresentation": "wind-reversal"
     },
     {
       "id": "W08",
@@ -6030,7 +6572,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "sword-current",
+      "reactionPresentation": "sword-current"
     },
     {
       "id": "W09",
@@ -6064,7 +6608,9 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "wind-step",
+      "reactionPresentation": "wind-step"
     },
     {
       "id": "W10",
@@ -6101,13 +6647,15 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "presentation": "wind-reversal",
+      "reactionPresentation": "wind-reversal"
     },
     {
       "id": "FW1",
       "name": "Across the Sky",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MEI",
       "hero": "Mei Windwalker",
       "speed": 5,
@@ -6123,13 +6671,22 @@
           "max": 5
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "move",
+          "n": 2
+        },
+        {
+          "op": "block",
+          "n": 1
+        }
+      ],
       "side": "either",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 5 at Range 2–5. Activate: move up to 3.",
-      "reactionText": "",
-      "text": "Hit for 5 at Range 2–5. Activate: move up to 3.",
+      "reactionText": "Move up to 2. Gain 1 Block.",
+      "text": "Hit for 5 at Range 2–5. Activate: move up to 3. OR Move up to 2. Gain 1 Block.",
       "art": "assets/core-cards-v1/FW1.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6137,13 +6694,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 5 at Range 2–5. Activate: move up to 3. OR Move up to 2. Gain 1 Block.",
+      "presentation": "aerial-cut",
+      "reactionPresentation": "wind-step"
     },
     {
       "id": "FW2",
       "name": "Distant Thunder",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MEI",
       "hero": "Mei Windwalker",
       "speed": 2,
@@ -6156,13 +6716,22 @@
           "ignore": 1
         }
       ],
-      "reactionOps": null,
-      "side": "either",
+      "reactionOps": [
+        {
+          "op": "reach",
+          "n": 2
+        },
+        {
+          "op": "windCard",
+          "effect": "windDamage"
+        }
+      ],
+      "side": "attacker",
       "reactionRange": null,
       "discardCost": false,
       "attackText": "Hit for 8 at Range 3–6. Ignore 1 Block.",
-      "reactionText": "",
-      "text": "Hit for 8 at Range 3–6. Ignore 1 Block.",
+      "reactionText": "Your attack gets +2 maximum Range. You may consume Wind beneath you for +2 damage.",
+      "text": "Hit for 8 at Range 3–6. Ignore 1 Block. OR Your attack gets +2 maximum Range. You may consume Wind beneath you for +2 damage.",
       "art": "assets/core-cards-v1/FW2.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6170,13 +6739,16 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 8 at Range 3–6. Ignore 1 Block. OR Your attack gets +2 maximum Range. You may consume Wind beneath you for +2 damage.",
+      "presentation": "sword-current",
+      "reactionPresentation": "sword-current"
     },
     {
       "id": "FW3",
       "name": "A Thousand Petals",
       "category": "Special",
-      "kind": "Attack",
+      "kind": "Dual",
       "heroId": "MEI",
       "hero": "Mei Windwalker",
       "speed": 4,
@@ -6193,13 +6765,25 @@
           "onHit": true
         }
       ],
-      "reactionOps": null,
+      "reactionOps": [
+        {
+          "op": "push",
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 2
+        }
+      ],
       "side": "either",
-      "reactionRange": null,
+      "reactionRange": [
+        1,
+        3
+      ],
       "discardCost": false,
       "attackText": "Hit for 5 at Range 1–4. On hit: move up to 2.",
-      "reactionText": "",
-      "text": "Hit for 5 at Range 1–4. On hit: move up to 2.",
+      "reactionText": "At Range 1–3: push the rival up to 1. Gain 2 Block.",
+      "text": "Hit for 5 at Range 1–4. On hit: move up to 2. OR At Range 1–3: push the rival up to 1. Gain 2 Block.",
       "art": "assets/core-cards-v1/FW3.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6207,7 +6791,10 @@
       "cost": null,
       "reveal": null,
       "slow": 0,
-      "artRatio": 1.7768331562167907
+      "artRatio": 1.7768331562167907,
+      "purpose": "Hit for 5 at Range 1–4. On hit: move up to 2. OR At Range 1–3: push the rival up to 1. Gain 2 Block.",
+      "presentation": "wind-reversal",
+      "reactionPresentation": "wind-reversal"
     },
     {
       "id": "L-MAR-01",
@@ -10844,8 +11431,8 @@
       "Reduce the rival to 0 Health. A lethal effect immediately resolves any pending already-active Helga reflection, then victory. Skip all remaining effects, including on-hit healing, Exploding Present self-loss and rewards. Lethal Loot also ends immediately. Simultaneous knockouts draw. At round 10 cleanup both lose 2 Health, then one more per later round, capped at 18."
     ],
     [
-      "Fury & Last Stand",
-      "Health damage and Health payments both count. The first time you survive at 10 Health or less, add your chosen Fury to hand; commit it in a future round. At 5 Health or less, finish the triggering card; if alive, activate Last Stand permanently. Healing does not remove either unlock. A lethal hit unlocks neither. Already-active Helga reflection resolves before victory."
+      "Fury & Ultimate",
+      "Health damage and Health payments both count. The first time you survive at 10 Health or less, add your chosen Fury to hand; use its Reaction on a legal turn or commit its Attack in a future round. At 5 Health or less, finish the triggering card; if alive, activate Ultimate permanently. Healing does not remove either unlock. A lethal hit unlocks neither. Already-active Helga reflection resolves before victory."
     ],
     [
       "Coins",
@@ -10865,7 +11452,7 @@
     ],
     [
       "Hero tokens",
-      "Tokens replace the old passive abilities. They work from the start and persist between rounds. Follow the Hero board for earning and spending. A token reaction passes priority like a card. Activation choices happen before printed movement. Fury and Last Stand do not spend tokens."
+      "Tokens replace the old passive abilities. They work from the start and persist between rounds. Follow the Hero board for earning and spending. A token reaction passes priority like a card. Activation choices happen before printed movement. Fury and Ultimate do not spend tokens."
     ],
     [
       "Hit & modifiers",
@@ -10873,7 +11460,7 @@
     ],
     [
       "Attack cleanup",
-      "If no lethal effect ended the fight, resolve on-hit effects and each delayed per-card effect, then already-active Helga reflection and victory. If still fighting, settle pending Last Stands and attack-end token effects. Discard the finished attack. Clear temporary attack modifiers before the next attack; the defender’s unused Block clears after this enemy attack; the attacker’s prepared Block stays until their next enemy attack or round end. Smasherton no longer pins; his finishing shove resolves after printed attack effects, before delayed penalties and cleanup."
+      "If no lethal effect ended the fight, resolve on-hit effects and each delayed per-card effect, then already-active Helga reflection and victory. If still fighting, settle pending Ultimates and attack-end token effects. Discard the finished attack. Clear temporary attack modifiers before the next attack; the defender’s unused Block clears after this enemy attack; the attacker’s prepared Block stays until their next enemy attack or round end. Smasherton no longer pins; his finishing shove resolves after printed attack effects, before delayed penalties and cleanup."
     ],
     [
       "Wall slam",
@@ -10893,7 +11480,7 @@
     ],
     [
       "Linear Hero powers",
-      "Each Hero has one default earning rule and one main token spend. Printed cards may offer other earning/spending effects. Sibu readies 1 spear at round end and commits one for +1 damage. Mei earns Wind beneath herself after her first damaging attack each round; at Last Stand she earns it at her first attack’s activation instead. Wind is a separate Move 1 reaction, once per round, and never extends a printed move. Research draws are only printed card effects."
+      "Each Hero has one default earning rule and one main token spend. Printed cards may offer other earning/spending effects. Sibu readies 1 spear at round end and commits one for +1 damage. Mei earns Wind beneath herself after her first damaging attack each round; at Ultimate she earns it at her first attack’s activation instead. Wind is a separate Move 1 reaction, once per round, and never extends a printed move. Research draws are only printed card effects."
     ],
     [
       "Spike Wall",
@@ -10902,9 +11489,17 @@
     [
       "Open movement and reactions",
       "All Move distances are up to, in either direction. Stay, move partly or cross the rival without sharing a space. Keep printed timing: activation and on-hit moves remain in those windows. Push and pull still move the rival relative to you. Block/resource/utility reactions with Either Turn timing may be played on your reaction turn during either player’s attack. An attack-modifying reaction still needs your active attack; no attack bonuses are banked."
+    ],
+    [
+      "Fury · choose a face",
+      "Choose one of your Hero’s three Fury cards before the fight. The first time you survive at 10 Health or less, add it to your hand. Play its Attack or Reaction face, spending the whole card. Once committed as an Attack it cannot react from hand. Vera may use a Technique on its Reaction face, paying all printed costs. Fury never earns automatic Basic-attack Coins. After use it enters your normal discard pile."
+    ],
+    [
+      "Physical Ultimates",
+      "Survive at 5 Health or less to unlock Ultimate after the current card finishes; it stays unlocked after healing. Marcus plants a Pavise and Alf a Perch on their current space. These fixtures do not occupy or block a space, cannot be attacked and never move; only their owner benefits. The eight-space arena, normal reactions and printed timing still apply. Franc’s chest holds his ordinary Loot, not extra stock: maximum two held Loot, and the opponent responds after an Emergency Stash purchase before he may play it."
     ]
   ],
-  "version": "brawl2-melee-1",
+  "version": "brawl2-identity-1",
   "builds": [
     {
       "id": "sma-lab-0",
@@ -13040,5 +13635,6 @@
       "weakness": "Trades peak melee damage for reach and movement. Avoid spending every answer on the first attack."
     }
   ],
-  "experimentMode": "shove-wall"
+  "experimentMode": "shove-wall",
+  "identityRevision": 1
 }
