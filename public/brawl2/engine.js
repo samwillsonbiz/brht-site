@@ -1,7 +1,7 @@
 import * as legacy from './legacy-tokens.js';
 import {CORE,initTokens,tokenActions,useToken,activation,handleOp,windMove,chooseToken} from './core-tokens.js';
 import {choosePlan,chooseReaction,choosePrompt} from './reaction-ai.js';
-export const VERSION='brawl2-technique-1';
+export const VERSION='brawl2-technique-2';
 export const PRE_TOKEN_VERSION='brawl2-core-1';
 export const LEGACY_VERSION='brawl2-market-1';
 export const LOOT_COST=2;
@@ -25,7 +25,7 @@ export class Brawl2 {
   this.s.edge=this.rand()<.5?0:1;this.s.events={};
   this.s.lootDeck=this.shuffle(this.s.players.flatMap(p=>p.lootLoadout));this.refillMarket();
  }
- static restore(data,s){if(s?.version!==VERSION)throw Error('Vera’s Technique timing has changed. Start a new fight; your saved fighting decks are kept.');const g=Object.create(Brawl2.prototype);g.data=data;g.s=copy(s);return g;}
+ static restore(data,s){if(s?.version!==VERSION)throw Error('Vera’s starting Techniques have changed. Start a new fight; your saved fighting decks are kept.');const g=Object.create(Brawl2.prototype);g.data=data;g.s=copy(s);return g;}
  static validLoadout(a,n,allowed){return Array.isArray(a)&&a.length===n&&a.every(id=>typeof id==='string'&&allowed.includes(id)&&a.filter(x=>x===id).length<=2);}
  static validLoot(data,id,loot){const h=data.heroes.find(h=>h.id===id);return !!h&&Array.isArray(loot)&&loot.length===6&&new Set(loot).size===6&&loot.every(id=>h.lootPool.includes(id));}
  static validDeck(data,id,deck){const h=data.heroes.find(h=>h.id===id);return !!h&&Brawl2.validLoadout(deck,24,h.pool);}

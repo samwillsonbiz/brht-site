@@ -25,7 +25,7 @@ export const HERO_POWER_VIEW={
     ]
   },
   "VER": {
-    "start": 1,
+    "start": 0,
     "cap": 3,
     "gain": "After your first damaging attack each round, gain 1 Technique.",
     "actions": [
