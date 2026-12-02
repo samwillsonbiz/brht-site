@@ -25,19 +25,4 @@ export function compactText(text,heroId){return (text||'')
  .replace(/ Common (?:movement|defense|recovery) staple\./g,'')
  .replace(/Hero token/g,({PIR:'Guile',NIN:'Flow',BRU:'Grit',MAG:'Arcana'})[heroId]||'Hero token')
  .trim();}
-const LOOT_COPY={
- 'PIR-L09':'Return 1 Basic Reaction played this attack from discard to hand.',
- 'NIN-L05':'Ignore 1 Block. After the attack: Move 1.',
- 'NIN-L09':'Repeat your most recent Basic/Special Reaction Move this attack (max 2). Scry 1.',
- 'NIN-L10':'+1 damage, or +2 if you crossed the rival this attack.',
- 'NIN-L11':'Move 1. Gain 1 Hero token.',
- 'NIN-L12':'Gain 1 Block. After the attack: Move 1.',
- 'BRU-L03':'Spend 1–2 Block: +1 damage per Block spent.',
- 'BRU-L10':'Range 1–2: On hit, Push 2, or add 2 to an existing Push.',
- 'BRU-L11':'Gain 1 Block. After the attack: if the strike hurt you, gain 1 Hero token.',
- 'MAG-L05':'Remove 1 rival Block. The rival cannot gain Block this attack.',
- 'MAG-L09':'Scry 3. You may discard 1 card to draw 1.',
- 'MAG-L11':'Move 1. After the attack: Move 1.',
- 'MAG-L12':'Gain 2 Block. Reduce the enemy’s damage bonus by 1.'
-};
-export function reactionSummary(card){return LOOT_COPY[card.id]||compactText(card.reactionText,card.kind==='Loot'?null:card.heroId);}
+export function reactionSummary(card){return compactText(card.reactionText,card.kind==='Loot'?null:card.heroId);}
