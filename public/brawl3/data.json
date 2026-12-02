@@ -99,9 +99,9 @@
         "PIR-L01",
         "PIR-L02",
         "PIR-L03",
-        "PIR-L06",
-        "PIR-L08",
-        "PIR-L09"
+        "PIR-L04",
+        "PIR-L07",
+        "PIR-L08"
       ],
       "tokenCount": 3,
       "startTokens": 1
@@ -201,11 +201,11 @@
       ],
       "defaultLoot": [
         "NIN-L01",
-        "NIN-L02",
         "NIN-L03",
-        "NIN-L06",
+        "NIN-L07",
         "NIN-L08",
-        "NIN-L09"
+        "NIN-L10",
+        "NIN-L11"
       ],
       "tokenCount": 3,
       "startTokens": 1
@@ -306,10 +306,10 @@
       "defaultLoot": [
         "BRU-L01",
         "BRU-L02",
-        "BRU-L03",
-        "BRU-L06",
+        "BRU-L07",
         "BRU-L08",
-        "BRU-L09"
+        "BRU-L09",
+        "BRU-L10"
       ],
       "tokenCount": 3,
       "startTokens": 1
@@ -410,10 +410,10 @@
       "defaultLoot": [
         "MAG-L01",
         "MAG-L02",
-        "MAG-L03",
-        "MAG-L06",
+        "MAG-L04",
+        "MAG-L07",
         "MAG-L08",
-        "MAG-L09"
+        "MAG-L12"
       ],
       "tokenCount": 3,
       "startTokens": 2
@@ -467,7 +467,7 @@
       "heroId": "PIR",
       "hero": "Captain Mara Blackwake",
       "lootHero": null,
-      "speed": 4,
+      "speed": 5,
       "ops": [
         {
           "op": "move",
@@ -661,12 +661,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         2
       ],
       "attackText": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
-      "text": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
+      "reactionText": "Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
+      "text": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -1125,14 +1125,14 @@
       "reactionOps": [
         {
           "op": "move",
-          "n": 1
+          "n": 2
         }
       ],
-      "side": "either",
+      "side": "attacker",
       "reactionRange": null,
       "attackText": "Move up to 2. Hit for 2 at Range 1.",
-      "reactionText": "Either player's attack. Move up to 1.",
-      "text": "Move up to 2. Hit for 2 at Range 1. OR Either player's attack. Move up to 1.",
+      "reactionText": "Your attack only. Move up to 2.",
+      "text": "Move up to 2. Hit for 2 at Range 1. OR Your attack only. Move up to 2.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -1294,14 +1294,14 @@
           "max": 1
         },
         {
-          "op": "pull",
+          "op": "push",
           "n": 1,
           "onHit": true
         }
       ],
       "reactionOps": [
         {
-          "op": "pull",
+          "op": "push",
           "n": 1
         }
       ],
@@ -1310,9 +1310,9 @@
         1,
         1
       ],
-      "attackText": "Move up to 1. Hit for 2 at Range 1. On hit, pull the rival up to 1.",
-      "reactionText": "Either player's attack. Requires rival at Range 1. Pull the rival up to 1.",
-      "text": "Move up to 1. Hit for 2 at Range 1. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 1. Pull the rival up to 1.",
+      "attackText": "Move up to 1. Hit for 2 at Range 1. On hit, push the rival up to 1.",
+      "reactionText": "Either player's attack. Requires rival at Range 1. Push the rival up to 1.",
+      "text": "Move up to 1. Hit for 2 at Range 1. On hit, push the rival up to 1. OR Either player's attack. Requires rival at Range 1. Push the rival up to 1.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -1780,13 +1780,17 @@
         {
           "op": "move",
           "n": 1
+        },
+        {
+          "op": "ignore",
+          "n": 1
         }
       ],
-      "side": "either",
+      "side": "attacker",
       "reactionRange": null,
       "attackText": "Move up to 2. Hit for 3 at Range 1.",
-      "reactionText": "Either player's attack. Move up to 1.",
-      "text": "Move up to 2. Hit for 3 at Range 1. OR Either player's attack. Move up to 1.",
+      "reactionText": "Your attack only. Move up to 1. Ignore 1 Block.",
+      "text": "Move up to 2. Hit for 3 at Range 1. OR Your attack only. Move up to 1. Ignore 1 Block.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -1953,12 +1957,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         2
       ],
       "attackText": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
-      "text": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
+      "reactionText": "Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
+      "text": "Hit for 2 at Range 1\u20132. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -2418,13 +2422,17 @@
         {
           "op": "move",
           "n": 1
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "side": "either",
       "reactionRange": null,
       "attackText": "Move up to 1. Hit for 2 at Range 1\u20132.",
-      "reactionText": "Either player's attack. Move up to 1.",
-      "text": "Move up to 1. Hit for 2 at Range 1\u20132. OR Either player's attack. Move up to 1.",
+      "reactionText": "Either player's attack. Move up to 1. Scry 1.",
+      "text": "Move up to 1. Hit for 2 at Range 1\u20132. OR Either player's attack. Move up to 1. Scry 1.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -2595,12 +2603,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         2
       ],
       "attackText": "Hit for 3 at Range 2\u20133. On hit, pull the rival up to 1.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
-      "text": "Hit for 3 at Range 2\u20133. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 1-2. Pull the rival up to 1.",
+      "reactionText": "Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
+      "text": "Hit for 3 at Range 2\u20133. On hit, pull the rival up to 1. OR Either player's attack. Requires rival at Range 2. Pull the rival up to 1.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -3162,12 +3170,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         2
       ],
       "attackText": "Move up to 1. Hit for 3 at Range 1\u20132. On hit, pull the rival up to 2.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-2. Pull the rival up to 2.",
-      "text": "Move up to 1. Hit for 3 at Range 1\u20132. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 1-2. Pull the rival up to 2.",
+      "reactionText": "Either player's attack. Requires rival at Range 2. Pull the rival up to 2.",
+      "text": "Move up to 1. Hit for 3 at Range 1\u20132. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 2. Pull the rival up to 2.",
       "art": "assets/card-art-v1/pir-specials-fury.webp",
       "artIndex": 3,
       "artCols": 3,
@@ -4220,12 +4228,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         2
       ],
       "attackText": "Move up to 1. Hit for 4 at Range 1\u20132. On hit, pull the rival up to 2.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-2. Pull the rival up to 2.",
-      "text": "Move up to 1. Hit for 4 at Range 1\u20132. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 1-2. Pull the rival up to 2.",
+      "reactionText": "Either player's attack. Requires rival at Range 2. Pull the rival up to 2.",
+      "text": "Move up to 1. Hit for 4 at Range 1\u20132. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 2. Pull the rival up to 2.",
       "art": "assets/card-art-v1/bru-specials-fury.webp",
       "artIndex": 1,
       "artCols": 3,
@@ -4838,12 +4846,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "Hit for 4 at Range 2\u20134. On hit, pull the rival up to 2.",
-      "reactionText": "Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
-      "text": "Hit for 4 at Range 2\u20134. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
+      "reactionText": "Either player's attack. Requires rival at Range 2\u20133. Pull the rival up to 2.",
+      "text": "Hit for 4 at Range 2\u20134. On hit, pull the rival up to 2. OR Either player's attack. Requires rival at Range 2\u20133. Pull the rival up to 2.",
       "art": "assets/card-art-v1/mag-specials-fury.webp",
       "artIndex": 2,
       "artCols": 3,
@@ -5043,7 +5051,7 @@
       "speed": 3,
       "ops": [
         {
-          "op": "b3snare"
+          "op": "b3snareFlexible"
         },
         {
           "op": "hit",
@@ -5054,14 +5062,24 @@
       ],
       "reactionOps": [
         {
-          "op": "b3snare"
+          "op": "b3snareFlexible",
+          "fallback": [
+            {
+              "op": "block",
+              "n": 1
+            },
+            {
+              "op": "scry",
+              "n": 1
+            }
+          ]
         }
       ],
       "side": "attacker",
       "reactionRange": null,
-      "attackText": "Set Snare (normal placement limit). Hit for 2 at Range 1\u20133.",
-      "reactionText": "Your attack only. Set Snare (normal placement limit).",
-      "text": "Set Snare (normal placement limit). Hit for 2 at Range 1\u20133. OR Your attack only. Set Snare (normal placement limit).",
+      "attackText": "Set or reposition your Snare. Hit for 2 at Range 1\u20133.",
+      "reactionText": "Your attack only. Set or reposition your Snare. If neither is legal, gain 1 Block and Scry 1.",
+      "text": "Set or reposition your Snare. Hit for 2 at Range 1\u20133. OR Your attack only. Set or reposition your Snare. If neither is legal, gain 1 Block and Scry 1.",
       "art": "assets/card-art-v1/mag-specials-fury.webp",
       "artIndex": 7,
       "artCols": 3,
@@ -5786,6 +5804,10 @@
       "speed": 2,
       "ops": [
         {
+          "op": "move",
+          "n": 1
+        },
+        {
           "op": "hit",
           "n": 6,
           "min": 2,
@@ -5804,9 +5826,9 @@
       ],
       "side": "defender",
       "reactionRange": null,
-      "attackText": "Hit for 6 at Range 2\u20134.",
+      "attackText": "Move up to 1. Hit for 6 at Range 2\u20134.",
       "reactionText": "Enemy attack only. Gain 4 Block. Draw 1.",
-      "text": "Hit for 6 at Range 2\u20134. OR Enemy attack only. Gain 4 Block. Draw 1.",
+      "text": "Move up to 1. Hit for 6 at Range 2\u20134. OR Enemy attack only. Gain 4 Block. Draw 1.",
       "art": "assets/card-art-v1/mag-specials-fury.webp",
       "artIndex": 13,
       "artCols": 3,
@@ -5834,7 +5856,7 @@
           "n": 1
         },
         {
-          "op": "b3snare"
+          "op": "b3snareFlexible"
         },
         {
           "op": "hit",
@@ -5855,9 +5877,9 @@
       ],
       "side": "defender",
       "reactionRange": null,
-      "attackText": "Move up to 1. Set Snare (normal placement limit). Hit for 4 at Range 1\u20133.",
+      "attackText": "Move up to 1. Set or reposition your Snare. Hit for 4 at Range 1\u20133.",
       "reactionText": "Enemy attack only. Move up to 2. Heal 2.",
-      "text": "Move up to 1. Set Snare (normal placement limit). Hit for 4 at Range 1\u20133. OR Enemy attack only. Move up to 2. Heal 2.",
+      "text": "Move up to 1. Set or reposition your Snare. Hit for 4 at Range 1\u20133. OR Enemy attack only. Move up to 2. Heal 2.",
       "art": "assets/card-art-v1/mag-specials-fury.webp",
       "artIndex": 14,
       "artCols": 3,
@@ -5894,8 +5916,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Move up to 2.",
-      "text": " OR Either player's attack. Move up to 2.",
+      "reactionText": "Move up to 2. Common movement staple.",
+      "text": "Move up to 2. Common movement staple.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5919,23 +5941,31 @@
       "ops": [
         {
           "op": "pull",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "move",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "pull",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "move",
+          "n": 1
         }
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "",
-      "reactionText": "Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
-      "text": " OR Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
+      "reactionText": "At Range 2\u20133: pull the rival up to 1, then Move up to 1.",
+      "text": "At Range 2\u20133: pull the rival up to 1, then Move up to 1.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5959,20 +5989,28 @@
       "ops": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "coin",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "coin",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 damage.",
-      "text": " OR Your attack only. Your active attack gets +2 damage.",
+      "reactionText": "Your active attack gets +1 damage. Gain 1 Coin.",
+      "text": "Your active attack gets +1 damage. Gain 1 Coin.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -5995,27 +6033,37 @@
       "speed": 0,
       "ops": [
         {
-          "op": "reach",
-          "n": 2
+          "op": "minimum",
+          "n": 1
         },
         {
-          "op": "minimum"
+          "op": "reach",
+          "n": 1
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
-          "op": "reach",
-          "n": 2
+          "op": "minimum",
+          "n": 1
         },
         {
-          "op": "minimum"
+          "op": "reach",
+          "n": 1
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 maximum Range. Your active attack's minimum Range becomes 1.",
-      "text": " OR Your attack only. Your active attack gets +2 maximum Range. Your active attack's minimum Range becomes 1.",
+      "reactionText": "Your attack has minimum Range 1 and +1 maximum Range. Scry 1.",
+      "text": "Your attack has minimum Range 1 and +1 maximum Range. Scry 1.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6039,20 +6087,28 @@
       "ops": [
         {
           "op": "shred",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "ignore",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "shred",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "ignore",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Remove up to 3 rival Block.",
-      "text": " OR Your attack only. Remove up to 3 rival Block.",
+      "reactionText": "Remove up to 2 rival Block. Your current attack ignores 1 Block.",
+      "text": "Remove up to 2 rival Block. Your current attack ignores 1 Block.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6088,8 +6144,8 @@
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 3 Block.",
-      "text": " OR Enemy attack only. Gain 3 Block.",
+      "reactionText": "Gain 3 Block. Common defense staple.",
+      "text": "Gain 3 Block. Common defense staple.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6116,7 +6172,7 @@
           "n": 2
         },
         {
-          "op": "scry",
+          "op": "coin",
           "n": 1
         }
       ],
@@ -6126,15 +6182,15 @@
           "n": 2
         },
         {
-          "op": "scry",
+          "op": "coin",
           "n": 1
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 2 Block. Scry 1.",
-      "text": " OR Enemy attack only. Gain 2 Block. Scry 1.",
+      "reactionText": "Gain 2 Block and 1 Coin.",
+      "text": "Gain 2 Block and 1 Coin.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6170,8 +6226,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Heal 2.",
-      "text": " OR Either player's attack. Heal 2.",
+      "reactionText": "Heal 2. Common recovery staple.",
+      "text": "Heal 2. Common recovery staple.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6194,29 +6250,21 @@
       "speed": 0,
       "ops": [
         {
-          "op": "scry",
-          "n": 2
-        },
-        {
-          "op": "draw",
-          "n": 1
+          "op": "recover",
+          "target": "ownBasicReactionThisAttack"
         }
       ],
       "reactionOps": [
         {
-          "op": "scry",
-          "n": 2
-        },
-        {
-          "op": "draw",
-          "n": 1
+          "op": "recover",
+          "target": "ownBasicReactionThisAttack"
         }
       ],
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Scry 2. Draw 1.",
-      "text": " OR Either player's attack. Scry 2. Draw 1.",
+      "reactionText": "Return one Basic Reaction you already played during this attack from discard to hand. Cannot take a committed Attack or a card from an earlier attack.",
+      "text": "Return one Basic Reaction you already played during this attack from discard to hand. Cannot take a committed Attack or a card from an earlier attack.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6239,29 +6287,55 @@
       "speed": 0,
       "ops": [
         {
-          "op": "boost",
-          "n": 1
-        },
-        {
-          "op": "ignore",
-          "n": 1
+          "op": "choose",
+          "options": [
+            [
+              {
+                "op": "boost",
+                "n": 1
+              },
+              {
+                "op": "ignore",
+                "n": 1
+              }
+            ],
+            [
+              {
+                "op": "coin",
+                "n": 2
+              }
+            ]
+          ]
         }
       ],
       "reactionOps": [
         {
-          "op": "boost",
-          "n": 1
-        },
-        {
-          "op": "ignore",
-          "n": 1
+          "op": "choose",
+          "options": [
+            [
+              {
+                "op": "boost",
+                "n": 1
+              },
+              {
+                "op": "ignore",
+                "n": 1
+              }
+            ],
+            [
+              {
+                "op": "coin",
+                "n": 2
+              }
+            ]
+          ]
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +1 damage. Your active attack ignores 1 additional Block.",
-      "text": " OR Your attack only. Your active attack gets +1 damage. Your active attack ignores 1 additional Block.",
+      "reactionText": "Choose: +1 damage and ignore 1 Block for this attack; OR gain 2 Coins.",
+      "text": "Choose: +1 damage and ignore 1 Block for this attack; OR gain 2 Coins.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6284,32 +6358,32 @@
       "speed": 0,
       "ops": [
         {
-          "op": "move",
+          "op": "pull",
           "n": 1
         },
         {
-          "op": "pull",
+          "op": "boost",
           "n": 1
         }
       ],
       "reactionOps": [
         {
-          "op": "move",
+          "op": "pull",
           "n": 1
         },
         {
-          "op": "pull",
+          "op": "boost",
           "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "",
-      "reactionText": "Your attack only. Requires rival at Range 1-3. Move up to 1. Pull the rival up to 1.",
-      "text": " OR Your attack only. Requires rival at Range 1-3. Move up to 1. Pull the rival up to 1.",
+      "reactionText": "At Range 2\u20133: pull the rival up to 1. Your active attack gets +1 damage.",
+      "text": "At Range 2\u20133: pull the rival up to 1. Your active attack gets +1 damage.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6333,28 +6407,28 @@
       "ops": [
         {
           "op": "move",
-          "n": 1
+          "n": 2
         },
         {
-          "op": "block",
+          "op": "coinIfCrossedThisMove",
           "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "move",
-          "n": 1
+          "n": 2
         },
         {
-          "op": "block",
+          "op": "coinIfCrossedThisMove",
           "n": 1
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Move up to 1. Gain 1 Block.",
-      "text": " OR Enemy attack only. Move up to 1. Gain 1 Block.",
+      "reactionText": "Move up to 2. If you finish on the other side of the rival, gain 1 Coin.",
+      "text": "Move up to 2. If you finish on the other side of the rival, gain 1 Coin.",
       "art": "assets/hero-pirate.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6390,8 +6464,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Move up to 2.",
-      "text": " OR Either player's attack. Move up to 2.",
+      "reactionText": "Move up to 2. Common movement staple.",
+      "text": "Move up to 2. Common movement staple.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6426,12 +6500,12 @@
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "",
-      "reactionText": "Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
-      "text": " OR Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
+      "reactionText": "At Range 2\u20133: pull the rival up to 2.",
+      "text": "At Range 2\u20133: pull the rival up to 2.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6454,21 +6528,29 @@
       "speed": 0,
       "ops": [
         {
+          "op": "move",
+          "n": 1
+        },
+        {
           "op": "ignore",
-          "n": 3
+          "n": 2
         }
       ],
       "reactionOps": [
         {
+          "op": "move",
+          "n": 1
+        },
+        {
           "op": "ignore",
-          "n": 3
+          "n": 2
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack ignores 3 additional Block.",
-      "text": " OR Your attack only. Your active attack ignores 3 additional Block.",
+      "reactionText": "Move up to 1. Your active attack ignores 2 Block.",
+      "text": "Move up to 1. Your active attack ignores 2 Block.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6491,21 +6573,37 @@
       "speed": 0,
       "ops": [
         {
+          "op": "move",
+          "n": 1
+        },
+        {
           "op": "reach",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
+          "op": "move",
+          "n": 1
+        },
+        {
           "op": "reach",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 maximum Range.",
-      "text": " OR Your attack only. Your active attack gets +2 maximum Range.",
+      "reactionText": "Move up to 1. Your active attack gets +1 maximum Range. Scry 1.",
+      "text": "Move up to 1. Your active attack gets +1 maximum Range. Scry 1.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6528,21 +6626,35 @@
       "speed": 0,
       "ops": [
         {
-          "op": "shred",
-          "n": 3
+          "op": "ignore",
+          "n": 1
+        },
+        {
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
       "reactionOps": [
         {
-          "op": "shred",
-          "n": 3
+          "op": "ignore",
+          "n": 1
+        },
+        {
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Remove up to 3 rival Block.",
-      "text": " OR Your attack only. Remove up to 3 rival Block.",
+      "reactionText": "Your attack ignores 1 Block. After the current attack and its printed effects finish, Move up to 1 if alive.",
+      "text": "Your attack ignores 1 Block. After the current attack and its printed effects finish, Move up to 1 if alive.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6578,8 +6690,8 @@
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 3 Block.",
-      "text": " OR Enemy attack only. Gain 3 Block.",
+      "reactionText": "Gain 3 Block. Common defense staple.",
+      "text": "Gain 3 Block. Common defense staple.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6607,7 +6719,7 @@
         },
         {
           "op": "block",
-          "n": 1
+          "n": 2
         }
       ],
       "reactionOps": [
@@ -6617,14 +6729,14 @@
         },
         {
           "op": "block",
-          "n": 1
+          "n": 2
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Move up to 1. Gain 1 Block.",
-      "text": " OR Enemy attack only. Move up to 1. Gain 1 Block.",
+      "reactionText": "Move up to 1 and gain 2 Block.",
+      "text": "Move up to 1 and gain 2 Block.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6660,8 +6772,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Heal 2.",
-      "text": " OR Either player's attack. Heal 2.",
+      "reactionText": "Heal 2. Common recovery staple.",
+      "text": "Heal 2. Common recovery staple.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6684,29 +6796,29 @@
       "speed": 0,
       "ops": [
         {
-          "op": "scry",
-          "n": 2
+          "op": "echoOwnPrintedReactionMove",
+          "max": 2
         },
         {
-          "op": "draw",
+          "op": "scry",
           "n": 1
         }
       ],
       "reactionOps": [
         {
-          "op": "scry",
-          "n": 2
+          "op": "echoOwnPrintedReactionMove",
+          "max": 2
         },
         {
-          "op": "draw",
+          "op": "scry",
           "n": 1
         }
       ],
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Scry 2. Draw 1.",
-      "text": " OR Either player's attack. Scry 2. Draw 1.",
+      "reactionText": "Repeat the Move from the most recent Basic/Special Reaction you played during this attack, capped at Move 2. Then Scry 1. Requires an earlier qualifying Move; cannot copy Fury, Loot or token abilities.",
+      "text": "Repeat the Move from the most recent Basic/Special Reaction you played during this attack, capped at Move 2. Then Scry 1. Requires an earlier qualifying Move; cannot copy Fury, Loot or token abilities.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6730,20 +6842,28 @@
       "ops": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "boostIfCrossedThisAttack",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "boostIfCrossedThisAttack",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 damage.",
-      "text": " OR Your attack only. Your active attack gets +2 damage.",
+      "reactionText": "Your attack gets +1 damage; if you have crossed the rival during this attack, it gets +2 instead. Still subject to the +3 total bonus cap.",
+      "text": "Your attack gets +1 damage; if you have crossed the rival during this attack, it gets +2 instead. Still subject to the +3 total bonus cap.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6770,7 +6890,7 @@
           "n": 1
         },
         {
-          "op": "ignore",
+          "op": "b3gain",
           "n": 1
         }
       ],
@@ -6780,15 +6900,15 @@
           "n": 1
         },
         {
-          "op": "ignore",
+          "op": "b3gain",
           "n": 1
         }
       ],
-      "side": "attacker",
+      "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Move up to 1. Your active attack ignores 1 additional Block.",
-      "text": " OR Your attack only. Move up to 1. Your active attack ignores 1 additional Block.",
+      "reactionText": "Move up to 1, then gain 1 of your own Hero token. Does not override token-spend limits or earn printed-activation Flow.",
+      "text": "Move up to 1, then gain 1 of your own Hero token. Does not override token-spend limits or earn printed-activation Flow.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6812,28 +6932,34 @@
       "ops": [
         {
           "op": "block",
-          "n": 2
+          "n": 1
         },
         {
-          "op": "scry",
-          "n": 1
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
       "reactionOps": [
         {
           "op": "block",
-          "n": 2
+          "n": 1
         },
         {
-          "op": "scry",
-          "n": 1
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 2 Block. Scry 1.",
-      "text": " OR Enemy attack only. Gain 2 Block. Scry 1.",
+      "reactionText": "Gain 1 Block. After the enemy attack and all its printed effects finish, Move up to 1 if alive.",
+      "text": "Gain 1 Block. After the enemy attack and all its printed effects finish, Move up to 1 if alive.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6869,8 +6995,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Move up to 2.",
-      "text": " OR Either player's attack. Move up to 2.",
+      "reactionText": "Move up to 2. Common movement staple.",
+      "text": "Move up to 2. Common movement staple.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6895,22 +7021,30 @@
         {
           "op": "pull",
           "n": 2
+        },
+        {
+          "op": "shred",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "pull",
           "n": 2
+        },
+        {
+          "op": "shred",
+          "n": 1
         }
       ],
-      "side": "either",
+      "side": "attacker",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "",
-      "reactionText": "Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
-      "text": " OR Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
+      "reactionText": "At Range 2\u20133: pull the rival up to 2, then remove up to 1 rival Block.",
+      "text": "At Range 2\u20133: pull the rival up to 2, then remove up to 1 rival Block.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6933,21 +7067,23 @@
       "speed": 0,
       "ops": [
         {
-          "op": "boost",
-          "n": 2
+          "op": "payBlockForDamage",
+          "max": 2,
+          "rate": 1
         }
       ],
       "reactionOps": [
         {
-          "op": "boost",
-          "n": 2
+          "op": "payBlockForDamage",
+          "max": 2,
+          "rate": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 damage.",
-      "text": " OR Your attack only. Your active attack gets +2 damage.",
+      "reactionText": "Spend 1 or 2 of your Block; your attack gets +1 damage per Block actually spent. Requires at least 1 Block. Show the damage cap before payment.",
+      "text": "Spend 1 or 2 of your Block; your attack gets +1 damage per Block actually spent. Requires at least 1 Block. Show the damage cap before payment.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -6971,20 +7107,26 @@
       "ops": [
         {
           "op": "reach",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "b3steady"
         }
       ],
       "reactionOps": [
         {
           "op": "reach",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "b3steady"
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 maximum Range.",
-      "text": " OR Your attack only. Your active attack gets +2 maximum Range.",
+      "reactionText": "Your attack gets +1 maximum Range. Resist the next 1 space of enemy push/pull during this attack.",
+      "text": "Your attack gets +1 maximum Range. Resist the next 1 space of enemy push/pull during this attack.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7008,20 +7150,28 @@
       "ops": [
         {
           "op": "shred",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "boost",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "shred",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "boost",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Remove up to 3 rival Block.",
-      "text": " OR Your attack only. Remove up to 3 rival Block.",
+      "reactionText": "Remove up to 2 rival Block. Your current attack gets +1 damage.",
+      "text": "Remove up to 2 rival Block. Your current attack gets +1 damage.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7057,8 +7207,8 @@
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 3 Block.",
-      "text": " OR Enemy attack only. Gain 3 Block.",
+      "reactionText": "Gain 3 Block. Common defense staple.",
+      "text": "Gain 3 Block. Common defense staple.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7100,8 +7250,8 @@
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 2 Block. Ignore the next 1 space of forced movement against you during this attack.",
-      "text": " OR Enemy attack only. Gain 2 Block. Ignore the next 1 space of forced movement against you during this attack.",
+      "reactionText": "Gain 2 Block. Resist the next 1 space of enemy push/pull during this attack.",
+      "text": "Gain 2 Block. Resist the next 1 space of enemy push/pull during this attack.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7137,8 +7287,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Heal 2.",
-      "text": " OR Either player's attack. Heal 2.",
+      "reactionText": "Heal 2. Common recovery staple.",
+      "text": "Heal 2. Common recovery staple.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7161,29 +7311,29 @@
       "speed": 0,
       "ops": [
         {
-          "op": "scry",
-          "n": 2
+          "op": "b3gain",
+          "n": 1
         },
         {
-          "op": "draw",
-          "n": 1
+          "op": "scry",
+          "n": 2
         }
       ],
       "reactionOps": [
         {
-          "op": "scry",
-          "n": 2
+          "op": "b3gain",
+          "n": 1
         },
         {
-          "op": "draw",
-          "n": 1
+          "op": "scry",
+          "n": 2
         }
       ],
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Scry 2. Draw 1.",
-      "text": " OR Either player's attack. Scry 2. Draw 1.",
+      "reactionText": "Gain 1 of your own Hero token. Scry 2.",
+      "text": "Gain 1 of your own Hero token. Scry 2.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7206,13 +7356,13 @@
       "speed": 0,
       "ops": [
         {
-          "op": "push",
+          "op": "launch",
           "n": 2
         }
       ],
       "reactionOps": [
         {
-          "op": "push",
+          "op": "launch",
           "n": 2
         }
       ],
@@ -7222,8 +7372,8 @@
         2
       ],
       "attackText": "",
-      "reactionText": "Your attack only. Requires rival at Range 1-2. Push the rival up to 2.",
-      "text": " OR Your attack only. Requires rival at Range 1-2. Push the rival up to 2.",
+      "reactionText": "At Range 1\u20132: your current attack gains On hit: push up to 2. If it already has an on-hit push, add 2 to that push instead. One combined push and at most one wall slam.",
+      "text": "At Range 1\u20132: your current attack gains On hit: push up to 2. If it already has an on-hit push, add 2 to that push instead. One combined push and at most one wall slam.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7247,28 +7397,34 @@
       "ops": [
         {
           "op": "block",
-          "n": 2
+          "n": 1
         },
         {
-          "op": "scry",
-          "n": 1
+          "op": "afterAttackIfSurvivedEnemyStrikeDamage",
+          "effect": {
+            "op": "b3gain",
+            "n": 1
+          }
         }
       ],
       "reactionOps": [
         {
           "op": "block",
-          "n": 2
+          "n": 1
         },
         {
-          "op": "scry",
-          "n": 1
+          "op": "afterAttackIfSurvivedEnemyStrikeDamage",
+          "effect": {
+            "op": "b3gain",
+            "n": 1
+          }
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 2 Block. Scry 1.",
-      "text": " OR Enemy attack only. Gain 2 Block. Scry 1.",
+      "reactionText": "Gain 1 Block. If the enemy strike deals you Health damage and you survive, gain 1 of your own Hero token after this attack. Wall/trap damage does not qualify.",
+      "text": "Gain 1 Block. If the enemy strike deals you Health damage and you survive, gain 1 of your own Hero token after this attack. Wall/trap damage does not qualify.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7292,20 +7448,28 @@
       "ops": [
         {
           "op": "ignore",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "block",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "ignore",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "block",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack ignores 3 additional Block.",
-      "text": " OR Your attack only. Your active attack ignores 3 additional Block.",
+      "reactionText": "Your current attack ignores 2 Block. Gain 1 Block.",
+      "text": "Your current attack ignores 2 Block. Gain 1 Block.",
       "art": "assets/hero-brute.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7341,8 +7505,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Move up to 2.",
-      "text": " OR Either player's attack. Move up to 2.",
+      "reactionText": "Move up to 2. Common movement staple.",
+      "text": "Move up to 2. Common movement staple.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7365,24 +7529,50 @@
       "speed": 0,
       "ops": [
         {
-          "op": "pull",
-          "n": 2
+          "op": "choose",
+          "options": [
+            [
+              {
+                "op": "push",
+                "n": 1
+              }
+            ],
+            [
+              {
+                "op": "pull",
+                "n": 1
+              }
+            ]
+          ]
         }
       ],
       "reactionOps": [
         {
-          "op": "pull",
-          "n": 2
+          "op": "choose",
+          "options": [
+            [
+              {
+                "op": "push",
+                "n": 1
+              }
+            ],
+            [
+              {
+                "op": "pull",
+                "n": 1
+              }
+            ]
+          ]
         }
       ],
       "side": "either",
       "reactionRange": [
-        1,
+        2,
         3
       ],
       "attackText": "",
-      "reactionText": "Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
-      "text": " OR Either player's attack. Requires rival at Range 1-3. Pull the rival up to 2.",
+      "reactionText": "At Range 2\u20133: choose to push the rival up to 1 OR pull them up to 1.",
+      "text": "At Range 2\u20133: choose to push the rival up to 1 OR pull them up to 1.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7406,20 +7596,28 @@
       "ops": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "reach",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "boost",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "reach",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 damage.",
-      "text": " OR Your attack only. Your active attack gets +2 damage.",
+      "reactionText": "Your current attack gets +1 damage and +1 maximum Range.",
+      "text": "Your current attack gets +1 damage and +1 maximum Range.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7442,27 +7640,29 @@
       "speed": 0,
       "ops": [
         {
-          "op": "reach",
-          "n": 2
+          "op": "minimum",
+          "n": 1
         },
         {
-          "op": "minimum"
+          "op": "reach",
+          "n": 2
         }
       ],
       "reactionOps": [
         {
-          "op": "reach",
-          "n": 2
+          "op": "minimum",
+          "n": 1
         },
         {
-          "op": "minimum"
+          "op": "reach",
+          "n": 2
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack gets +2 maximum Range. Your active attack's minimum Range becomes 1.",
-      "text": " OR Your attack only. Your active attack gets +2 maximum Range. Your active attack's minimum Range becomes 1.",
+      "reactionText": "Your attack has minimum Range 1 and +2 maximum Range.",
+      "text": "Your attack has minimum Range 1 and +2 maximum Range.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7486,20 +7686,26 @@
       "ops": [
         {
           "op": "shred",
-          "n": 3
+          "n": 1
+        },
+        {
+          "op": "sealEnemyBlockGainThisAttack"
         }
       ],
       "reactionOps": [
         {
           "op": "shred",
-          "n": 3
+          "n": 1
+        },
+        {
+          "op": "sealEnemyBlockGainThisAttack"
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Remove up to 3 rival Block.",
-      "text": " OR Your attack only. Remove up to 3 rival Block.",
+      "reactionText": "Remove up to 1 rival Block. The rival cannot gain Block for the rest of this attack. Existing Block remains. They may still Move, heal or use other legal reactions.",
+      "text": "Remove up to 1 rival Block. The rival cannot gain Block for the rest of this attack. Existing Block remains. They may still Move, heal or use other legal reactions.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7535,8 +7741,8 @@
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 3 Block.",
-      "text": " OR Enemy attack only. Gain 3 Block.",
+      "reactionText": "Gain 3 Block. Common defense staple.",
+      "text": "Gain 3 Block. Common defense staple.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7560,23 +7766,31 @@
       "ops": [
         {
           "op": "push",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "push",
-          "n": 2
+          "n": 1
+        },
+        {
+          "op": "block",
+          "n": 1
         }
       ],
       "side": "defender",
       "reactionRange": [
         1,
-        2
+        3
       ],
       "attackText": "",
-      "reactionText": "Enemy attack only. Requires rival at Range 1-2. Push the rival up to 2.",
-      "text": " OR Enemy attack only. Requires rival at Range 1-2. Push the rival up to 2.",
+      "reactionText": "At Range 1\u20133: push the rival up to 1 and gain 1 Block.",
+      "text": "At Range 1\u20133: push the rival up to 1 and gain 1 Block.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7612,8 +7826,8 @@
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Heal 2.",
-      "text": " OR Either player's attack. Heal 2.",
+      "reactionText": "Heal 2. Common recovery staple.",
+      "text": "Heal 2. Common recovery staple.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7637,28 +7851,32 @@
       "ops": [
         {
           "op": "scry",
-          "n": 2
+          "n": 3
         },
         {
-          "op": "draw",
-          "n": 1
+          "op": "optionalDiscardToDraw",
+          "discard": 1,
+          "draw": 1,
+          "requiresDrawAvailable": true
         }
       ],
       "reactionOps": [
         {
           "op": "scry",
-          "n": 2
+          "n": 3
         },
         {
-          "op": "draw",
-          "n": 1
+          "op": "optionalDiscardToDraw",
+          "discard": 1,
+          "draw": 1,
+          "requiresDrawAvailable": true
         }
       ],
       "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Either player's attack. Scry 2. Draw 1.",
-      "text": " OR Either player's attack. Scry 2. Draw 1.",
+      "reactionText": "Scry 3. Then you may discard 1 uncommitted hand card to draw 1. Offer that exchange only if your draw for this attack is still available; otherwise only Scry.",
+      "text": "Scry 3. Then you may discard 1 uncommitted hand card to draw 1. Offer that exchange only if your draw for this attack is still available; otherwise only Scry.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7682,20 +7900,28 @@
       "ops": [
         {
           "op": "ignore",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "reactionOps": [
         {
           "op": "ignore",
-          "n": 3
+          "n": 2
+        },
+        {
+          "op": "scry",
+          "n": 1
         }
       ],
       "side": "attacker",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Your attack only. Your active attack ignores 3 additional Block.",
-      "text": " OR Your attack only. Your active attack ignores 3 additional Block.",
+      "reactionText": "Your current attack ignores 2 Block. Scry 1.",
+      "text": "Your current attack ignores 2 Block. Scry 1.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7722,8 +7948,11 @@
           "n": 1
         },
         {
-          "op": "block",
-          "n": 1
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
       "reactionOps": [
@@ -7732,15 +7961,18 @@
           "n": 1
         },
         {
-          "op": "block",
-          "n": 1
+          "op": "afterAttack",
+          "effect": {
+            "op": "move",
+            "n": 1
+          }
         }
       ],
-      "side": "defender",
+      "side": "either",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Move up to 1. Gain 1 Block.",
-      "text": " OR Enemy attack only. Move up to 1. Gain 1 Block.",
+      "reactionText": "Move up to 1 now. After the current attack and all its printed effects finish, Move up to 1 again if alive.",
+      "text": "Move up to 1 now. After the current attack and all its printed effects finish, Move up to 1 again if alive.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7767,7 +7999,7 @@
           "n": 2
         },
         {
-          "op": "scry",
+          "op": "reduceEnemyAddedDamage",
           "n": 1
         }
       ],
@@ -7777,15 +8009,15 @@
           "n": 2
         },
         {
-          "op": "scry",
+          "op": "reduceEnemyAddedDamage",
           "n": 1
         }
       ],
       "side": "defender",
       "reactionRange": null,
       "attackText": "",
-      "reactionText": "Enemy attack only. Gain 2 Block. Scry 1.",
-      "text": " OR Enemy attack only. Gain 2 Block. Scry 1.",
+      "reactionText": "Gain 2 Block. Reduce the enemy attack\u2019s added damage bonus by 1, to a minimum of 0; do not reduce printed damage.",
+      "text": "Gain 2 Block. Reduce the enemy attack\u2019s added damage bonus by 1, to a minimum of 0; do not reduce printed damage.",
       "art": "assets/hero-mage.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -7830,9 +8062,9 @@
         "PIR-L01",
         "PIR-L02",
         "PIR-L03",
-        "PIR-L06",
-        "PIR-L08",
-        "PIR-L09"
+        "PIR-L04",
+        "PIR-L07",
+        "PIR-L08"
       ],
       "plan": "Switch between pistol range and close cutlass pressure; do not spend every good Basic as a Reaction.",
       "quantities": {
@@ -7890,9 +8122,9 @@
         "PIR-L01",
         "PIR-L02",
         "PIR-L03",
-        "PIR-L06",
-        "PIR-L08",
-        "PIR-L09"
+        "PIR-L04",
+        "PIR-L07",
+        "PIR-L08"
       ],
       "plan": "Switch between pistol range and close cutlass pressure; do not spend every good Basic as a Reaction.",
       "quantities": {
@@ -7950,9 +8182,9 @@
         "PIR-L01",
         "PIR-L02",
         "PIR-L03",
-        "PIR-L06",
-        "PIR-L08",
-        "PIR-L09"
+        "PIR-L04",
+        "PIR-L07",
+        "PIR-L08"
       ],
       "plan": "Switch between pistol range and close cutlass pressure; do not spend every good Basic as a Reaction.",
       "quantities": {
@@ -8008,11 +8240,11 @@
       "fury": "NIN-F01",
       "loot": [
         "NIN-L01",
-        "NIN-L02",
         "NIN-L03",
-        "NIN-L06",
+        "NIN-L07",
         "NIN-L08",
-        "NIN-L09"
+        "NIN-L10",
+        "NIN-L11"
       ],
       "plan": "Win the positioning exchange with one good step; speed alone does not cancel an enemy attack.",
       "quantities": {
@@ -8068,11 +8300,11 @@
       "fury": "NIN-F02",
       "loot": [
         "NIN-L01",
-        "NIN-L02",
         "NIN-L03",
-        "NIN-L06",
+        "NIN-L07",
         "NIN-L08",
-        "NIN-L09"
+        "NIN-L10",
+        "NIN-L11"
       ],
       "plan": "Win the positioning exchange with one good step; speed alone does not cancel an enemy attack.",
       "quantities": {
@@ -8128,11 +8360,11 @@
       "fury": "NIN-F03",
       "loot": [
         "NIN-L01",
-        "NIN-L02",
         "NIN-L03",
-        "NIN-L06",
+        "NIN-L07",
         "NIN-L08",
-        "NIN-L09"
+        "NIN-L10",
+        "NIN-L11"
       ],
       "plan": "Win the positioning exchange with one good step; speed alone does not cancel an enemy attack.",
       "quantities": {
@@ -8189,10 +8421,10 @@
       "loot": [
         "BRU-L01",
         "BRU-L02",
-        "BRU-L03",
-        "BRU-L06",
+        "BRU-L07",
         "BRU-L08",
-        "BRU-L09"
+        "BRU-L09",
+        "BRU-L10"
       ],
       "plan": "Threaten a large hit, then force the rival to spend real cards escaping; save a ranged attack for awkward gaps.",
       "quantities": {
@@ -8249,10 +8481,10 @@
       "loot": [
         "BRU-L01",
         "BRU-L02",
-        "BRU-L03",
-        "BRU-L06",
+        "BRU-L07",
         "BRU-L08",
-        "BRU-L09"
+        "BRU-L09",
+        "BRU-L10"
       ],
       "plan": "Threaten a large hit, then force the rival to spend real cards escaping; save a ranged attack for awkward gaps.",
       "quantities": {
@@ -8309,10 +8541,10 @@
       "loot": [
         "BRU-L01",
         "BRU-L02",
-        "BRU-L03",
-        "BRU-L06",
+        "BRU-L07",
         "BRU-L08",
-        "BRU-L09"
+        "BRU-L09",
+        "BRU-L10"
       ],
       "plan": "Threaten a large hit, then force the rival to spend real cards escaping; save a ranged attack for awkward gaps.",
       "quantities": {
@@ -8369,10 +8601,10 @@
       "loot": [
         "MAG-L01",
         "MAG-L02",
-        "MAG-L03",
-        "MAG-L06",
+        "MAG-L04",
+        "MAG-L07",
         "MAG-L08",
-        "MAG-L09"
+        "MAG-L12"
       ],
       "plan": "Set a visible Snare on the rival\u2019s path, then push or pull them into it. Blink away from melee; save Arcana to reshape a ranged spell.",
       "quantities": {
@@ -8429,10 +8661,10 @@
       "loot": [
         "MAG-L01",
         "MAG-L02",
-        "MAG-L03",
-        "MAG-L06",
+        "MAG-L04",
+        "MAG-L07",
         "MAG-L08",
-        "MAG-L09"
+        "MAG-L12"
       ],
       "plan": "Set a visible Snare on the rival\u2019s path, then push or pull them into it. Blink away from melee; save Arcana to reshape a ranged spell.",
       "quantities": {
@@ -8489,10 +8721,10 @@
       "loot": [
         "MAG-L01",
         "MAG-L02",
-        "MAG-L03",
-        "MAG-L06",
+        "MAG-L04",
+        "MAG-L07",
         "MAG-L08",
-        "MAG-L09"
+        "MAG-L12"
       ],
       "plan": "Set a visible Snare on the rival\u2019s path, then push or pull them into it. Blink away from melee; save Arcana to reshape a ranged spell.",
       "quantities": {
@@ -8547,7 +8779,7 @@
     ],
     [
       "Card draw & recovery",
-      "Only one printed draw effect per player per active attack. Explicit draws may exceed 7. Recover only the specified Basic Reaction already played in this exchange; never recover a committed Attack or a prior exchange\u2019s card."
+      "Only one printed draw effect per player per active attack. Explicit draws may exceed 7. Recover only the specified Basic Reaction already played in this exchange; never recover a committed Attack or a prior exchange\u2019s card. Scry still works after your draw is used. Annotated Grimoire offers its optional discard only when a draw is available."
     ],
     [
       "Finish the round",
@@ -8555,7 +8787,7 @@
     ],
     [
       "Arena",
-      "Join the two Heroes\u2019 four-space boards to make a straight 8-space arena. Number the spaces 1\u20138. Start on 3 and 6. Only the outer ends (1 and 8) are walls. Crossing the join between 4 and 5 has no special effect. Pushing beyond an outer wall deals 1 wall damage, ignoring Block. A Spike Wall can close original end 1 or 8; the remaining space numbers do not change."
+      "Join the two Heroes\u2019 four-space boards to make a straight 8-space arena. Number the spaces 1\u20138. Start on 3 and 6. Only the outer ends (1 and 8) are walls. Crossing the join between 4 and 5 has no special effect. Pushing beyond an outer wall deals 1 wall damage, ignoring Block."
     ],
     [
       "Block",
@@ -8567,7 +8799,7 @@
     ],
     [
       "Wall slam",
-      "A push beyond space 1 or 8 stops at the wall and deals 1 damage ignoring Block. Landing exactly on the wall deals no wall damage. One push effect causes at most one slam. Combine printed attack push and on-hit bonus push. Pulls never slam. A push into a Spike Wall deals 2 total wall damage; ordinary walls deal 1. Separate pushes can each slam."
+      "A push beyond space 1 or 8 stops at the wall and deals 1 damage ignoring Block. Landing exactly on the wall deals no wall damage. One push effect causes at most one slam. Combine printed attack push and on-hit bonus push. Pulls never slam. Separate pushes can each slam."
     ],
     [
       "Open movement and reactions",
@@ -8595,11 +8827,15 @@
     ],
     [
       "Mage Snares",
-      "Once per round across all sources, place a visible Snare on an empty space at distance 1\u20133. A rival entering or crossing it, including forced movement, takes 2 Health damage ignoring Block; you gain 2 Block. Remove it when triggered or at round end. Movement continues unless lethal. At Ultimate, the damage becomes 3."
+      "Once per round across all sources, place a visible Snare on an empty space at distance 1\u20133. A rival entering or crossing it, including forced movement, takes 2 Health damage ignoring Block; you gain 2 Block. Remove it when triggered or at round end. Movement continues unless lethal. At Ultimate, the damage becomes 3. A Small Precaution and You Fell for That? may reposition an existing Snare instead of placing a second one. Repositioning does not reset placement limits. If neither is legal, A Small Precaution\u2019s Reaction gives Block 1 and Scry 1."
     ],
     [
       "Modifier limits",
       "During an active attack, added damage caps at +3, added piercing at 3 Block ignored, and added maximum Range at +2. Printed intrinsic piercing is separate. Steady resists the next 1 space of forced movement during this attack."
+    ],
+    [
+      "After-attack Loot",
+      "Delayed Loot resolves after the current strike and all printed effects, only if alive and the fight continues. It opens no new reaction window. Shoulder Padding requires Health damage from the enemy strike; wall and trap damage do not qualify. Ward Seal prevents Block gains until that attack finishes, including Snare rewards; existing Block remains."
     ]
   ],
   "identityRevision": 1,
