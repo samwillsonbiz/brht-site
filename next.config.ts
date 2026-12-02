@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/brawl3", destination: "/brawl3/index.html" },
+      { source: "/brawl3/", destination: "/brawl3/index.html" },
       { source: "/brawl2", destination: "/brawl2/index.html" },
       { source: "/brawl2/", destination: "/brawl2/index.html" },
       { source: "/brawl", destination: "/brawl/index.html" },
