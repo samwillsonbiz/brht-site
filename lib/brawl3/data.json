@@ -1237,10 +1237,6 @@
       "speed": 5,
       "ops": [
         {
-          "op": "move",
-          "n": 1
-        },
-        {
           "op": "hit",
           "n": 2,
           "min": 1,
@@ -1248,7 +1244,7 @@
         },
         {
           "op": "move",
-          "n": 1
+          "n": 2
         }
       ],
       "reactionOps": [
@@ -1259,9 +1255,9 @@
       ],
       "side": "either",
       "reactionRange": null,
-      "attackText": "Move up to 1. Hit for 2 at Range 1. After this strike, Move up to 1, even on a miss.",
+      "attackText": "Hit for 2 at Range 1. After this strike, Move up to 2, even on a miss.",
       "reactionText": "Either player's attack. Move up to 1.",
-      "text": "Move up to 1. Hit for 2 at Range 1. After this strike, Move up to 1, even on a miss. OR Either player's attack. Move up to 1.",
+      "text": "Hit for 2 at Range 1. After this strike, Move up to 2, even on a miss. OR Either player's attack. Move up to 1.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -1548,13 +1544,17 @@
       "ops": [
         {
           "op": "move",
-          "n": 2
+          "n": 1
         },
         {
           "op": "hit",
           "n": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "op": "move",
+          "n": 1
         }
       ],
       "reactionOps": [
@@ -1569,9 +1569,9 @@
       ],
       "side": "either",
       "reactionRange": null,
-      "attackText": "Move up to 2. Hit for 2 at Range 1.",
+      "attackText": "Move up to 1. Hit for 2 at Range 1. After this strike, Move up to 1, even on a miss.",
       "reactionText": "Either player's attack. Move up to 1. Gain 1 Block.",
-      "text": "Move up to 2. Hit for 2 at Range 1. OR Either player's attack. Move up to 1. Gain 1 Block.",
+      "text": "Move up to 1. Hit for 2 at Range 1. After this strike, Move up to 1, even on a miss. OR Either player's attack. Move up to 1. Gain 1 Block.",
       "art": "assets/hero-ninja.webp",
       "artIndex": 0,
       "artCols": 1,
@@ -3589,13 +3589,17 @@
       "ops": [
         {
           "op": "move",
-          "n": 2
+          "n": 1
         },
         {
           "op": "hit",
           "n": 3,
           "min": 1,
           "max": 1
+        },
+        {
+          "op": "move",
+          "n": 1
         }
       ],
       "reactionOps": [
@@ -3606,9 +3610,9 @@
       ],
       "side": "either",
       "reactionRange": null,
-      "attackText": "Move up to 2. Hit for 3 at Range 1.",
+      "attackText": "Move up to 1. Hit for 3 at Range 1. After this strike, Move up to 1, even on a miss.",
       "reactionText": "Either player's attack. Move up to 2.",
-      "text": "Move up to 2. Hit for 3 at Range 1. OR Either player's attack. Move up to 2.",
+      "text": "Move up to 1. Hit for 3 at Range 1. After this strike, Move up to 1, even on a miss. OR Either player's attack. Move up to 2.",
       "art": "assets/card-art-v1/nin-specials-fury.webp",
       "artIndex": 0,
       "artCols": 3,
@@ -3732,14 +3736,14 @@
       "speed": 4,
       "ops": [
         {
-          "op": "move",
-          "n": 1
-        },
-        {
           "op": "hit",
           "n": 3,
           "min": 1,
           "max": 1
+        },
+        {
+          "op": "move",
+          "n": 1
         }
       ],
       "reactionOps": [
@@ -3750,9 +3754,9 @@
       ],
       "side": "defender",
       "reactionRange": null,
-      "attackText": "Move up to 1. Hit for 3 at Range 1.",
+      "attackText": "Hit for 3 at Range 1. After this strike, Move up to 1, even on a miss.",
       "reactionText": "Enemy attack only. Gain 4 Block.",
-      "text": "Move up to 1. Hit for 3 at Range 1. OR Enemy attack only. Gain 4 Block.",
+      "text": "Hit for 3 at Range 1. After this strike, Move up to 1, even on a miss. OR Enemy attack only. Gain 4 Block.",
       "art": "assets/card-art-v1/nin-specials-fury.webp",
       "artIndex": 3,
       "artCols": 3,
