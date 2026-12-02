@@ -22,3 +22,5 @@
 @media(prefers-reduced-motion:reduce){.r-battle:not(.od-phase-over) .r-fighter>img{animation:none!important}}
 /* Online acknowledgements may render twice; continue the same finale instead of restarting it. */
 .b3-finale-enter .b3-finish,.b3-finale-enter .b3-end-backdrop{animation-delay:var(--finale-elapsed,0ms)}.b3-finale-enter .b3-finish-content{animation-delay:calc(1050ms + var(--finale-elapsed,0ms))}.b3-finale-enter .b3-defeated>img{animation-delay:calc(550ms + var(--finale-elapsed,0ms))}.b3-finale-enter .b3-soul{animation-delay:calc(800ms + var(--finale-elapsed,0ms))}
+/* Shared icon sizing must never shrink the full-screen effects canvas. */
+.b3-fx>svg{width:100vw;height:100vh;max-width:none;max-height:none}
