@@ -1,0 +1,39 @@
+/* All scenery shares the artwork's 1672 × 941 camera. No combat state or hit targets. */
+.in-battle .scenery-canvas{width:max(100vw,calc(100dvh * 1.776833));height:auto;aspect-ratio:1672/941;top:50%;transform:translate(-50%,-50%);animation:none;will-change:auto}
+.in-battle .scenery-canvas .battle-backdrop{background-size:100% 100%;background-position:center}
+.living-sky{position:absolute;inset:0;clip-path:polygon(57% 0,75% 0,87% 15%,88% 22%,76% 27%,68% 17%,60% 20%,47% 22%,42% 13%);overflow:hidden}
+.living-cloud{position:absolute;left:43%;top:4%;width:26%;height:13%;background:radial-gradient(ellipse at 27% 65%,#f7b9a9aa 0 18%,transparent 48%),radial-gradient(ellipse at 52% 45%,#ffe1bfbb 0 21%,transparent 51%),radial-gradient(ellipse at 76% 69%,#ffd0b299 0 20%,transparent 48%);filter:blur(3px);opacity:.55;animation:b3-cloud-drift 130s linear infinite}
+.cloud-1{top:12%;width:19%;height:9%;opacity:.35;animation-duration:180s;animation-delay:-70s}.cloud-2{top:0;width:32%;opacity:.32;animation-duration:210s;animation-delay:-130s}
+.living-sun{position:absolute;left:83%;top:6%;width:9%;height:16%;border-radius:50%;background:radial-gradient(ellipse,#fff8ccdd 0 12%,#ffe6a088 25%,#ffd27733 45%,transparent 70%);mix-blend-mode:screen;animation:b3-sun-travel 240s ease-in-out infinite alternate}
+.sun-rays{left:62%;top:-9%;width:43%;height:63%;animation:b3-ray-travel 240s ease-in-out infinite alternate;opacity:.6}
+/* Narrow highlights follow each painted fall, flowing down into soft spray. */
+.waterfall-one{left:59.65%;top:38.7%;width:3.65%;height:8%;clip-path:polygon(8% 0,96% 0,82% 76%,100% 100%,4% 100%,19% 55%);opacity:.64}
+.waterfall-two{left:65.35%;top:38.7%;width:3.1%;height:5.2%;opacity:.48}
+.water-flow:before{inset:-100% -5%;background:repeating-linear-gradient(0deg,transparent 0 8px,#e0ffffaa 10px,#89d9ea66 13px,transparent 20px),repeating-linear-gradient(91deg,transparent 0 4px,#c9faff77 5px,transparent 7px);animation:b3-water-current 1.25s linear infinite}
+.waterfall-two:before{animation-duration:1.6s}
+.living-spray{position:absolute;left:59%;top:44%;width:6%;height:4%;border-radius:50%;background:radial-gradient(ellipse,#c5f8f983,transparent 65%);filter:blur(3px);animation:b3-spray 3.2s ease-in-out infinite alternate;mix-blend-mode:screen}.spray-two{left:64.6%;top:42%;width:5%;animation-delay:-1.7s}
+.living-river{position:absolute;left:45%;top:46%;width:17%;height:3%;border-radius:50%;background:repeating-radial-gradient(ellipse at 67% 40%,transparent 0 8px,#c4f8f955 10px,transparent 12px 20px);mask-image:radial-gradient(ellipse,#000,transparent 68%);animation:b3-river 4s linear infinite;opacity:.4}
+.living-canopy{position:absolute;inset:0;background:url('assets/briarwood-battlefield-v2.webp') 0 0/100% 100%;transform-origin:10% 12%;animation:b3-canopy 9s ease-in-out infinite alternate;clip-path:polygon(0 0,55% 0,55% 9%,47% 16%,41% 15%,37% 26%,30% 27%,29% 17%,23% 15%,20% 25%,14% 22%,10% 15%,0 11%)}
+.canopy-right{transform-origin:98% 8%;clip-path:polygon(72% 0,100% 0,100% 15%,95% 15%,91% 10%,85% 13%,81% 11%,78% 13%,72% 8%);animation-duration:11s;animation-delay:-4s}
+.living-flock{position:absolute;left:43%;top:17%;width:160px;height:50px;animation:b3-flock 51s linear infinite;opacity:0}
+.living-bird{position:absolute;left:var(--bx);top:var(--by);width:15px;height:8px;display:flex;transform:scale(.65)}
+.living-bird b{width:8px;height:5px;border-top:2px solid #334755;border-radius:80% 80% 0 0;transform-origin:right center;animation:b3-wing var(--flap) ease-in-out infinite alternate}.living-bird b+b{transform-origin:left center;animation-direction:alternate-reverse}
+.living-leaves,.living-bugs{position:absolute;inset:0;overflow:hidden}
+.living-leaves>i{position:absolute;left:0;top:var(--y);opacity:0;animation:b3-leaf-flight var(--duration) var(--delay) linear infinite}.living-leaves b{display:block;width:12px;height:5px;border-radius:90% 0 90% 0;background:#b1ae4e;box-shadow:inset 0 -1px #4c632d;animation:b3-leaf-tumble 2s ease-in-out infinite alternate;transform:scale(var(--scale))}
+.living-bugs>i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:#ffe5a5;box-shadow:0 0 5px #f8d56b;opacity:0;animation:b3-bug var(--duration) var(--delay) ease-in-out infinite}
+.living-gust{position:absolute;left:-30%;top:58%;width:65%;height:17%;background:radial-gradient(ellipse,#d3b17b20,transparent 65%);transform:skewX(-25deg);opacity:0;animation:b3-gust 19s -6s ease-in-out infinite}
+@keyframes b3-water-current{to{background-position:0 40px,1px 40px}}
+@keyframes b3-spray{from{transform:translate(-3%,-2%) scale(.9);opacity:.4}to{transform:translate(5%,-10%) scale(1.15);opacity:.8}}
+@keyframes b3-river{to{background-position:32px 2px}}
+@keyframes b3-cloud-drift{from{transform:translateX(-45%)}to{transform:translateX(160%)}}
+@keyframes b3-sun-travel{to{transform:translate(-24%,18%);opacity:.8}}
+@keyframes b3-ray-travel{from{transform:rotate(-3deg);opacity:.35}to{transform:translate(-2%,2%) rotate(4deg);opacity:.65}}
+@keyframes b3-canopy{from{transform:rotate(-.12deg)}to{transform:rotate(.22deg)}}
+@keyframes b3-flock{0%{transform:translate(0,0) scale(.65);opacity:0}5%{opacity:.7}48%{opacity:.7}55%,100%{transform:translate(620px,-35px) scale(.5);opacity:0}}
+@keyframes b3-wing{from{transform:rotate(-22deg) scaleY(.55)}to{transform:rotate(24deg) scaleY(1.2)}}
+@keyframes b3-leaf-flight{0%{transform:translate(-20px,0);opacity:0}8%{opacity:.65}75%{opacity:.5}95%,100%{transform:translate(1800px,100px);opacity:0}}
+@keyframes b3-leaf-tumble{to{rotate:210deg;translate:0 20px;scale:.7 1}}
+@keyframes b3-bug{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:.65;transform:translate(14px,-9px)}55%{opacity:.2;transform:translate(-7px,-22px)}80%{opacity:.55;transform:translate(20px,-30px)}}
+@keyframes b3-gust{0%,35%,100%{opacity:0;translate:0 0}45%{opacity:.7}65%{opacity:0;translate:180% -12%}}
+@media(max-width:600px){.living-leaves>i:nth-child(n+5),.living-bugs>i:nth-child(n+6),.cloud-2{display:none}.living-canopy{animation:none}}
+@media(prefers-reduced-motion:reduce){.scene-layer .arena-atmosphere *,.scene-layer .arena-atmosphere *:before{animation:none!important;will-change:auto}.living-leaves,.living-bugs,.living-flock,.living-gust,.living-river,.living-spray{display:none}.living-sun{opacity:.4}}
