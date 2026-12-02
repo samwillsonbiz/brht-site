@@ -1,3 +1,4 @@
+import {clearArenaEffects,playHeroActions,finishScene} from './arena-effects.js';
 import {motionEventsSince,playMotionEvents} from './action-presentation.js';
 import {preloadHeroAnimations} from './hero-animation.js';
 import {playAttack} from './combat-fx.js';
@@ -5,10 +6,10 @@ import {playAttack} from './combat-fx.js';
 let previous=null;
 export function captureStage(root){return [...root.querySelectorAll('.r-fighter[data-player],.od-hand-card,.r-revealed')].map(el=>({key:el.dataset.player!==undefined?'hero-'+el.dataset.player:el.dataset.revealPlayer!==undefined?'reveal-'+el.dataset.revealPlayer:el.querySelector('[data-card]')?.dataset.card,rect:el.getBoundingClientRect()}));}
 export function animateStage(root,before,state,active,options={}){
- if(!active||!state){previous=null;return;}
+ if(!active||!state){clearArenaEffects();previous=null;return;}
  preloadHeroAnimations(state.players);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!before.length)previous=null;
+ if(!before.length){clearArenaEffects();previous=null;}
  const motions=previous?motionEventsSince(state,previous.motionSerial||0):[],moved=new Set(motions.filter(e=>['move','token-move','push','pull','swap','shadow-swap'].includes(e.kind)).map(e=>e.player));
  const old=new Map(before.map(e=>[e.key,e.rect]));
  for(const el of root.querySelectorAll('.r-fighter[data-player],.od-hand-card,.r-revealed')){
@@ -16,6 +17,7 @@ export function animateStage(root,before,state,active,options={}){
   if(!reduced&&from&&!(key.startsWith('hero-')&&moved.has(Number(el.dataset.player)))&&(Math.abs(from.x-to.x)>2||Math.abs(from.y-to.y)>2))el.animate([{translate:`${from.x-to.x}px ${from.y-to.y}px`},{translate:'0px 0px'}],{duration:key.startsWith('hero')?430:220,easing:'cubic-bezier(.2,.75,.3,1)'});
   else if(!reduced&&!from)el.animate([{opacity:0,translate:'0px 18px'},{opacity:1,translate:'0px 0px'}],{duration:300,easing:'ease-out'});
  }
+ if(previous)playHeroActions(root,state,motions,options.card);
  if(previous)playMotionEvents(root,state,motions,options.card,options.sound);
  const result=state.lastResult,resultKey=result?.hits?.length?`${state.round}:${state.reveal}:${state.attackIndex}:${state.activeSource}:${result.hits.length}`:null;
  const struck=!!(previous&&resultKey&&resultKey!==previous.resultKey);
@@ -27,5 +29,6 @@ export function animateStage(root,before,state,active,options={}){
   const fighter=root.querySelector(`.r-fighter[data-player="${i}"]`);if(!fighter)return;
   if((delta&&!struck)||shield>0||coins>0){const text=document.createElement('span');text.className='stage-float '+(delta<0?'hurt':delta>0?'heal':shield>0?'shield':'coin');text.textContent=delta?`${delta>0?'+':''}${delta}`:shield>0?`◇ +${shield}`:`● +${coins}`;fighter.append(text);if(!reduced){text.animate([{opacity:0,translate:'0 12px'},{opacity:1,offset:.15},{opacity:1,offset:.7},{opacity:0,translate:'0 -45px'}],{duration:1450,fill:'forwards'});if(delta<0)fighter.querySelector('img')?.animate([{filter:'brightness(2)'},{filter:'brightness(1)',offset:.3},{filter:'brightness(1)'}],{duration:550});}setTimeout(()=>text.remove(),1500);}
  });}
- previous={motionSerial:state.motionSerial||0,resultKey,playKey,round:state.round,hp:state.players.map(p=>p.hp),block:state.players.map(p=>p.block),coins:state.players.map(p=>p.coins)};
+ const finishAt=finishScene(root,state,previous,reduced);
+ previous={finishAt,phase:state.phase,motionSerial:state.motionSerial||0,resultKey,playKey,round:state.round,hp:state.players.map(p=>p.hp),block:state.players.map(p=>p.block),coins:state.players.map(p=>p.coins)};
 }
