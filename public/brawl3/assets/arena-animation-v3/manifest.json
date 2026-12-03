@@ -1,0 +1,22 @@
+{
+  "grid": [
+    8,
+    8
+  ],
+  "frames": 64,
+  "cell": [
+    256,
+    256
+  ],
+  "water": {
+    "file": "water-registered-64.webp",
+    "seconds": 12.8,
+    "fixedSilhouette": true
+  },
+  "fire": {
+    "file": "fire-registered-64.webp",
+    "seconds": 6.4,
+    "base": 224
+  },
+  "source": "Existing imagegen drawings registered and interpolated; no new painted content synthesized."
+}
