@@ -37,3 +37,15 @@
 @keyframes b3-gust{0%,35%,100%{opacity:0;translate:0 0}45%{opacity:.7}65%{opacity:0;translate:180% -12%}}
 @media(max-width:600px){.living-leaves>i:nth-child(n+5),.living-bugs>i:nth-child(n+6),.cloud-2{display:none}.living-canopy{animation:none}}
 @media(prefers-reduced-motion:reduce){.scene-layer .arena-atmosphere *,.scene-layer .arena-atmosphere *:before{animation:none!important;will-change:auto}.living-leaves,.living-bugs,.living-flock,.living-gust,.living-river,.living-spray{display:none}.living-sun{opacity:.4}}
+
+/* Illustrated 16-frame loops replace the water/fire painted into the old plate. */
+.in-battle .scenery-canvas .battle-backdrop{background-image:linear-gradient(180deg,#0b172845 0%,#0b172805 25%,#0b17281a 65%,#0a141bdd 93%,#0a141b 100%),url('assets/arena-animation-v2/clean-plate.webp')}
+.living-canopy{background-image:url('assets/arena-animation-v2/clean-plate.webp')}
+.water-flow,.living-spray,.living-river{display:none!important}
+.arena-sprite{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;animation:b3-painted-frames 1.333333s steps(1,end) infinite}
+.sprite-fire{background-image:url('assets/arena-animation-v2/fire-16.webp');width:10%;height:16%;top:28.7%;left:-.6%}
+.fire-right{left:90.2%;animation-delay:-.583333s;transform:scaleX(-1)}
+.sprite-water{background-image:url('assets/arena-animation-v2/water-16.webp');width:4.8%;height:14%;top:34.4%;left:58.85%;opacity:.82;animation-duration:1.6s;mask-image:linear-gradient(transparent,#000 12% 83%,transparent 99%)}
+.water-far{left:64.1%;width:4.8%;height:10.7%;top:35.6%;animation-delay:-.7s;opacity:.72}
+@keyframes b3-painted-frames{0%{background-position:0% 0%}6.25%{background-position:33.3333% 0%}12.5%{background-position:66.6667% 0%}18.75%{background-position:100% 0%}25%{background-position:0% 33.3333%}31.25%{background-position:33.3333% 33.3333%}37.5%{background-position:66.6667% 33.3333%}43.75%{background-position:100% 33.3333%}50%{background-position:0% 66.6667%}56.25%{background-position:33.3333% 66.6667%}62.5%{background-position:66.6667% 66.6667%}68.75%{background-position:100% 66.6667%}75%{background-position:0% 100%}81.25%{background-position:33.3333% 100%}87.5%{background-position:66.6667% 100%}93.75%{background-position:100% 100%}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.arena-sprite{animation:none!important;background-position:0 0}}
