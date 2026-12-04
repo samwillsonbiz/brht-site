@@ -73,3 +73,6 @@ body.in-lobby{--ff-ink:#202d30;--ff-paper:#fff1d6;--ff-cyan:#8bc9c4;--ff-lime:#d
 @media(max-height:519px){.ff-card-grid .ff-choice{width:min(100cqw,calc((100cqh - 32px)*5/7),350px)}.ff-choice .ff-pick{display:flex;gap:5px}.ff-choice .ff-select-label{min-height:25px;padding:4px 3px;font-size:10px}.ff-choice .ff-pick-mark{width:21px;height:21px;font-size:16px;top:-8px;right:-8px}}
 .ff-choice .r-card.c-designed .r-card-head>strong{font-size:6cqw;min-width:8cqw}
 .in-lobby .ff-steps button[aria-current]:hover:not(:disabled){background:#8bc9c4}
+
+/* Kira is the shortest fighter: selection preview only, feet remain grounded. */
+.in-lobby .ff-fighter-kira{transform:scale(.82);transform-origin:center bottom;object-position:center bottom}
