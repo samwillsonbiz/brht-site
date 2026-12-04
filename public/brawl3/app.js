@@ -64,10 +64,10 @@ function setupResize(){cancelAnimationFrame(setupResizeFrame);setupResizeFrame=r
 window.addEventListener('resize',setupResize);window.visualViewport?.addEventListener('resize',setupResize);
 function browseSetup(delta){const browser=app.querySelector('.ff-browser');if(screen!=='setup'||dialog.open||!browser)return;const next=Number(browser.dataset.page)+delta;if(next<0||next>=Number(browser.dataset.pages))return;setupPage=next;render();app.querySelector('.ff-browser')?.focus({preventScroll:true});}
 let setupGesture=null,suppressSetupClick=0,lastSetupWheel=0;
-document.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0&&e.target.closest('.ff-browser')&&!dialog.open)setupGesture={x:e.clientX,y:e.clientY,id:e.pointerId};});
+document.addEventListener('pointerdown',e=>{if(e.isPrimary)suppressSetupClick=0;if(e.isPrimary&&e.button===0&&e.target.closest('.ff-browser')&&!dialog.open)setupGesture={x:e.clientX,y:e.clientY,id:e.pointerId};});
 document.addEventListener('pointerup',e=>{if(!setupGesture||e.pointerId!==setupGesture.id)return;const dx=e.clientX-setupGesture.x,dy=e.clientY-setupGesture.y;setupGesture=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){suppressSetupClick=performance.now()+350;browseSetup(dx<0?1:-1);}});
 document.addEventListener('pointercancel',()=>{setupGesture=null;});
-document.addEventListener('click',e=>{if(performance.now()<suppressSetupClick&&e.target.closest('.ff-browser')){e.preventDefault();e.stopImmediatePropagation();}},true);
+document.addEventListener('click',e=>{if(e.detail>0&&performance.now()<suppressSetupClick&&e.target.closest('.ff-browser')){suppressSetupClick=0;e.preventDefault();e.stopImmediatePropagation();}},true);
 document.addEventListener('keydown',e=>{if(!dialog.open&&screen==='setup'&&e.target.closest('.ff-browser')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();browseSetup(e.key==='ArrowRight'?1:-1);}});
 document.addEventListener('wheel',e=>{if(screen==='setup'&&!dialog.open&&e.target.closest('.ff-browser')&&Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>10){e.preventDefault();if(performance.now()-lastSetupWheel>250){lastSetupWheel=performance.now();browseSetup(e.deltaX>0?1:-1);}}},{passive:false});
 function privateActor(){const s=g.s;if(s.phase==='program')return s.committed.findIndex(x=>!x);if(s.prompt)return s.prompt.player;if(s.phase==='reaction')return s.turn;if(s.phase==='shop')return s.shopTurn;return -1;}
