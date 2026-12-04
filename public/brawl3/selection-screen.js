@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export const SETUP_STEPS=['loadout','deck','fury','loot'];
 const identity={
  PIR:{name:'Mara',style:'Flexible',line:'A dirty trick for every situation.',play:'Flexible mid-range pressure',best:'Players who like to adapt.',crop:[435,130,420]},
- NIN:{name:'Kira',style:'Fast',line:'Be somewhere else before they hit back.',play:'Tempo and precise movement',best:'Players who like to outmanoeuvre.',crop:[460,178,440]},
+ NIN:{name:'Kira',style:'Fast',line:'Be somewhere else before they hit back.',play:'Tempo and precise movement',best:'Players who like to outmanoeuvre.',crop:[490,250,420]},
  BRU:{name:'Bram',style:'Powerful',line:'Get close. Stand firm. Hit hard.',play:'Close pressure and resilience',best:'Players who like to stand their ground.',crop:[565,45,470]},
  MAG:{name:'Hexley',style:'Tricky',line:'A little magic. A very unfair advantage.',play:'Range and trap control',best:'Players who like to plan ahead.',crop:[465,219,450]},
 };

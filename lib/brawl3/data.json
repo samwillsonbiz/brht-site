@@ -1078,7 +1078,7 @@
       "attackText": "Hit for 2 at Range 1.",
       "reactionText": "Either player's attack. Gain 2 Block.",
       "text": "Hit for 2 at Range 1. OR Either player's attack. Gain 2 Block.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b01.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1087,7 +1087,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Needle Jab. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B02",
@@ -1121,7 +1122,7 @@
       "attackText": "Move up to 2. Hit for 2 at Range 1.",
       "reactionText": "Your attack only. Move up to 2.",
       "text": "Move up to 2. Hit for 2 at Range 1. OR Your attack only. Move up to 2.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b02.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1130,7 +1131,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Silent Entry. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B03",
@@ -1160,7 +1162,7 @@
       "attackText": "Hit for 2 at Range 2–3.",
       "reactionText": "Your attack only. +1 damage.",
       "text": "Hit for 2 at Range 2–3. OR Your attack only. +1 damage.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b03.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1169,7 +1171,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Throwing Star. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B04",
@@ -1203,7 +1206,7 @@
       "attackText": "Move up to 1. Hit for 3 at Range 1.",
       "reactionText": "Either player's attack. Gain 2 Block.",
       "text": "Move up to 1. Hit for 3 at Range 1. OR Either player's attack. Gain 2 Block.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b04.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1212,7 +1215,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Palm Strike. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B05",
@@ -1246,7 +1250,7 @@
       "attackText": "Hit for 2 at Range 1. After the strike: Move up to 2.",
       "reactionText": "Either player's attack. Move up to 1.",
       "text": "Hit for 2 at Range 1. After the strike: Move up to 2. OR Either player's attack. Move up to 1.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b05.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1255,7 +1259,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Fading Step. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B06",
@@ -1297,7 +1302,7 @@
       "attackText": "Move up to 1. Hit for 2 at Range 1. On hit: push the rival up to 1.",
       "reactionText": "Either player's attack. Range 1: Push the rival up to 1.",
       "text": "Move up to 1. Hit for 2 at Range 1. On hit: push the rival up to 1. OR Either player's attack. Range 1: Push the rival up to 1.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b06.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1306,7 +1311,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Heel Hook. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B07",
@@ -1336,16 +1342,17 @@
       "attackText": "Hit for 3 at Range 1.",
       "reactionText": "Your attack only. +1 damage.",
       "text": "Hit for 3 at Range 1. OR Your attack only. +1 damage.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b07.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
-      "artRatio": 1,
+      "artRatio": 1.003154574132492,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Pressure Point. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B08",
@@ -1380,16 +1387,17 @@
       "attackText": "Hit for 3 at Range 1–2. On hit: push the rival up to 1.",
       "reactionText": "Either player's attack. Gain 2 Block.",
       "text": "Hit for 3 at Range 1–2. On hit: push the rival up to 1. OR Either player's attack. Gain 2 Block.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b08.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
-      "artRatio": 1,
+      "artRatio": 1.003154574132492,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Crescent Kick. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B09",
@@ -1419,16 +1427,17 @@
       "attackText": "Hit for 3 at Range 2–3.",
       "reactionText": "Your attack only. +1 maximum Range.",
       "text": "Hit for 3 at Range 2–3. OR Your attack only. +1 maximum Range.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b09.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
-      "artRatio": 1,
+      "artRatio": 1.003154574132492,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Kunai Cast. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B10",
@@ -1462,7 +1471,7 @@
       "attackText": "Move up to 1. Hit for 1 at Range 1.",
       "reactionText": "Your attack only. +1 damage.",
       "text": "Move up to 1. Hit for 1 at Range 1. OR Your attack only. +1 damage.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b10.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1471,7 +1480,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: False Opening. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B11",
@@ -1505,7 +1515,7 @@
       "attackText": "Move up to 2. Hit for 2 at Range 1.",
       "reactionText": "Either player's attack. Move up to 2.",
       "text": "Move up to 2. Hit for 2 at Range 1. OR Either player's attack. Move up to 2.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b11.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1514,7 +1524,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Wall Runner. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B12",
@@ -1556,7 +1567,7 @@
       "attackText": "Move up to 1. Hit for 2 at Range 1. After the strike: Move up to 1.",
       "reactionText": "Either player's attack. Move up to 1. Gain 1 Block.",
       "text": "Move up to 1. Hit for 2 at Range 1. After the strike: Move up to 1. OR Either player's attack. Move up to 1. Gain 1 Block.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b12.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1565,7 +1576,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Crossing Step. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B13",
@@ -1599,7 +1611,7 @@
       "attackText": "Gain 1 Block. Hit for 2 at Range 1.",
       "reactionText": "Enemy attack only. Gain 3 Block.",
       "text": "Gain 1 Block. Hit for 2 at Range 1. OR Enemy attack only. Gain 3 Block.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b13.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1608,7 +1620,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Guarding Palm. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B14",
@@ -1642,7 +1655,7 @@
       "attackText": "Move up to 1. Hit for 4 at Range 1.",
       "reactionText": "Either player's attack. Draw 1.",
       "text": "Move up to 1. Hit for 4 at Range 1. OR Either player's attack. Draw 1.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b14.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1651,7 +1664,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Falling Elbow. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-B15",
@@ -1689,7 +1703,7 @@
       "attackText": "Move up to 1. Hit for 2 at Range 1–2.",
       "reactionText": "Your attack only. +1 damage. +1 maximum Range.",
       "text": "Move up to 1. Hit for 2 at Range 1–2. OR Your attack only. +1 damage. +1 maximum Range.",
-      "art": "assets/hero-ninja.webp",
+      "art": "assets/kira-v2/nin-b15.webp",
       "artIndex": 0,
       "artCols": 1,
       "artRows": 1,
@@ -1698,7 +1712,8 @@
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
-      "reactionPresentation": "slash"
+      "reactionPresentation": "slash",
+      "artAlt": "Kira Quickshadow: Measured Cut. Basic illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "BRU-B01",
@@ -3560,17 +3575,17 @@
       "attackText": "Move up to 1. Hit for 3 at Range 1. After the strike: Move up to 1.",
       "reactionText": "Either player's attack. Move up to 2.",
       "text": "Move up to 1. Hit for 3 at Range 1. After the strike: Move up to 1. OR Either player's attack. Move up to 2.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
+      "art": "assets/kira-v2/nin-s01.webp",
       "artIndex": 0,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Vanishing Cut. Special action illustration."
+      "artAlt": "Kira Quickshadow: Vanishing Cut. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S02",
@@ -3600,17 +3615,17 @@
       "attackText": "Hit for 4 at Range 2–3.",
       "reactionText": "Your attack only. +2 damage.",
       "text": "Hit for 4 at Range 2–3. OR Your attack only. +2 damage.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 1,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s02.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 0.9968553459119497,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Thousand Needles. Special action illustration."
+      "artAlt": "Kira Quickshadow: Thousand Needles. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S03",
@@ -3656,17 +3671,17 @@
       "attackText": "Move up to 2. Hit for 3 at Range 1–2. On hit: push the rival up to 1.",
       "reactionText": "Enemy attack only. Range 1: Push the rival up to 1. Gain 1 Block.",
       "text": "Move up to 2. Hit for 3 at Range 1–2. On hit: push the rival up to 1. OR Enemy attack only. Range 1: Push the rival up to 1. Gain 1 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 2,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s03.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Crosswind Kick. Special action illustration."
+      "artAlt": "Kira Quickshadow: Crosswind Kick. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S04",
@@ -3700,17 +3715,17 @@
       "attackText": "Hit for 3 at Range 1. After the strike: Move up to 1.",
       "reactionText": "Enemy attack only. Gain 4 Block.",
       "text": "Hit for 3 at Range 1. After the strike: Move up to 1. OR Enemy attack only. Gain 4 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 3,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s04.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Perfect Deflection. Special action illustration."
+      "artAlt": "Kira Quickshadow: Perfect Deflection. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S05",
@@ -3744,17 +3759,17 @@
       "attackText": "Move up to 3. Hit for 3 at Range 1.",
       "reactionText": "Your attack only. Move up to 2.",
       "text": "Move up to 3. Hit for 3 at Range 1. OR Your attack only. Move up to 2.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 4,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s05.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 0.9968553459119497,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Shadow Pursuit. Special action illustration."
+      "artAlt": "Kira Quickshadow: Shadow Pursuit. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S06",
@@ -3792,17 +3807,17 @@
       "attackText": "Move up to 1. Hit for 4 at Range 1.",
       "reactionText": "Either player's attack. Move up to 1. Gain 1 Block.",
       "text": "Move up to 1. Hit for 4 at Range 1. OR Either player's attack. Move up to 1. Gain 1 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 5,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s06.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Nerve Strike. Special action illustration."
+      "artAlt": "Kira Quickshadow: Nerve Strike. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S07",
@@ -3836,17 +3851,17 @@
       "attackText": "Move up to 1. Hit for 4 at Range 1–2.",
       "reactionText": "Your attack only. +2 damage.",
       "text": "Move up to 1. Hit for 4 at Range 1–2. OR Your attack only. +2 damage.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 6,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s07.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1.003154574132492,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Falling Star. Special action illustration."
+      "artAlt": "Kira Quickshadow: Falling Star. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S08",
@@ -3888,17 +3903,17 @@
       "attackText": "Move up to 1. Hit for 2 at Range 1. After the strike: Move up to 2.",
       "reactionText": "Either player's attack. Move up to 1. Gain 2 Block.",
       "text": "Move up to 1. Hit for 2 at Range 1. After the strike: Move up to 2. OR Either player's attack. Move up to 1. Gain 2 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 7,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s08.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Untouchable. Special action illustration."
+      "artAlt": "Kira Quickshadow: Untouchable. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S09",
@@ -3940,17 +3955,17 @@
       "attackText": "Move up to 1. Gain 1 Hero token. Hit for 2 at Range 1–2.",
       "reactionText": "Either player's attack. Gain 1 Hero token. Gain 1 Block.",
       "text": "Move up to 1. Gain 1 Hero token. Hit for 2 at Range 1–2. OR Either player's attack. Gain 1 Hero token. Gain 1 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 8,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s09.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1.003154574132492,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Find Your Flow. Special action illustration."
+      "artAlt": "Kira Quickshadow: Find Your Flow. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S10",
@@ -3993,17 +4008,17 @@
       "attackText": "Move up to 1. Hit for 2 at Range 1–2. On hit: draw 1.",
       "reactionText": "Either player's attack. Draw 1. Gain 1 Block.",
       "text": "Move up to 1. Hit for 2 at Range 1–2. On hit: draw 1. OR Either player's attack. Draw 1. Gain 1 Block.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 9,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s10.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Read the Opening. Special action illustration."
+      "artAlt": "Kira Quickshadow: Read the Opening. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S11",
@@ -4033,17 +4048,17 @@
       "attackText": "Hit for 3 at Range 1–3.",
       "reactionText": "Your attack only. +2 maximum Range.",
       "text": "Hit for 3 at Range 1–3. OR Your attack only. +2 maximum Range.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 10,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s11.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 0.9968553459119497,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Steel Blossom. Special action illustration."
+      "artAlt": "Kira Quickshadow: Steel Blossom. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-S12",
@@ -4081,17 +4096,17 @@
       "attackText": "Move up to 1. Hit for 5 at Range 1.",
       "reactionText": "Your attack only. Move up to 1. +1 damage.",
       "text": "Move up to 1. Hit for 5 at Range 1. OR Your attack only. Move up to 1. +1 damage.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 11,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-s12.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Dragon Heel. Special action illustration."
+      "artAlt": "Kira Quickshadow: Dragon Heel. Special illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "BRU-S01",
@@ -5370,17 +5385,17 @@
       "attackText": "Move up to 2. Hit for 6 at Range 1–2.",
       "reactionText": "Your attack only. Move up to 2. +2 damage.",
       "text": "Move up to 2. Hit for 6 at Range 1–2. OR Your attack only. Move up to 2. +2 damage.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 12,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-f01.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: A Thousand Silent Cuts. Fury action illustration."
+      "artAlt": "Kira Quickshadow: A Thousand Silent Cuts. Fury illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-F02",
@@ -5418,17 +5433,17 @@
       "attackText": "Move up to 2. Hit for 6 at Range 1.",
       "reactionText": "Enemy attack only. Gain 4 Block. Draw 1.",
       "text": "Move up to 2. Hit for 6 at Range 1. OR Enemy attack only. Gain 4 Block. Draw 1.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 13,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-f02.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 0.9968553459119497,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: The Perfect Opening. Fury action illustration."
+      "artAlt": "Kira Quickshadow: The Perfect Opening. Fury illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "NIN-F03",
@@ -5470,17 +5485,17 @@
       "attackText": "Move up to 2. Hit for 4 at Range 1–2. After the strike: Move up to 2.",
       "reactionText": "Enemy attack only. Move up to 2. Heal 2.",
       "text": "Move up to 2. Hit for 4 at Range 1–2. After the strike: Move up to 2. OR Enemy attack only. Move up to 2. Heal 2.",
-      "art": "assets/card-art-v1/nin-specials-fury.webp",
-      "artIndex": 14,
-      "artCols": 3,
-      "artRows": 5,
-      "artRatio": 0.9995882231830349,
+      "art": "assets/kira-v2/nin-f03.webp",
+      "artIndex": 0,
+      "artCols": 1,
+      "artRows": 1,
+      "artRatio": 1,
       "cost": null,
       "reveal": null,
       "slow": 0,
       "presentation": "slash",
       "reactionPresentation": "slash",
-      "artAlt": "Kira Quickshadow: Gone Before the Echo. Fury action illustration."
+      "artAlt": "Kira Quickshadow: Gone Before the Echo. Fury illustration featuring her burgundy scarf, gold accessories and high topknot."
     },
     {
       "id": "BRU-F01",
