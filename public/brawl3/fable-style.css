@@ -1,0 +1,75 @@
+/* Approved Fable Fury art direction. Combat geometry and interactions stay in stage.css. */
+
+/* Review only. Neutral UI, standard 2.5 x 3.5 inch card proportions. */
+body.in-lobby{--ff-ink:#202d30;--ff-paper:#fff1d6;--ff-cyan:#8bc9c4;--ff-lime:#d1e493;--ff-stroke:#796e56}
+.in-lobby .ff-setup{background-image:linear-gradient(#15272b25,#15272b35),url('assets/selection/backdrop.webp')}
+.in-lobby .ff-header,.in-lobby .ff-footer{background:#202d30!important;border-color:#101b1e;box-shadow:inset 0 1px #c7b88655}
+.in-lobby .ff-steps button{border-color:#142528;box-shadow:inset 0 0 0 2px #d9c596,0 3px #111c1e;border-radius:7px}
+.in-lobby .ff-steps button[aria-current]{background:#8bc9c4;box-shadow:inset 0 0 0 2px #c9e5da,0 3px #111c1e}
+.in-lobby .ff-step-number{border-color:#395353}.in-lobby .ff-step-number.complete{background:#d1e493}
+.in-lobby .ff-context,.in-lobby .ff-identity,.in-lobby .ff-stage-name{border-color:#8b7a5b;background:#fff1d6f5;border-radius:7px;box-shadow:0 3px #11252a33}
+.in-lobby .ff-hero-facts>div>b{color:#486a65}.in-lobby .ff-hero-facts>div+div{border-color:#c2b28c}
+.in-lobby .ff-roster button{border-color:#243b3d;box-shadow:inset 0 0 0 3px #c5b991,0 4px #142b3044;border-radius:9px}
+.in-lobby .ff-roster button.is-chosen{box-shadow:inset 0 0 0 3px #8bc9c4,0 0 0 2px #8bc9c4,0 4px #142b3044}
+.in-lobby .ff-roster-art{background:radial-gradient(#a5bdb3,#546e69)}
+.in-lobby .ff-pick-mark{border-color:#243b3d;background:#d1e493;box-shadow:none}
+.in-lobby .ff-footer .ff-primary,.in-lobby .ff-footer .ff-secondary{border-color:#142b30;border-radius:7px;color:#223336;box-shadow:inset 0 0 0 2px #fce6b2,0 3px #101b1e}
+.in-lobby .ff-footer .ff-primary{background:linear-gradient(#f4d78c,#d9ac53)}
+.in-lobby .ff-browser>.ff-page-button{border-color:#344b47;color:#243b3d;border-radius:7px}
+.in-lobby .ff-slot{border-color:#9eb4a4!important;background:#142b30!important}.in-lobby .ff-slot.filled{background:#fff1d6!important}
+
+
+/* Styling only. No positioning, sizing, layout or behaviour changes. */
+.in-battle .scenery-canvas .battle-backdrop{background-image:linear-gradient(180deg,#10262d65,transparent 28%,transparent 64%,#081a22e6 95%),url('assets/briarwood-illustrated-natural.webp')!important}
+.in-battle .arena-atmosphere{visibility:hidden}
+.in-battle .battle-vignette{background:linear-gradient(#071c2977,transparent 22%,transparent 65%,#071822bb),radial-gradient(ellipse,transparent 50%,#0c283133)}
+.in-battle .topbar{background:linear-gradient(#102a30cc,transparent)}
+.r-battle .r-hud h2,.r-battle .r-round h1{color:#fff1d1;text-shadow:0 2px 1px #1b3030,0 2px 8px #102323}
+.r-battle .r-hud>button{background:#1b3638dc;border-color:#b2a67b}
+.r-battle .r-hp{background:#213437;border-color:#f2d59b;box-shadow:0 2px 2px #102b30}
+.r-battle .r-hp>span{background:linear-gradient(#edaa77,#c76542)}
+.r-battle .r-resources{color:#fff0ce}.r-battle .r-resources>b{color:#fff6e0}
+.r-battle .r-plan>b{background:#15393cdb;border-color:#c9bb86;border-radius:6px;box-shadow:0 3px 2px #142a3144}
+.r-battle .r-plan>span{color:#fff0cb;text-shadow:0 1px 4px #12282e}
+.r-battle .r-lane>button{background:linear-gradient(#f4dfab15,#12323870);border-color:#ebd79b66;color:#fff0cb}
+.r-battle .r-lane>button.occupied{background:#b4a36133;border-color:#ffe3a0}
+.r-battle .stage-edge-badge{background:#193b39db;border-color:#d8bb78;color:#ffdf98}
+.stage-controls>.primary{background:linear-gradient(#f3d992,#d2aa57);border-color:#f9e5ab;color:#193538;box-shadow:0 4px #66532f,0 7px 15px #0b202855}
+.stage-tools button{color:#fff0cb;text-shadow:0 1px 4px #0a2834}
+.r-battle .core-token-rack{background:#153238dd;border-color:#b0aa7f;box-shadow:0 2px 4px #112a3266}
+.r-battle .r-card.c-designed{box-shadow:-5px 3px 15px #0a202a99}
+/* Show full illustration inside the original art window, without changing its dimensions. */
+.r-card.c-designed .r-card-art{background-color:#e5d8bb}
+.r-card.c-designed .c-art-image{height:100%!important;width:auto!important;max-width:100%;top:0!important;left:50%!important;transform:translateX(-50%)!important}
+.r-card.c-type-special .r-card-art{background-color:#d7cbe1}
+.r-card.c-type-fury .r-card-art{background-color:#e4bea1}
+
+/* Standard 2.5 × 3.5 playing-card faces; selection controls sit outside the face. */
+.ff-card-grid{container-type:size;display:flex;height:100%;align-items:center;justify-content:center;gap:22px;max-width:1200px}
+.ff-card-grid .ff-choice{container-type:inline-size;flex:0 0 auto;width:min(calc((100cqw - (var(--cards) - 1)*22px)/var(--cards)),calc((100cqh - 48px)*5/7),350px);height:auto;min-height:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none}
+.ff-card-grid .ff-choice.is-chosen{box-shadow:none}
+.ff-choice .ff-pick{display:flex;flex-direction:column;height:auto;padding:0;gap:10px;overflow:visible}
+.ff-choice .ff-pick:disabled{opacity:1}
+.ff-choice .r-card.c-designed{font-family:Trebuchet MS,Arial,sans-serif;width:100%;height:auto;min-height:0;aspect-ratio:5/7;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;box-shadow:0 7px 20px #0b202c55;border-style:solid;border-width:2px}
+.ff-choice .r-card.c-designed .r-card-head{height:14cqw!important;min-height:14cqw!important;padding:1.5cqw 2.5cqw;gap:2cqw}
+.ff-choice .r-card.c-designed .r-card-head>b{font-size:5.2cqw;line-height:1.1}
+.ff-choice .r-card.c-designed .c-tier-label{font-size:2.6cqw;line-height:1.1;margin-bottom:.6cqw;letter-spacing:.25cqw}
+.ff-choice .r-card.c-designed .c-tier-label svg{width:2.6cqw;height:2.9cqw}
+.ff-choice .r-card.c-designed .c-speed>span{font-size:6cqw}.ff-choice .r-card.c-designed .c-speed>small{font-size:2.1cqw;margin-top:.5cqw;letter-spacing:.2cqw}
+.ff-choice .r-card.c-designed .r-card-art{height:auto;aspect-ratio:auto;flex:1 1 54cqw;min-height:0;max-height:54cqw}
+.ff-choice .r-card.c-designed .od-card-body{flex:0 0 auto;min-height:0;overflow:visible}
+.ff-choice .r-card.c-designed .c-action-title{padding:1.2cqw 2.7cqw;font-size:2.9cqw;letter-spacing:.1cqw}
+.ff-choice .r-card.c-designed .c-stats{min-height:11cqw;padding:2cqw;gap:0}
+.ff-choice .r-card.c-designed .c-stats>span{gap:1cqw}.ff-choice .r-card.c-designed .c-stats i{font-size:5.2cqw}.ff-choice .r-card.c-designed .c-stats b{font-size:6.6cqw}.ff-choice .r-card.c-designed .c-stats small{font-size:2.5cqw;letter-spacing:.1cqw}
+.ff-choice .r-card.c-designed .r-card-stat{min-height:7.5cqw;padding:1.6cqw 2.7cqw;font-size:3cqw;letter-spacing:.1cqw;gap:1cqw}
+.ff-choice .r-card.c-designed .r-card-stat small{font-size:2.4cqw;letter-spacing:.05cqw}
+.ff-choice .r-card.c-designed .r-card-text{padding:2cqw 2.7cqw;font-size:4.6cqw;line-height:1.25;overflow:visible}
+.ff-choice .r-card.c-designed .r-card-foot{margin-top:auto;min-height:7cqw;padding:1.4cqw 2.7cqw;font-size:2.8cqw;letter-spacing:.2cqw}
+.ff-choice .ff-pick-mark{top:-12px;right:-12px;background:#fff1d6;border-color:#315653;box-shadow:none}.ff-choice.is-chosen .ff-pick-mark{background:#d1e493}
+.ff-choice .ff-select-label{margin:0;min-height:32px;padding:6px 3px;font:800 clamp(10px,4.4cqw,16px)/1.2 FuryBody,sans-serif;border-color:#315653;background:#fff1d6;color:#233c3a;border-radius:6px;white-space:nowrap}
+.ff-choice.is-chosen .ff-select-label{background:#d1e493}
+.in-lobby .ff-roster{align-items:center}.in-lobby .ff-roster button{height:auto;aspect-ratio:5/7;max-height:none;grid-template-rows:minmax(0,1fr) auto auto}
+@media(max-width:619px){.ff-card-grid{gap:12px}.ff-card-grid .ff-choice{width:min(100cqw,calc((100cqh - 43px)*5/7),350px)}.ff-choice .ff-pick{gap:7px}.ff-choice .ff-pick-mark{width:26px;height:26px;font-size:20px;top:-9px;right:-9px}}
+@media(max-height:519px){.ff-card-grid .ff-choice{width:min(100cqw,calc((100cqh - 32px)*5/7),350px)}.ff-choice .ff-pick{display:flex;gap:5px}.ff-choice .ff-select-label{min-height:25px;padding:4px 3px;font-size:10px}.ff-choice .ff-pick-mark{width:21px;height:21px;font-size:16px;top:-8px;right:-8px}}
+.ff-choice .r-card.c-designed .r-card-head>strong{font-size:6cqw;min-width:8cqw}
+.in-lobby .ff-steps button[aria-current]:hover:not(:disabled){background:#8bc9c4}
