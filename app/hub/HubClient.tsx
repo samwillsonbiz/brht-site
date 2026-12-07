@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { ArrowUpRight, AudioLines, Search, Layers3, Eye, Trophy, Headphones, Sun, Ticket, Play, ShoppingBag, Database, Users } from "lucide-react";
 
 export type Project = {
@@ -71,14 +70,9 @@ function ProjectCard({ project }: { project: Project }) {
   </article>;
 }
 
-export default function HubClient({ authenticated, projects }: { authenticated: boolean; projects: Project[] }) {
-  const router = useRouter();
+export default function HubClient({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const categories = order.filter((name) => projects.some((project) => project.category === name));
   const visible = useMemo(() => projects.filter((project) => {
@@ -86,26 +80,6 @@ export default function HubClient({ authenticated, projects }: { authenticated: 
     const haystack = [project.title, project.category, project.kind, project.description, project.href, ...(project.links ?? []).map((link) => link.label + " " + link.href)].join(" ").toLowerCase();
     return (category === "All" || project.category === category) && terms.every((term) => haystack.includes(term));
   }), [projects, query, category]);
-
-  async function login(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    setBusy(true); setError("");
-    try {
-      const response = await fetch("/api/brht/internal-auth", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username, password }) });
-      if (!response.ok) { setError(response.status === 503 ? "Team access is not configured. Contact your BRHT administrator." : "Sign-in failed. Please check your BRHT credentials."); return; }
-      setPassword("");
-      router.refresh();
-    } catch { setError("Could not connect. Please try again."); }
-    finally { setBusy(false); }
-  }
-
-  async function logout() {
-    try {
-      const response = await fetch("/api/brht/internal-auth", { method: "DELETE", credentials: "same-origin" });
-      if (response.ok) { setQuery(""); setCategory("All"); setUsername(""); router.refresh(); }
-    } catch { /* existing session is not falsely marked signed out */ }
-  }
 
   async function share() {
     try { await navigator.clipboard.writeText("https://www.brht.ai/hub"); setCopied(true); }
@@ -117,22 +91,9 @@ export default function HubClient({ authenticated, projects }: { authenticated: 
       <header className="flex flex-wrap items-center justify-between gap-4 py-7 border-b border-white/10">
         <Brand />
         <div className="flex items-center gap-3 text-xs text-slate-300">
-          {authenticated ? <><button onClick={share} type="button" className="rounded-full border border-white/20 px-4 py-2.5 hover:border-[#6ae4ff] hover:text-[#6ae4ff]">{copied ? "Link copied" : "Copy hub link"}</button><button type="button" onClick={logout} className="hover:text-white px-1 py-2">Sign out</button></> : <span className="rounded-full border border-white/15 px-3 py-2">Private workspace</span>}
+          <button onClick={share} type="button" className="rounded-full border border-white/20 px-4 py-2.5 hover:border-[#6ae4ff] hover:text-[#6ae4ff]">{copied ? "Link copied" : "Copy hub link"}</button>
         </div>
       </header>
-      {!authenticated ? <section className="grid min-h-[70vh] place-items-center py-12">
-        <div className="w-full max-w-md rounded-[26px] border border-white/10 bg-[#1d293a] p-7 sm:p-9 shadow-xl">
-          <p className="mb-4 text-xs uppercase tracking-[0.22em] text-[#6ae4ff]">BRHT / Team access</p>
-          <h1 className="text-4xl font-bold leading-tight tracking-[-0.055em]">Everything we build.<br /><span className="text-[#6ae4ff]">In one place.</span></h1>
-          <p className="mt-4 text-sm leading-relaxed text-slate-300">Sign in with your existing BRHT team credentials to see the private project catalogue.</p>
-          <form onSubmit={login} className="mt-8 space-y-4">
-            <label className="block text-xs text-slate-300">Username<input autoComplete="username" required value={username} onChange={(event) => setUsername(event.target.value)} className="mt-2 block w-full rounded-xl border border-white/15 bg-[#17202e] px-4 py-3 text-base text-white outline-none focus:border-[#6ae4ff]" /></label>
-            <label className="block text-xs text-slate-300">Password<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 block w-full rounded-xl border border-white/15 bg-[#17202e] px-4 py-3 text-base text-white outline-none focus:border-[#6ae4ff]" /></label>
-            {error && <p role="alert" className="text-sm text-[#ffb5b5]">{error}</p>}
-            <button disabled={busy} type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6ae4ff] px-5 py-3 font-bold text-[#17202e] disabled:opacity-50">{busy ? "Signing in..." : "Open project hub"} <ArrowUpRight size={17} /></button>
-          </form>
-        </div>
-      </section> : <>
         <section className="relative overflow-hidden py-11 sm:py-16 lg:py-20">
           <div className="absolute right-0 top-8 hidden lg:block text-[#6ae4ff]/10" aria-hidden="true"><AudioLines size={230} strokeWidth={0.7} /></div>
           <div className="relative">
@@ -165,8 +126,7 @@ export default function HubClient({ authenticated, projects }: { authenticated: 
           })}
           {visible.length === 0 && <div className="py-20 text-center"><Search size={32} className="mx-auto mb-4 text-slate-400" /><h2 className="text-xl font-semibold">No matching projects</h2><p className="mt-2 text-sm text-slate-300">Try another search or category.</p><button onClick={() => { setQuery(""); setCategory("All"); }} type="button" className="mt-4 text-[#6ae4ff] underline underline-offset-4">Clear filters</button></div>}
         </div>
-      </>}
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-slate-400"><span>BRHT Intelligence · Project workspace</span><span className="flex items-center gap-1.5"><Eye size={14} /> Private team access · Not indexed</span></footer>
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-slate-400"><span>BRHT Intelligence · Project workspace</span><span className="flex items-center gap-1.5"><Eye size={14} /> Shareable by link · Not indexed</span></footer>
     </div>
   </main>;
 }

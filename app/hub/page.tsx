@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
-import { internalAuthCookie, verifyInternalSession } from "@/lib/brht-internal-auth";
 import HubClient, { type Project } from "./HubClient";
 
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
 export const metadata: Metadata = {
   title: "Project Hub",
-  description: "The private BRHT project workspace.",
+  description: "Explore the BRHT project workspace.",
   robots: { index: false, follow: false, noarchive: true },
   alternates: { canonical: "https://www.brht.ai/hub" },
-  openGraph: { title: "BRHT Project Hub", description: "A private workspace for BRHT projects." },
+  openGraph: { title: "BRHT Project Hub", description: "Explore BRHT projects, games and tools." },
 };
 
 const projects: Project[] = [
@@ -53,9 +49,6 @@ function getProjects(): Project[] {
   return [...projects, ...discovered];
 }
 
-export default async function HubPage() {
-  const cookieStore = await cookies();
-  const session = verifyInternalSession(cookieStore.get(internalAuthCookie.name)?.value);
-  // Do not serialize the project catalogue into an unauthenticated response.
-  return <HubClient authenticated={Boolean(session)} projects={session ? getProjects() : []} />;
+export default function HubPage() {
+  return <HubClient projects={getProjects()} />;
 }
