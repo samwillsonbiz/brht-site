@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowUpRight, AudioLines, Search, Layers3, Eye, Trophy, Headphones, Sun, Ticket, Play, ShoppingBag, Database, Users } from "lucide-react";
+import { useMemo, useState, type CSSProperties } from "react";
+import { ArrowUpRight, AudioLines, Search, Layers3, Trophy, Headphones, Sun, Ticket, Play, ShoppingBag, Database, Users, Copy, Check, X } from "lucide-react";
+import styles from "./HubClient.module.css";
 
 export type Project = {
   title: string;
@@ -17,55 +18,88 @@ export type Project = {
 };
 
 const tones: Record<string, { background: string; ink: string; line: string }> = {
-  cyan: { background: "linear-gradient(135deg,#112c40,#174c64)", ink: "#87edff", line: "#6ae4ff" },
-  purple: { background: "linear-gradient(135deg,#251b45,#523a78)", ink: "#e1c6ff", line: "#c8a0ff" },
-  gold: { background: "linear-gradient(135deg,#34261c,#72502b)", ink: "#ffe6a5", line: "#f9c66c" },
-  green: { background: "linear-gradient(135deg,#143b34,#206747)", ink: "#b2ffd5", line: "#80e3ab" },
-  rose: { background: "linear-gradient(135deg,#4b263a,#945b76)", ink: "#ffdfed", line: "#f4b8d2" },
-  red: { background: "linear-gradient(135deg,#492432,#863b45)", ink: "#ffcfb9", line: "#fa9877" },
-  orange: { background: "linear-gradient(135deg,#3b2923,#874d30)", ink: "#ffd9ae", line: "#f6b473" },
+  cyan: { background: "linear-gradient(145deg,#f0f8fd,#dcecf8)", ink: "#24629a", line: "#aacde7" },
+  purple: { background: "linear-gradient(145deg,#f5f1fb,#e9e2f5)", ink: "#7154a5", line: "#cbbbe8" },
+  gold: { background: "linear-gradient(145deg,#fbf7ec,#f1e7ca)", ink: "#92631a", line: "#dfcb9b" },
+  green: { background: "linear-gradient(145deg,#edf7f2,#dceee4)", ink: "#317458", line: "#abcfbc" },
+  rose: { background: "linear-gradient(145deg,#fdf4f6,#f4e3e8)", ink: "#9a526d", line: "#e7bdca" },
+  red: { background: "linear-gradient(145deg,#fdf2ed,#f3ded4)", ink: "#ad563d", line: "#e7baa8" },
+  orange: { background: "linear-gradient(145deg,#fcf4ec,#f6e4d2)", ink: "#ac612b", line: "#e6bf9a" },
 };
 const order = ["Fable Fury", "Business", "Sports & tools", "Media & games", "Other projects"];
 const descriptions: Record<string, string> = {
-  "Fable Fury": "Studio intelligence and playable game prototypes.",
-  Business: "Connected systems, storefronts and venture concepts.",
-  "Sports & tools": "Purpose-built tools for leagues, tickets and planning.",
+  "Fable Fury": "A world of games, prototypes and studio intelligence.",
+  Business: "Connected systems, storefronts and new ventures.",
+  "Sports & tools": "Purpose-built experiences for leagues, tickets and planning.",
   "Media & games": "Creative experiments, content and entertainment.",
-  "Other projects": "New projects detected in the current site build.",
+  "Other projects": "New projects discovered in the current site build.",
 };
 
 function Brand() {
-  return <a href="/" aria-label="BRHT homepage" className="inline-flex items-center gap-2.5 text-white">
-    <AudioLines size={29} strokeWidth={1.6} className="text-[#6ae4ff]" aria-hidden="true" />
-    <span className="text-4xl leading-none font-bold tracking-[-0.075em]">brht<span className="text-[#6ae4ff]">.</span></span>
-    <span className="hidden sm:block border-l border-white/20 pl-3 ml-2 text-[10px] tracking-[0.2em] text-slate-300">PROJECTS</span>
+  return <a href="/" aria-label="BRHT homepage" className={styles.brand}>
+    <AudioLines size={25} strokeWidth={1.8} aria-hidden="true" />
+    <span>brht<span className={styles.brandDot}>.</span></span>
+    <span className={styles.brandLabel}>Project Hub</span>
   </a>;
 }
 
-function ProjectCard({ project }: { project: Project }) {
-  const tone = tones[project.theme] ?? tones.cyan;
-  const ArtIcon = project.title.includes("Rugby") ? Ticket : project.title.includes("Fantasy") ? Trophy : project.title.includes("Cecilia") ? ShoppingBag : project.title.includes("Solar") ? Sun : project.kind === "Dashboard" ? Database : project.title.includes("Babe") ? Headphones : project.category === "Fable Fury" ? Play : project.kind === "Demo" ? Users : Layers3;
-  return <article className="group min-w-0 overflow-hidden rounded-[22px] border border-white/10 bg-[#1d293a] shadow-sm transition-colors hover:border-[#6ae4ff]/50">
-    <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={"Open " + project.title} className="relative isolate flex min-h-[142px] overflow-hidden p-5 items-end rounded-t-[21px]" style={{ background: tone.background }}>
-      {project.image && <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-55" style={{ backgroundImage: 'url("' + project.image + '")' }} />}
-      {project.hero && <div aria-hidden="true" className="absolute right-[-6px] bottom-0 h-full w-[55%] bg-contain bg-no-repeat bg-right-bottom opacity-90 transition-transform group-hover:scale-105 motion-reduce:transform-none" style={{ backgroundImage: 'url("' + project.hero + '")' }} />}
-      {!project.image && !project.hero && <>
-        <div aria-hidden="true" className="absolute -right-10 -top-16 size-52 rounded-full border-[1px]" style={{borderColor: tone.line + "42"}} />
-        <div aria-hidden="true" className="absolute -right-2 -top-10 size-44 rounded-full border-[1px]" style={{borderColor: tone.line + "30"}} />
-        <ArtIcon aria-hidden="true" size={78} strokeWidth={0.9} className="absolute right-5 top-6 opacity-75" style={{color: tone.ink}} />
-      </>}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent" />
-      <span className="absolute top-4 left-5 text-[10px] font-semibold tracking-[0.14em] uppercase" style={{color: tone.ink}}>{project.kind}</span>
-      <span className="relative max-w-[74%] text-[20px] font-extrabold leading-[1.04] tracking-[-0.04em] uppercase text-white">{project.cover}</span>
-      <span className="absolute right-4 bottom-4 flex size-9 items-center justify-center rounded-full border border-white/35 bg-[#101a29]/60 backdrop-blur-sm"><ArrowUpRight size={18} aria-hidden="true" /></span>
-    </a>
-    <div className="p-5 flex flex-col gap-3">
-      <a href={project.href} target="_blank" rel="noopener noreferrer" className="text-[17px] leading-tight font-bold tracking-tight text-white hover:text-[#6ae4ff]">{project.title}</a>
-      <p className="text-[13px] leading-relaxed text-slate-300 min-h-[40px]">{project.description}</p>
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#6ae4ff] px-3.5 py-2 text-xs font-bold text-[#122332] hover:bg-white">Open project <ArrowUpRight size={13} aria-hidden="true" /></a>
-        {project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-2 text-[11px] font-medium text-slate-200 hover:border-[#6ae4ff] hover:text-[#6ae4ff]">{link.label} <ArrowUpRight size={11} aria-hidden="true" /></a>)}
+function DashboardArt() {
+  return <div className={styles.dashboardArt} aria-hidden="true">
+    <div className={styles.windowChrome}><i /><i /><i /><span>BRHT Intelligence</span></div>
+    <div className={styles.windowBody}>
+      <div className={styles.windowSidebar}><b /><b /><b /><b /></div>
+      <div className={styles.windowContent}>
+        <div className={styles.mockTiles}>{[0,1,2].map((n) => <div key={n}><i/><b/><span/></div>)}</div>
+        <div className={styles.mockChart}>
+          <div className={styles.chartLabel}><i/><span/></div>
+          <svg viewBox="0 0 240 84" preserveAspectRatio="none">
+            <defs><linearGradient id="hub-chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#0071e3" stopOpacity=".18"/><stop offset="1" stopColor="#0071e3" stopOpacity="0"/></linearGradient></defs>
+            {[18,40,62].map((y) => <path key={y} d={"M0 "+y+" H240"} stroke="#e5eaf2" strokeWidth="1" />)}
+            <path d="M0 65 C20 64 26 49 44 52 S67 62 82 43 S106 48 123 31 S150 46 166 26 S191 39 207 16 S227 21 240 5 V84 H0 Z" fill="url(#hub-chart-fill)" />
+            <path d="M0 65 C20 64 26 49 44 52 S67 62 82 43 S106 48 123 31 S150 46 166 26 S191 39 207 16 S227 21 240 5" fill="none" stroke="#0071e3" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </div>
       </div>
+    </div>
+  </div>;
+}
+
+function ProjectArt({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const tone = tones[project.theme] ?? tones.cyan;
+  const ArtIcon = project.title.includes("Rugby") ? Ticket : project.title.includes("Fantasy") ? Trophy : project.title.includes("Cecilia") ? ShoppingBag : project.title.includes("Solar") ? Sun : project.kind === "Dashboard" ? Database : project.title.includes("Babe") ? Headphones : project.category === "Fable Fury" ? Play : project.kind === "Demo" ? Users : project.href === "/" ? AudioLines : Layers3;
+  const hasArtwork = Boolean(project.image || project.hero);
+  const isDashboard = project.kind === "Dashboard" && featured;
+  const isScene = Boolean(project.image && project.hero);
+  const artStyle = { "--art-background": tone.background, "--art-ink": tone.ink, "--art-line": tone.line } as CSSProperties;
+  return <div aria-hidden="true" className={[styles.art, featured ? styles.featureArt : "", isScene ? styles.sceneArt : "", hasArtwork ? styles.hasArtwork : ""].join(" ")} style={artStyle}>
+    {project.image && <div className={styles.artImage} style={{ backgroundImage: 'url("' + project.image + '")' }} />}
+    {project.hero && <div className={styles.heroArt} style={{ backgroundImage: 'url("' + project.hero + '")' }} />}
+    {isDashboard ? <DashboardArt /> : !hasArtwork && <div className={styles.iconArtwork}>
+      <div className={styles.orbitOne}/><div className={styles.orbitTwo}/>
+      <div className={styles.iconTile}><ArtIcon size={featured ? 64 : 54} strokeWidth={1.35}/></div>
+    </div>}
+    {isScene && <div className={styles.sceneShade}/>}
+    {isScene && <span className={styles.artWordmark}>FABLE FURY<span>BRAWL{project.href === "/brawl3" ? " 3" : project.href === "/brawl2" ? " 2" : ""}</span></span>}
+    {!hasArtwork && !isDashboard && <span className={styles.artCaption}>{project.cover.replace(" / ", " · ")}</span>}
+  </div>;
+}
+
+function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+  return <article className={[styles.card, featured ? styles.featureCard : ""].join(" ")}>
+    <a className={styles.artLink} href={project.href} target="_blank" rel="noopener noreferrer" aria-label={"Open " + project.title}>
+      <ProjectArt project={project} featured={featured} />
+      <span className={styles.cornerArrow} aria-hidden="true"><ArrowUpRight size={17} strokeWidth={1.8}/></span>
+    </a>
+    <div className={styles.cardBody}>
+      <div className={styles.eyebrow}>{project.kind}</div>
+      <h3><a href={project.href} target="_blank" rel="noopener noreferrer">{project.title}</a></h3>
+      <p>{project.description}</p>
+      <div className={styles.cardActions}>
+        <a className={styles.launch} href={project.href} target="_blank" rel="noopener noreferrer">Open project <ArrowUpRight size={13} aria-hidden="true"/></a>
+      </div>
+      {!featured && Boolean(project.links?.length) && <div className={styles.subLinks} aria-label={"More " + project.title + " links"}>
+        {project.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={12} aria-hidden="true"/></a>)}
+      </div>}
     </div>
   </article>;
 }
@@ -74,7 +108,11 @@ export default function HubClient({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [copied, setCopied] = useState(false);
+  const [shareError, setShareError] = useState(false);
   const categories = order.filter((name) => projects.some((project) => project.category === name));
+  const featured = ["/dashboards/fable-fury", "/brawl3"].map((href) => projects.find((project) => project.href === href)).filter((project): project is Project => Boolean(project));
+  const browsingAll = category === "All" && !query.trim();
+  const launchCount = projects.reduce((count, project) => count + 1 + (project.links?.length ?? 0), 0);
   const visible = useMemo(() => projects.filter((project) => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const haystack = [project.title, project.category, project.kind, project.description, project.href, ...(project.links ?? []).map((link) => link.label + " " + link.href)].join(" ").toLowerCase();
@@ -82,51 +120,69 @@ export default function HubClient({ projects }: { projects: Project[] }) {
   }), [projects, query, category]);
 
   async function share() {
+    setShareError(false);
     try { await navigator.clipboard.writeText("https://www.brht.ai/hub"); setCopied(true); }
-    catch { setCopied(false); }
+    catch { setCopied(false); setShareError(true); }
   }
+  function clearFilters() { setQuery(""); setCategory("All"); }
 
-  return <main className="min-h-screen bg-[#17202e] text-white antialiased selection:bg-[#6ae4ff] selection:text-[#17202e]" style={{fontFamily: "var(--font-geist-sans), Arial, sans-serif"}}>
-    <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-      <header className="flex flex-wrap items-center justify-between gap-4 py-7 border-b border-white/10">
+  return <main className={styles.page}>
+    <header className={styles.header}>
+      <div className={styles.headerInner}>
         <Brand />
-        <div className="flex items-center gap-3 text-xs text-slate-300">
-          <button onClick={share} type="button" className="rounded-full border border-white/20 px-4 py-2.5 hover:border-[#6ae4ff] hover:text-[#6ae4ff]">{copied ? "Link copied" : "Copy hub link"}</button>
-        </div>
-      </header>
-        <section className="relative overflow-hidden py-11 sm:py-16 lg:py-20">
-          <div className="absolute right-0 top-8 hidden lg:block text-[#6ae4ff]/10" aria-hidden="true"><AudioLines size={230} strokeWidth={0.7} /></div>
-          <div className="relative">
-            <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6ae4ff]"><span className="size-2 rounded-full bg-[#6ae4ff] shadow-[0_0_16px_#6ae4ff]" /> Team workspace</p>
-            <h1 className="max-w-4xl text-[clamp(42px,7vw,80px)] font-semibold leading-[1.03] tracking-[-0.06em]">Everything we build.<br /><span className="text-[#6ae4ff]">In one place.</span></h1>
-            <p className="mt-5 max-w-xl text-sm sm:text-lg leading-relaxed text-slate-300">Explore our businesses, prototypes, games and tools. One workspace for the BRHT team.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-slate-300"><span><strong className="mr-1 text-white">{projects.length}</strong> projects</span><span><strong className="mr-1 text-white">{categories.length}</strong> categories</span><span><strong className="mr-1 text-white">{projects.reduce((count, p) => count + 1 + (p.links?.length ?? 0), 0)}</strong> launch links</span></div>
-          </div>
-        </section>
-        <div className="sticky top-0 z-20 -mx-5 bg-[#17202e]/95 px-5 py-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 backdrop-blur-xl border-y border-white/10">
-          <div className="flex flex-col xl:flex-row xl:items-center gap-3">
-            <label className="flex w-full xl:w-80 shrink-0 items-center gap-3 rounded-full border border-white/15 bg-[#101a29] px-4 py-3">
-              <Search size={18} className="text-slate-400 shrink-0" aria-hidden="true" /><input aria-label="Search projects" placeholder="Find a project..." value={query} onChange={(event) => setQuery(event.target.value)} className="min-w-0 w-full bg-transparent text-base text-white placeholder:text-slate-400 outline-none" />
-            </label>
-            <nav aria-label="Project categories" className="flex gap-2 flex-wrap">
-              {["All", ...categories].map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className={"rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors " + (category === name ? "bg-[#6ae4ff] text-[#17202e] border-[#6ae4ff]" : "border-white/15 text-slate-200 hover:border-[#6ae4ff]/65")}>{name}</button>)}
-            </nav>
-            <span className="xl:ml-auto text-xs text-slate-400 whitespace-nowrap" aria-live="polite">{visible.length} shown</span>
-          </div>
-        </div>
-        <div className="pb-14">
-          {categories.map((name) => {
-            const items = visible.filter((project) => project.category === name);
-            return items.length > 0 ? <section key={name} className="pt-10 sm:pt-14">
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-                <div><h2 className="text-2xl sm:text-3xl tracking-[-0.04em] font-semibold">{name} <span className="text-[#6ae4ff] text-base align-middle font-medium">{String(items.length).padStart(2,"0")}</span></h2><p className="mt-1 text-sm text-slate-300">{descriptions[name]}</p></div>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((project) => <ProjectCard key={project.href} project={project} />)}</div>
-            </section> : null;
-          })}
-          {visible.length === 0 && <div className="py-20 text-center"><Search size={32} className="mx-auto mb-4 text-slate-400" /><h2 className="text-xl font-semibold">No matching projects</h2><p className="mt-2 text-sm text-slate-300">Try another search or category.</p><button onClick={() => { setQuery(""); setCategory("All"); }} type="button" className="mt-4 text-[#6ae4ff] underline underline-offset-4">Clear filters</button></div>}
-        </div>
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-slate-400"><span>BRHT Intelligence · Project workspace</span><span className="flex items-center gap-1.5"><Eye size={14} /> Shareable by link · Not indexed</span></footer>
+        <button type="button" onClick={share} className={styles.shareButton} aria-live="polite">
+          {copied ? <Check size={15} aria-hidden="true"/> : <Copy size={15} aria-hidden="true"/>}
+          {copied ? "Copied" : "Share hub"}
+        </button>
+      </div>
+      {shareError && <p className={styles.shareFallback} role="status">Share this link: <a href="https://www.brht.ai/hub">www.brht.ai/hub</a></p>}
+    </header>
+
+    <section className={styles.hero}>
+      <div className={styles.heroInner}>
+        <p className={styles.heroKicker}>The BRHT collection</p>
+        <h1>Everything we build.<br/><span>In one place.</span></h1>
+        <p className={styles.heroDescription}>From business intelligence to games and everything in between. Explore the projects, ideas and tools we are bringing to life.</p>
+        <dl className={styles.stats}>
+          <div><dd>{projects.length}</dd><dt>Projects</dt></div>
+          <div><dd>{categories.length}</dd><dt>Categories</dt></div>
+          <div><dd>{launchCount}</dd><dt>Launch links</dt></div>
+        </dl>
+      </div>
+    </section>
+
+    <div className={styles.filterBar}>
+      <div className={styles.filterInner}>
+        <label className={styles.search}>
+          <Search size={19} strokeWidth={1.8} aria-hidden="true"/>
+          <input aria-label="Search projects" placeholder="Find a project" value={query} onChange={(event) => setQuery(event.target.value)}/>
+          {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X size={16} aria-hidden="true"/></button>}
+        </label>
+        <nav className={styles.categories} aria-label="Project categories">
+          {["All", ...categories].map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => setCategory(name)} className={category === name ? styles.activeCategory : ""}>{name === "All" ? "All projects" : name}</button>)}
+        </nav>
+        <span className={styles.resultCount} aria-live="polite">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
+      </div>
     </div>
+
+    <div className={styles.catalogue}>
+      <div className={styles.content}>
+        {browsingAll && featured.length > 0 && <section className={styles.section} aria-label="Featured projects">
+          <div className={styles.sectionHeader}><div><p className={styles.sectionKicker}>In the spotlight</p><h2>Featured projects.</h2></div><p>Two good places to start.</p></div>
+          <div className={styles.featureGrid}>{featured.map((project) => <ProjectCard key={project.href} project={project} featured />)}</div>
+        </section>}
+        {categories.map((name) => {
+          const items = visible.filter((project) => project.category === name);
+          return items.length > 0 ? <section key={name} className={styles.section} aria-label={name}>
+            <div className={styles.sectionHeader}><div><h2>{name}<span className={styles.sectionCount}>{String(items.length).padStart(2,"0")}</span></h2><p>{descriptions[name]}</p></div></div>
+            <div className={styles.grid}>{items.map((project) => <ProjectCard key={project.href} project={project} />)}</div>
+          </section> : null;
+        })}
+        {visible.length === 0 && <section className={styles.empty}><Search size={36} strokeWidth={1.5} aria-hidden="true"/><h2>No matching projects.</h2><p>Try another search or category.</p><button type="button" className={styles.launch} onClick={clearFilters}>Clear filters</button></section>}
+      </div>
+    </div>
+    <footer className={styles.footer}>
+      <div className={styles.footerInner}><Brand/><span>Independent ideas. Connected by BRHT.</span><button type="button" onClick={share}>{copied ? "Link copied" : "Copy hub link"} <ArrowUpRight size={13} aria-hidden="true"/></button></div>
+    </footer>
   </main>;
 }
