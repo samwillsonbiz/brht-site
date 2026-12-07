@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, AudioLines, Disc3, Headphones, Play, Radio } from "lucide-react";
 import ShareButton from "./ShareButton";
+import TrackCollection from "./TrackCollection";
+import { sourcePlaylist, tracks } from "./tracks";
 import styles from "./End.module.css";
 
 const SITE = "https://www.brht.ai/end";
 
 // Set END_SUNO_PLAYLIST_URL to the artist's shareable playlist, or edit
 // this single fallback. No private API or scraped audio URLs are needed.
-const playlistCandidate = process.env.END_SUNO_PLAYLIST_URL || "";
+const playlistCandidate = process.env.END_SUNO_PLAYLIST_URL || sourcePlaylist;
 function getPlaylistUrl(value: string): string | null {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || !["suno.com", "www.suno.com"].includes(url.hostname)) return null;
-    if (!/^\/playlist\/[A-Za-z0-9-]+\/?$/.test(url.pathname)) return null;
-    return url.origin + url.pathname;
+    if (!/^\/(?:playlist|s)\/[A-Za-z0-9-]+\/?$/.test(url.pathname)) return null;
+    return url.toString();
   } catch { return null; }
 }
 const playlist = getPlaylistUrl(playlistCandidate);
@@ -57,7 +59,7 @@ export default function EndPage() {
       <div className={styles.headerInner}>
         <Mark/>
         <nav className={styles.nav} aria-label="Main navigation"><a href="#music">Music</a><a href="#about">About</a></nav>
-        {playlist ? <a className={styles.headerButton} href={playlist} target="_blank" rel="noopener noreferrer">Listen now <ArrowUpRight size={15}/></a> : <ShareButton className={styles.headerButton} label="Share"/>}
+        {playlist ? <a className={styles.headerButton} href="#tracks">Listen now <ArrowDown size={15}/></a> : <ShareButton className={styles.headerButton} label="Share"/>}
       </div>
     </header>
     <section className={styles.hero}>
@@ -68,7 +70,7 @@ export default function EndPage() {
         <p className={styles.heroTagline}>Human stories. Electric energy.</p>
         <p className={styles.heroDescription}>For the late nights, the long drives, and the moments that make you feel alive.</p>
         <div className={styles.actions}>
-          {playlist ? <a className={styles.primary} href={playlist} target="_blank" rel="noopener noreferrer"><Play size={19} fill="currentColor"/> Listen now <ArrowUpRight size={15}/></a> : <a href="#music" className={styles.primary}><Headphones size={19}/> Discover the music <ArrowDown size={15}/></a>}
+          {playlist ? <a className={styles.primary} href="#tracks"><Play size={19} fill="currentColor"/> Listen now <ArrowDown size={15}/></a> : <a href="#music" className={styles.primary}><Headphones size={19}/> Discover the music <ArrowDown size={15}/></a>}
           <ShareButton className={styles.secondary} label="Share END"/>
         </div>
       </div>
@@ -90,9 +92,10 @@ export default function EndPage() {
             <div className={styles.releaseLabel}><span className={styles.liveDot}/>{playlist ? "AVAILABLE TO LISTEN" : "COLLECTION IN PREPARATION"}</div>
             <h3>The END<br/>collection.</h3>
             <p>Electronic music with a human pulse. A collection of songs exploring love, loss, hope and the freedom of a dance floor.</p>
-            {playlist ? <><a href={playlist} target="_blank" rel="noopener noreferrer" className={styles.primary}><Play size={17} fill="currentColor"/> Open the playlist <ArrowUpRight size={15}/></a><p className={styles.smallNote}>Listen to the full collection on Suno.</p></> : <div className={styles.releasePending}><Radio size={19}/><div><strong>Music link coming soon.</strong><span>The playlist is being prepared for this page.</span></div></div>}
+            {playlist ? <><a href={playlist} target="_blank" rel="noopener noreferrer" className={styles.primary}><Play size={17} fill="currentColor"/> Open the playlist <ArrowUpRight size={15}/></a><p className={styles.smallNote}>{tracks.length} tracks available · Listen here or on Suno.</p></> : <div className={styles.releasePending}><Radio size={19}/><div><strong>Music link coming soon.</strong><span>The playlist is being prepared for this page.</span></div></div>}
           </div>
         </article>
+        {playlist && <TrackCollection playlist={playlist}/>}
         <div className={styles.sounds}>
           <div><span>01.</span><h3>Electronic</h3><p>Synths, rhythm and the release of a great drop.</p></div>
           <div><span>02.</span><h3>Human</h3><p>Real emotions at the centre of every song.</p></div>

@@ -167,3 +167,42 @@
   .signalDisc,.tickerGroup { animation:none; }
   .page * { transition:none !important; }
 }
+
+.trackCollection { margin-top:56px; scroll-margin-top:24px; }
+.trackCollectionHeader { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:23px; }
+.trackCollectionHeader h3 { color:var(--ink); margin:10px 0 3px; font-size:clamp(31px,4.5vw,56px); font-weight:750; line-height:1.1; letter-spacing:-.065em; }
+.trackCollectionHeader h3 span { color:var(--signal); }
+.trackCollectionHeader p:not(.eyebrow) { color:var(--muted); font-size:13px; margin:6px 0 0; }
+.trackCollectionHeader .secondary { flex-shrink:0; min-height:42px; }
+.trackList { list-style:none; padding:0; margin:0; border-top:1px solid #ffffff1a; }
+.trackItem { border-bottom:1px solid #ffffff1a; transition:background .2s; }
+.trackItem:hover,.trackActive { background:#ffffff05; }
+.trackRow { display:flex; align-items:center; min-width:0; }
+.trackSelect { display:grid; grid-template-columns:36px 40px minmax(0,1fr) 55px; align-items:center; gap:15px; text-align:left; flex:1; min-width:0; width:100%; min-height:74px; padding:12px 15px 12px 8px; background:transparent; color:var(--ink); }
+.trackNumber,.trackDuration { font:12px var(--font-geist-mono),monospace; color:var(--muted); }
+.trackDuration { text-align:right; }
+.trackPlay { width:36px; height:36px; border-radius:50%; color:var(--signal); background:#baff320e; border:1px solid #baff3244; display:grid; place-items:center; }
+.trackSelect:hover .trackPlay,.trackActive .trackPlay { color:#0d1205; background:var(--signal); border-color:var(--signal); }
+.trackInfo { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.trackInfo strong { font-weight:650; font-size:15px; overflow-wrap:anywhere; }
+.trackInfo small { font-size:12px; color:var(--muted); }
+.trackExternal { display:grid; place-items:center; color:#9fa2af; width:44px; height:44px; flex-shrink:0; margin-right:7px; }
+.trackExternal:hover { color:var(--signal); }
+.embeddedPlayer { max-width:760px; margin:0 20px 20px 99px; padding:13px; background:#171a24; border:1px solid #ffffff16; border-radius:8px; }
+.playerHeader { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; color:var(--signal); }
+.playerHeader > span { display:flex; align-items:center; gap:7px; font-size:10px; font-weight:650; letter-spacing:.12em; }
+.playerHeader button { color:var(--muted); display:grid; place-items:center; width:32px; height:32px; }
+.embeddedPlayer iframe { display:block; border:0; width:100%; min-height:160px; border-radius:7px; background:#11121a; }
+.embeddedPlayer p { color:var(--muted); font-size:12px; margin:10px 0 0; }
+.embeddedPlayer p a { color:var(--signal); display:inline-flex; align-items:center; gap:3px; }
+.catalogueNote { color:var(--muted); font-size:12px; margin:14px 0 0; }
+@media(max-width:700px) {
+  .trackCollection { margin-top:39px; }
+  .trackCollectionHeader { align-items:flex-start; flex-direction:column; gap:13px; }
+  .trackSelect { grid-template-columns:23px 32px minmax(0,1fr) 36px; gap:8px; padding:10px 4px 10px 0; min-height:69px; }
+  .trackPlay { width:30px; height:30px; }
+  .trackInfo strong { font-size:14px; }
+  .trackNumber,.trackDuration { font-size:11px; }
+  .trackExternal { width:34px; margin:0; }
+  .embeddedPlayer { margin:0 0 13px; padding:9px; }
+}
