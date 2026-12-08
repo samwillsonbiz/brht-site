@@ -1,0 +1,284 @@
+.enquiryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark {
+  color: #fff;
+  background: #0c202d;
+  border-color: #0c202d;
+}
+
+.dark:hover {
+  background: #155362;
+  border-color: #155362;
+}
+
+.light {
+  color: #0c202d;
+  background: #e4f7f8;
+  border-color: #e4f7f8;
+}
+
+.light:hover {
+  background: #c3eaee;
+  border-color: #c3eaee;
+}
+
+.enquiryButton:focus-visible,
+.mobileMenuButton:focus-visible,
+.mobileSheet > a:focus-visible,
+.enquiryDialog :focus-visible {
+  outline: 3px solid #287b87;
+  outline-offset: 4px;
+}
+
+.light:focus-visible {
+  outline-color: #b2e6eb;
+}
+
+.enquiryDialog {
+  color-scheme: light;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4e1e5;
+  border-radius: 10px;
+  background: #fff;
+  color: #0c202d;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  box-shadow: 0 24px 100px #06152140;
+}
+
+.enquiryDialog::backdrop {
+  background: #081c2bb3;
+  backdrop-filter: blur(4px);
+}
+
+.enquiryInner {
+  position: relative;
+  padding: clamp(32px, 5vw, 48px);
+  padding-top: 64px;
+}
+
+.enquiryInner .enquiryClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #173744;
+  background: #f3f7f8;
+  border: 1px solid #e3eaed;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.enquiryInner .enquiryClose:hover {
+  background: #e3f0f2;
+}
+
+.enquiryInner .enquiryEyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: #236a74;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.enquiryDialog .enquiryInner h2 {
+  margin: 0 0 20px;
+  color: #0c202d;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.enquiryDialog .enquiryInner p {
+  margin: 0;
+  color: #47616d;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -.015em;
+}
+
+.enquiryInner .selectedPlan {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: #eef7f8;
+  border-left: 2px solid #287b87;
+  color: #153642;
+  font-size: .9375rem;
+}
+
+.selectedPlan strong {
+  font-weight: 650;
+}
+
+.enquiryInner .emailAction {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 30px;
+  padding: 13px 20px;
+  border: 1px solid #0c202d;
+  border-radius: 4px;
+  background: #0c202d;
+  color: #fff;
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+
+.enquiryInner .emailAction:hover {
+  border-color: #155362;
+  background: #155362;
+}
+
+.emailAction svg {
+  flex-shrink: 0;
+}
+
+.enquiryInner .email {
+  display: block;
+  width: fit-content;
+  margin-top: 22px;
+  padding-block: 8px;
+  color: #236a74;
+  font-size: .9375rem;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.enquiryInner .email:hover {
+  color: #0c202d;
+}
+
+.enquiryInner .emailNote {
+  display: block;
+  margin-top: 8px;
+  color: #526a76;
+  font-size: .8125rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.mobileNavigation {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  .mobileNavigation {
+    display: block;
+  }
+
+  .mobileMenuButton {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #d4e1e5;
+    border-radius: 4px;
+    background: #fff;
+    color: #0c202d;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobileMenuButton:hover {
+    background: #eef6f7;
+  }
+
+  .mobileSheet {
+    position: absolute;
+    z-index: 90;
+    top: calc(100% - 1px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(340px, calc(100vw - 40px));
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 22px 22px;
+    border: 1px solid #d4e1e5;
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    color: #0c202d;
+    box-shadow: 0 18px 40px #0c202d14;
+  }
+
+  .mobileSheet[hidden] {
+    display: none;
+  }
+
+  .mobileSheet > a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 12px 2px;
+    border-bottom: 1px solid #e3eaed;
+    color: #0c202d;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .mobileSheet > a:hover {
+    color: #236a74;
+  }
+
+  .mobileSheet > .enquiryButton {
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .enquiryInner {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .enquiryInner .emailAction {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquiryButton {
+    transition: none;
+  }
+}

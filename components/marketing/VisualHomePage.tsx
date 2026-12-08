@@ -1,51 +1,17 @@
 import Image from "next/image";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-  Database,
-  Layers3,
-  MoveUpRight,
-} from "lucide-react";
+import { BarChart3, Check, Database, Layers3, MessageSquareText, Workflow } from "lucide-react";
 import { EnquiryButton, VisualMobileNav } from "./VisualHomeControls";
+import { IntelligencePreview, ReportingPreview, WorkflowPreview } from "./CapabilityPreviews";
 import type { HomeDemoData } from "./home-data";
 import s from "./VisualHomePage.module.css";
-
-const demoUrl = "/dashboards/fable-fury?range=max";
 
 const sources = [
   { name: "Shopify", logo: "/logos/Shopify.svg" },
   { name: "Amazon", logo: "/logos/Amazon.svg" },
   { name: "Kickstarter" },
   { name: "BackerKit" },
-  { name: "Meta Ads", logo: "/logos/Meta.svg" },
+  { name: "Meta", logo: "/logos/Meta.svg" },
   { name: "Google Ads", logo: "/logos/Googleads.svg" },
-];
-
-const capabilities = [
-  {
-    number: "01",
-    word: "See.",
-    title: "Business intelligence",
-    description: "Every channel. One reliable picture.",
-    image: "/process/discovery.png",
-  },
-  {
-    number: "02",
-    word: "Move.",
-    title: "Workflow automation",
-    description: "The routine work happens without you.",
-    image: "/process/automation.png",
-  },
-  {
-    number: "03",
-    word: "Think.",
-    title: "AI with context",
-    description: "Answers that understand your business.",
-    image: "/process/evolution.png",
-  },
 ];
 
 const plans = [
@@ -90,148 +56,129 @@ const plans = [
 function Brand() {
   return (
     <a href="#top" className={s.brand} aria-label="BRHT Intelligence home">
-      <span className={s.brandIcon} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
+      <span className={s.brandIcon} aria-hidden="true"><i /><i /><i /><i /></span>
       <span className={s.brandWord}>brht<span>.</span></span>
       <small>INTELLIGENCE</small>
     </a>
   );
 }
 
-function Money({
-  value,
-  currency = "USD",
-}: {
-  value: number | null | undefined;
-  currency?: string;
-}) {
-  if (value === null || value === undefined) return <span>—</span>;
+function SourceNames({ compact = false }: { compact?: boolean }) {
   return (
-    <span>
-      {new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency,
-        maximumFractionDigits: 0,
-      }).format(value)}
-    </span>
+    <ul className={compact ? s.toolNames : s.sourceNames} aria-label="Connected business tools">
+      {sources.map((source) => (
+        <li key={source.name}>
+          {source.logo && <Image src={source.logo} width={24} height={24} alt="" />}
+          <span>{source.name}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
+function Money({ value, currency = "USD" }: { value: number | null | undefined; currency?: string }) {
+  if (value === null || value === undefined) return <span aria-label="Unavailable">—</span>;
+  return <span>{new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value)}</span>;
+}
+
 function NumberValue({ value }: { value: number | null | undefined }) {
-  if (value === null || value === undefined) return <span>—</span>;
+  if (value === null || value === undefined) return <span aria-label="Unavailable">—</span>;
   return <span>{new Intl.NumberFormat("en-US").format(value)}</span>;
 }
 
 function LiveDashboard({ demo }: { demo: HomeDemoData | null }) {
   const channels = demo?.revenueChannels ?? [];
   const maxRevenue = Math.max(1, ...channels.map((channel) => Math.abs(channel.revenue)));
+  const allSourcesHealthy = !!demo?.totalSources && demo.healthySources === demo.totalSources;
 
   return (
-    <a
-      className={s.dashboardWindow}
-      href={demoUrl}
-      aria-label="Open the live Fable Fury business dashboard"
-    >
-      <div className={s.windowHeader}>
-        <span className={s.browserDots} aria-hidden="true"><i /><i /><i /></span>
-        <span className={s.windowAddress}>brht.ai / dashboards / fable-fury</span>
-        <span className={s.windowLive}><i /> LIVE BUILD</span>
-      </div>
-      <div className={s.windowContent}>
+    <figure className={s.dashboardFigure}>
+      <div className={s.dashboardWindow} aria-label="Fable Fury connected business overview">
         <div className={s.windowSidebar} aria-hidden="true">
           <span className={s.windowBrand}>b<span>.</span></span>
-          <span className={s.sidebarActive}><Layers3 size={17} /></span>
-          <span><Database size={16} /></span>
+          <span className={s.sidebarActive}><BarChart3 size={20} /></span>
+          <span><Layers3 size={20} /></span>
+          <span><Database size={20} /></span>
           <span className={s.sidebarBottom}>FF</span>
         </div>
         <div className={s.windowMain}>
           <div className={s.windowTitleRow}>
             <div>
-              <span className={s.windowEyebrow}>CONNECTED COMMERCE / ALL TIME</span>
+              <span className={s.windowEyebrow}>CONNECTED COMMERCE</span>
               <h3>Fable Fury <span>Overview</span></h3>
             </div>
-            <span className={s.windowRange}>All time <ChevronDown size={13} /></span>
+            <span className={s.windowRange}>All time</span>
           </div>
-          <div className={s.windowMetrics}>
+          <dl className={s.windowMetrics}>
             <div>
-              <small>Reconciled revenue</small>
-              <strong><Money value={demo?.revenue} currency={demo?.currency} /></strong>
-              <span className={s.windowMetricHint}>Across operational channels</span>
+              <dt>Reconciled revenue</dt>
+              <dd><Money value={demo?.revenue} currency={demo?.currency} /></dd>
+              <span>Across operational channels</span>
             </div>
             <div>
-              <small>Recorded orders</small>
-              <strong><NumberValue value={demo?.orders} /></strong>
-              <span className={s.windowMetricHint}>Connected sources</span>
+              <dt>Recorded orders</dt>
+              <dd><NumberValue value={demo?.orders} /></dd>
+              <span>Connected sources</span>
             </div>
             <div>
-              <small>Paid media spend</small>
-              <strong><Money value={demo?.adSpend} currency={demo?.currency} /></strong>
-              <span className={s.windowMetricHint}>Kept separate from revenue</span>
+              <dt>Paid media spend</dt>
+              <dd><Money value={demo?.adSpend} currency={demo?.currency} /></dd>
+              <span>Kept separate from revenue</span>
             </div>
-          </div>
+          </dl>
           <div className={s.windowCharts}>
             <div className={s.channelPanel}>
-              <div className={s.panelHeading}>
-                <strong>Revenue by channel</strong>
-                <span>Reconciled</span>
-              </div>
+              <div className={s.panelHeading}><h4>Revenue by channel</h4><span>Reconciled</span></div>
               {channels.length ? (
-                <div className={s.graphRows}>
+                <ul className={s.graphRows}>
                   {channels.slice(0, 5).map((channel) => (
-                    <div className={s.graphRow} key={channel.name}>
+                    <li className={s.graphRow} key={channel.name}>
                       <div className={s.graphLabel}>
                         <span>{channel.name}</span>
-                        <b><Money value={channel.revenue} currency={demo?.currency} /></b>
+                        <strong><Money value={channel.revenue} currency={demo?.currency} /></strong>
                       </div>
-                      <div className={s.graphTrack}>
-                        <span style={{ width: `${Math.max(2, (Math.abs(channel.revenue) / maxRevenue) * 100)}%` }} />
+                      <div className={s.graphTrack} aria-hidden="true">
+                        <span style={{ width: `${Math.min(100, (Math.abs(channel.revenue) / maxRevenue) * 100)}%` }} />
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               ) : (
-                <div className={s.graphFallback} aria-label="Data preview">
-                  <span /><span /><span /><span />
-                  <p>Open the dashboard to explore the connected data.</p>
+                <div className={s.dataEmpty}>
+                  <BarChart3 size={32} aria-hidden="true" />
+                  <p>{demo ? "No channel revenue recorded for this period." : "Live figures are temporarily unavailable."}</p>
+                  <span>{demo ? "Connected channels will appear here." : "This view will return when the data connection is available."}</span>
                 </div>
               )}
             </div>
             <div className={s.stockPanel}>
-              <div className={s.panelHeading}>
-                <strong>Inventory watch</strong>
-                <span>Products</span>
-              </div>
+              <div className={s.panelHeading}><h4>Inventory watch</h4><span>Products</span></div>
               {demo?.inventoryProducts.length ? (
-                demo.inventoryProducts.map((product) => (
-                  <div className={s.stockRow} key={product.name}>
-                    <span>{product.name}</span>
-                    <strong><NumberValue value={product.available} /> available</strong>
-                    <small>
-                      {product.daysOfCover === null
-                        ? "Cover unavailable"
-                        : `${Math.round(product.daysOfCover)} days of cover`}
-                    </small>
-                  </div>
-                ))
-              ) : (
-                <p className={s.stockEmpty}>Product-level inventory from connected sources.</p>
-              )}
+                <ul className={s.stockList}>
+                  {demo.inventoryProducts.map((product) => (
+                    <li className={s.stockRow} key={product.name}>
+                      <span>{product.name}</span>
+                      <div>
+                        <strong><NumberValue value={product.available} /> available</strong>
+                        <small>{product.daysOfCover === null ? "Cover unavailable" : `${Math.round(product.daysOfCover)} days of cover`}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className={s.stockEmpty}>Inventory figures are currently unavailable.</p>}
               <div className={s.sourceHealth}>
-                <i className={demo ? s.healthDot : s.healthPending} />
-                {demo?.totalSources
-                  ? `${demo.healthySources} of ${demo.totalSources} checks healthy`
-                  : "Connection status in dashboard"}
+                <i className={allSourcesHealthy ? s.healthDot : s.healthPending} aria-hidden="true" />
+                <span>{demo?.totalSources ? `${demo.healthySources} of ${demo.totalSources} checks healthy` : "Connection status unavailable"}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <span className={s.openDashboard}>OPEN LIVE DASHBOARD <ArrowUpRight size={16} /></span>
-    </a>
+      <figcaption className={s.dashboardCaption}>
+        <span>Fable Fury · Connected business view</span>
+        <span>{demo ? `Live connected data · ${demo.currency}` : "Live data temporarily unavailable"}</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -239,233 +186,130 @@ export default function VisualHomePage({ demo }: { demo: HomeDemoData | null }) 
   return (
     <div id="top" className={s.page}>
       <a className={s.skip} href="#main">Skip to content</a>
-      <header className={s.header}>
+      <header className={`${s.container} ${s.header}`}>
         <Brand />
         <nav className={s.desktopNav} aria-label="Main navigation">
           <a href="#work">The work</a>
-          <a href="#system">The system</a>
-          <a href="#capabilities">What we do</a>
+          <a href="#system">How it works</a>
           <a href="#pricing">Pricing</a>
         </nav>
         <div className={s.headerActions}>
-          <EnquiryButton label="Let's talk" />
+          <div className={s.desktopEnquiry}><EnquiryButton /></div>
           <VisualMobileNav />
         </div>
       </header>
 
-      <main id="main">
-        <section className={s.hero} aria-labelledby="hero-title">
-          <Image
-            src="/visual/brht-command-center.avif"
-            alt=""
-            fill
-            priority
-            quality={80}
-            sizes="100vw"
-            className={s.heroImage}
-          />
-          <div className={s.heroShade} />
-          <div className={s.heroInner}>
-            <div className={s.heroCopy}>
-              <span className={s.eyebrow}><i /> BUSINESS INTELLIGENCE / AUTOMATION / AI</span>
-              <h1 id="hero-title">Your business.<br />Finally <em>connected.</em></h1>
-              <p>One clear picture of your business. And a smarter way to run it.</p>
-              <div className={s.heroActions}>
-                <EnquiryButton label="Build your operating system" />
-                <a className={s.textAction} href={demoUrl}>
-                  See it working <ArrowUpRight size={17} />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className={s.heroFooter}>
-            <span>YOUR SYSTEMS. YOUR LOGIC. YOUR DOMAIN.</span>
-            <a href="#work">SCROLL TO EXPLORE <ArrowDown size={14} /></a>
+      <main id="main" tabIndex={-1}>
+        <section className={`${s.container} ${s.hero}`} aria-labelledby="hero-title">
+          <h1 id="hero-title"><span>Your business.</span><span>Finally <em>connected.</em></span></h1>
+          <p>One clear picture of your business. And a smarter way to run it.</p>
+          <div className={s.heroActions}>
+            <EnquiryButton />
+            <a className={s.textAction} href="#work">See how it works <span aria-hidden="true">↓</span></a>
           </div>
         </section>
 
-        <section className={s.workSection} id="work">
-          <div className={s.sectionTitleRow}>
-            <div>
-              <span className={s.sectionIndex}>01 / NOT A SLIDE DECK</span>
-              <h2>See the actual thing.</h2>
+        <section className={s.workSection} id="work" aria-labelledby="work-title">
+          <div className={s.container}>
+            <div className={s.sectionHeading}>
+              <span className={s.overline}>BUILT FOR FABLE FURY</span>
+              <h2 id="work-title">Less digging. More knowing.</h2>
+              <p>Revenue, inventory and advertising. Together in one view.</p>
             </div>
-            <p>Fable Fury runs across ecommerce, advertising and crowdfunding. This is its connected operating view.</p>
-          </div>
-          <div className={s.workGrid}>
-            <div className={s.liveCanvas}>
-              <LiveDashboard demo={demo} />
-            </div>
-            <aside className={s.workAside}>
-              <span className={s.overline}>LIVE CASE STUDY</span>
-              <h3>Less digging.<br /><em>More knowing.</em></h3>
-              <p>Multiple business systems, reconciled into one place to see revenue, inventory and what needs attention.</p>
-              <div className={s.connectedSources}>
-                {sources.map((source) => (
-                  <div key={source.name} title={source.name}>
-                    {source.logo
-                      ? <Image src={source.logo} width={27} height={27} alt={source.name} />
-                      : <span>{source.name === "Kickstarter" ? "K" : "B"}</span>}
-                  </div>
-                ))}
-              </div>
-              <a className={s.inlineLink} href={demoUrl}>
-                Explore the live Fable Fury build <ArrowUpRight size={18} />
-              </a>
-              <span className={s.caseDisclaimer}>
-                {demo ? "Numbers are pulled from the live connected data." : "Live figures are currently unavailable. Explore the dashboard directly."}
-              </span>
-            </aside>
+            <LiveDashboard demo={demo} />
+            <SourceNames />
           </div>
         </section>
 
-        <section className={s.systemSection} id="system">
-          <Image
-            src="/process/integration.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className={s.systemImage}
-          />
-          <div className={s.systemShade} />
-          <div className={s.systemBody}>
-            <div className={s.systemHeadline}>
-              <span className={s.sectionIndex}>02 / THE FOUNDATION</span>
-              <h2>Your tools.<br />One <em>operating system.</em></h2>
-              <p>No platform migration. No disconnected spreadsheets. Just your actual business, working together.</p>
+        <section className={`${s.container} ${s.systemSection}`} id="system" aria-labelledby="system-title">
+          <div className={s.sectionHeading}>
+            <h2 id="system-title">Your tools. One operating system.</h2>
+            <p>Keep the tools you use. Bring the information together.</p>
+          </div>
+          <div className={s.systemFlow} aria-label="Your existing tools connect through BRHT to reporting, automation and AI">
+            <div className={s.toolsPanel}>
+              <span className={s.flowLabel}>YOUR TOOLS</span>
+              <SourceNames compact />
             </div>
-            <div className={s.systemFlow} aria-label="Your existing tools become one data foundation powering dashboards, automation and AI">
-              <div>
-                <small>YOUR TOOLS</small>
-                <strong>Commerce / Ads / CRM</strong>
-                <span>Existing systems</span>
-              </div>
-              <span className={s.flowArrow}><ArrowRight size={22} /></span>
-              <div className={s.flowCenter}>
-                <small>ONE FOUNDATION</small>
-                <strong>brht<span>.</span></strong>
-                <span>Connected + reconciled</span>
-              </div>
-              <span className={s.flowArrow}><ArrowRight size={22} /></span>
-              <div>
-                <small>THE OUTPUT</small>
-                <strong>Decisions / Action / AI</strong>
-                <span>Built around your logic</span>
-              </div>
+            <span className={s.flowConnector} aria-hidden="true" />
+            <div className={s.flowCenter}>
+              <strong>brht<span>.</span></strong>
+              <span>ONE FOUNDATION</span>
+            </div>
+            <span className={s.flowConnector} aria-hidden="true" />
+            <div className={s.flowOutputs}>
+              <div><BarChart3 size={25} strokeWidth={1.6} aria-hidden="true" /><span>Reporting</span></div>
+              <div><Workflow size={25} strokeWidth={1.6} aria-hidden="true" /><span>Automation</span></div>
+              <div><MessageSquareText size={25} strokeWidth={1.6} aria-hidden="true" /><span>AI</span></div>
             </div>
           </div>
         </section>
 
-        <section className={s.capabilitySection} id="capabilities">
-          <div className={s.sectionTitleRow}>
-            <div>
-              <span className={s.sectionIndex}>03 / WHAT BECOMES POSSIBLE</span>
-              <h2>See. Move. Think.</h2>
-            </div>
-            <p>Three capabilities. One connected foundation underneath.</p>
+        <section className={`${s.container} ${s.capabilitySection}`} id="capabilities" aria-labelledby="capabilities-title">
+          <div className={s.sectionHeading}>
+            <h2 id="capabilities-title">See. Move. Think.</h2>
+            <p>Three ways to put your business data to work.</p>
           </div>
           <div className={s.capabilityGrid}>
-            {capabilities.map((item) => (
-              <article className={s.capabilityCard} key={item.number}>
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 760px) 100vw, 33vw"
-                  className={s.capabilityImage}
-                />
-                <div className={s.capabilityShade} />
-                <div className={s.capabilityTop}>
-                  <span>{item.number} / BRHT</span>
-                  <MoveUpRight size={23} aria-hidden="true" />
-                </div>
-                <div className={s.capabilityCopy}>
-                  <h3>{item.word}</h3>
-                  <strong>{item.title}</strong>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))}
+            <article className={s.capabilityCard}>
+              <h3>See.</h3>
+              <p className={s.capabilityType}>Business intelligence</p>
+              <ReportingPreview demo={demo} />
+              <p className={s.capabilityBenefit}>Every channel. One reliable picture.</p>
+            </article>
+            <article className={s.capabilityCard}>
+              <h3>Move.</h3>
+              <p className={s.capabilityType}>Workflow automation</p>
+              <WorkflowPreview />
+              <p className={s.capabilityBenefit}>The routine work happens without you.</p>
+            </article>
+            <article className={s.capabilityCard}>
+              <h3>Think.</h3>
+              <p className={s.capabilityType}>AI with context</p>
+              <IntelligencePreview />
+              <p className={s.capabilityBenefit}>Answers that understand your business.</p>
+            </article>
           </div>
         </section>
 
-        <section className={s.differenceSection} id="difference">
-          <div>
-            <span className={s.sectionIndex}>04 / MADE FOR YOUR BUSINESS</span>
-            <h2>Not another dashboard.<br /><em>Your operating layer.</em></h2>
-          </div>
-          <div className={s.differenceDetails}>
-            <p>BRHT is a custom-built experience on your domain, shaped around the metrics, workflows and decisions that matter to you.</p>
-            <details>
-              <summary>How is this different from Power BI? <ChevronDown size={19} /></summary>
-              <div className={s.differenceBody}>
-                <p><strong>BRHT</strong> is built around your business: custom experience, reporting logic, connected workflows and AI on your own domain. No BRHT per-viewer product licence; total cost depends on scope and infrastructure.</p>
-                <p><strong>Power BI</strong> is a mature reporting platform with strong self-service analysis and enterprise governance. It can be a better fit for Microsoft-centric organizations needing turnkey BI tools. Licensing or capacity costs may apply.</p>
-                <a href="https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/pricing" target="_blank" rel="noopener noreferrer">Power BI pricing <ArrowUpRight size={14} /></a>
-              </div>
-            </details>
+        <section className={s.differenceSection} id="difference" aria-labelledby="difference-title">
+          <div className={`${s.container} ${s.differenceInner}`}>
+            <h2 id="difference-title">Built around<br />your business.</h2>
+            <p>Your systems. Your logic. Your domain.</p>
           </div>
         </section>
 
-        <section className={s.pricingSection} id="pricing">
-          <div className={s.sectionTitleRow}>
-            <div>
-              <span className={s.sectionIndex}>05 / LET'S BUILD</span>
-              <h2>Start with clarity.<br />Build from there.</h2>
-            </div>
-            <p>One foundation. Three ways to move forward.</p>
-          </div>
+        <section className={`${s.container} ${s.pricingSection}`} id="pricing" aria-labelledby="pricing-title">
+          <div className={s.sectionHeading}><h2 id="pricing-title">Start with clarity. Build from there.</h2></div>
           <div className={s.planGrid}>
-            {plans.map((plan, index) => (
+            {plans.map((plan) => (
               <article className={s.planCard} key={plan.name}>
-                <span className={s.planNumber}>/ 0{index + 1}{index === 1 ? " — MOST POPULAR" : ""}</span>
-                <h3>{plan.name}</h3>
-                <p>{plan.short}</p>
+                <div className={s.planHeading}><h3>{plan.name}</h3><p>{plan.short}</p></div>
                 <div className={s.planPrice}>
                   <strong>{plan.price}<small> / mo</small></strong>
                   <span>{plan.setup}</span>
                 </div>
-                <details className={s.planFeatures}>
-                  <summary>What's included <ChevronDown size={16} /></summary>
-                  <ul>
-                    {plan.features.map((feature) => <li key={feature}><Check size={14} />{feature}</li>)}
-                  </ul>
-                </details>
-                <a href="#contact" className={s.planLink} aria-label={`Discuss ${plan.name}`}>
-                  Discuss this option <ArrowUpRight size={16} />
-                </a>
+                <ul className={s.planFeatures} aria-label={`${plan.name} includes`}>
+                  {plan.features.map((feature) => <li key={feature}><Check size={17} aria-hidden="true" /><span>{feature}</span></li>)}
+                </ul>
+                <div className={s.planAction}><EnquiryButton plan={plan.name} /></div>
               </article>
             ))}
           </div>
-          <small className={s.pricingFootnote}>Pricing, setup costs, currency and infrastructure requirements are confirmed during scoping.</small>
+          <p className={s.pricingFootnote}>Pricing, setup costs, currency and infrastructure requirements are confirmed during scoping.</p>
         </section>
 
-        <section className={s.finalSection} id="contact">
-          <Image src="/process/evolution.png" alt="" fill sizes="100vw" className={s.finalImage} />
-          <div className={s.finalShade} />
-          <div className={s.finalBody}>
-            <span className={s.sectionIndex}>LET'S MAKE IT WORK</span>
-            <h2>Bring everything<br /><em>together.</em></h2>
-            <p>Your business is already generating the answers. Let’s make them useful.</p>
-            <div className={s.finalActions}>
-              <EnquiryButton label="Book an operations audit" />
-              <a href={demoUrl}>See the live build <ArrowUpRight size={17} /></a>
-            </div>
-          </div>
-        </section>
+        <div className={s.closing}>
+          <section className={`${s.container} ${s.finalSection}`} id="contact" aria-labelledby="contact-title">
+            <div><h2 id="contact-title">Let’s connect<br />your business.</h2><p>Tell us what you use and where the work gets stuck.</p></div>
+            <EnquiryButton variant="light" />
+          </section>
+          <footer className={`${s.container} ${s.footer}`}>
+            <Brand />
+            <span>© {new Date().getUTCFullYear()} BRHT Intelligence</span>
+          </footer>
+        </div>
       </main>
-
-      <footer className={s.footer}>
-        <div>
-          <Brand />
-          <p>Business intelligence, automation and AI.<br />Built around the way you work.</p>
-        </div>
-        <div className={s.footerLinks}>
-          <a href={demoUrl}>Live build</a>
-          <a href="mailto:samwillsonbiz@gmail.com">Email BRHT <ArrowUpRight size={14} /></a>
-          <span>© {new Date().getUTCFullYear()} BRHT Intelligence</span>
-        </div>
-      </footer>
     </div>
   );
 }

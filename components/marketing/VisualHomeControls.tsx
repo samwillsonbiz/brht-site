@@ -1,26 +1,73 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import s from "./VisualHomePage.module.css";
+import { useEffect, useId, useRef, useState } from "react";
+import { Mail, Menu, X } from "lucide-react";
+import s from "./VisualHomeControls.module.css";
 
-export function EnquiryButton({ label = "Book an operations audit" }: { label?: string }) {
+type EnquiryButtonProps = {
+  label?: string;
+  variant?: "dark" | "light";
+  plan?: string;
+  className?: string;
+};
+
+export function EnquiryButton({
+  label = "Let's talk",
+  variant = "dark",
+  plan,
+  className,
+}: EnquiryButtonProps) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const descriptionId = useId();
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const subject = plan ? `BRHT enquiry — ${plan}` : "BRHT business enquiry";
+  const body = [
+    "Hi Sam,",
+    "",
+    ...(plan ? [`I'm interested in ${plan}.`, ""] : []),
+    "My business: ",
+    "Systems we use: ",
+    "What we want to improve: ",
+    "",
+    "Best times to talk: ",
+  ].join("\n");
+  const enquiryUrl = `mailto:samwillsonbiz@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [dialogOpen]);
 
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
-        className={s.enquiryButton}
-        onClick={() => dialogRef.current?.showModal()}
+        className={[s.enquiryButton, s[variant], className].filter(Boolean).join(" ")}
+        aria-label={plan ? `Let's talk about ${plan}` : undefined}
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialogRef.current?.showModal();
+          setDialogOpen(true);
+        }}
       >
-        {label} <ArrowUpRight size={17} aria-hidden="true" />
+        {label}
       </button>
       <dialog
         ref={dialogRef}
         className={s.enquiryDialog}
         aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        onClose={() => {
+          setDialogOpen(false);
+          buttonRef.current?.focus({ preventScroll: true });
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
         }}
@@ -32,66 +79,102 @@ export function EnquiryButton({ label = "Book an operations audit" }: { label?: 
             aria-label="Close enquiry"
             onClick={() => dialogRef.current?.close()}
           >
-            <X size={19} />
+            <X size={20} aria-hidden="true" />
           </button>
-          <span>LET'S MAP THE OPPORTUNITY</span>
-          <h2 id={titleId}>Where does your business lose visibility?</h2>
-          <p>
-            Tell us about your systems, reporting, and the work you want to
-            take off your team's plate. We'll arrange an operations audit.
+          <span className={s.enquiryEyebrow}>BRHT INTELLIGENCE</span>
+          <h2 id={titleId}>Let's connect your business.</h2>
+          <p id={descriptionId}>
+            Tell us what you use and where the work gets stuck. We’ll help you
+            find a useful place to start.
           </p>
-          <a
-            href="mailto:samwillsonbiz@gmail.com?subject=BRHT%20operations%20audit&body=Hi%20Sam%2C%0A%0AMy%20business%3A%20%0ASystems%20we%20use%3A%20%0AWhat%20we%20want%20to%20improve%3A%20%0A%0ABest%20times%20to%20talk%3A%20"
-          >
-            Open email enquiry <ArrowUpRight size={17} aria-hidden="true" />
+          {plan && <p className={s.selectedPlan}>Interested in <strong>{plan}</strong></p>}
+          <a href={enquiryUrl} className={s.emailAction}>
+            <Mail size={18} aria-hidden="true" />
+            Start an email enquiry
           </a>
           <a href="mailto:samwillsonbiz@gmail.com" className={s.email}>
             samwillsonbiz@gmail.com
           </a>
-          <small>Opens your email app. Nothing is submitted on this page.</small>
+          <small className={s.emailNote}>Opens your email app. You can review your message before sending.</small>
         </div>
       </dialog>
     </>
   );
 }
 
+const navigationLinks = [
+  ["The work", "#work"],
+  ["How it works", "#system"],
+  ["What we do", "#capabilities"],
+  ["Pricing", "#pricing"],
+] as const;
+
 export function VisualMobileNav() {
   const [open, setOpen] = useState(false);
+  const navId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    firstLinkRef.current?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !containerRef.current?.contains(event.target) &&
+        !document.querySelector("dialog[open]")
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
 
   return (
-    <>
+    <div ref={containerRef} className={s.mobileNavigation}>
       <button
+        ref={buttonRef}
         type="button"
         className={s.mobileMenuButton}
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
-        aria-controls="visual-home-nav"
+        aria-controls={navId}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X size={23} /> : <Menu size={23} />}
+        {open ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
       </button>
-      {open && (
-        <nav
-          id="visual-home-nav"
-          className={s.mobileSheet}
-          aria-label="Mobile navigation"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setOpen(false);
-          }}
-        >
-          {[
-            ["The work", "#work"],
-            ["The system", "#system"],
-            ["What we do", "#capabilities"],
-            ["Pricing", "#pricing"],
-          ].map(([title, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
-              {title} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          ))}
-          <EnquiryButton label="Let's talk" />
-        </nav>
-      )}
-    </>
+      <nav
+        id={navId}
+        className={s.mobileSheet}
+        aria-label="Mobile navigation"
+        hidden={!open}
+      >
+        {navigationLinks.map(([title, href], index) => (
+          <a
+            ref={index === 0 ? firstLinkRef : undefined}
+            key={href}
+            href={href}
+            onClick={() => setOpen(false)}
+          >
+            {title}
+          </a>
+        ))}
+        <EnquiryButton label="Let's talk" />
+      </nav>
+    </div>
   );
 }
