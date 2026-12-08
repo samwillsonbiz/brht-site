@@ -1,0 +1,21 @@
+{
+  "grid": [
+    4,
+    4
+  ],
+  "frames": 16,
+  "cell": [
+    256,
+    256
+  ],
+  "fire": {
+    "fps": 12,
+    "file": "fire-16.webp"
+  },
+  "water": {
+    "fps": 10,
+    "file": "water-16.webp"
+  },
+  "plate": "clean-plate.webp",
+  "source": "Built-in imagegen; source PNGs and prompts retained in brawl3/art-source/arena-animation-v2"
+}

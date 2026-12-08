@@ -1,0 +1,28 @@
+/* Brawl3 tier accents; shared Brawl2 layout and card dimensions stay in place. */
+.r-card.c-designed.c-type-special{--card-accent:#bd95ff;border-color:#bd95ff!important;background:#f1eafa;box-shadow:0 0 0 1px #8658b555,0 7px 22px #0008}
+.r-card.c-designed.c-type-fury{--card-accent:#ffd179;border-color:#ffd179!important;background:#fff0d7;box-shadow:0 0 0 1px #b72b4855,0 0 15px #f36a4126,0 7px 22px #0008}
+.r-card.c-designed.c-type-special .r-card-head{background:linear-gradient(110deg,#392055,#67418b)!important;border-bottom:1px solid #c39cfb66}
+.r-card.c-designed.c-type-fury .r-card-head{background:linear-gradient(110deg,#591726,#a92e43)!important;border-bottom:1px solid #ffd17999}
+.r-card.c-designed:is(.c-type-special,.c-type-fury) .r-card-head{min-height:49px;height:49px}
+.r-card.c-designed .r-card-head .c-tier-label{display:flex;align-items:center;gap:4px;font:800 8px/10px Arial,sans-serif;letter-spacing:1.2px;margin-bottom:2px;color:#e5cbff}
+.r-card.c-designed.c-type-fury .c-tier-label{color:#ffe3a1}
+.c-tier-label svg{width:8px;height:10px;fill:currentColor;flex:none}
+.r-card.c-designed .c-card-name{display:block;font:inherit;color:inherit}
+.r-card.c-designed.c-type-special .c-stats{background:#322447}
+.r-card.c-designed.c-type-fury .c-stats{background:#501b29}
+.r-card.c-designed.c-type-special .r-card-stat{background:#593b74}
+.r-card.c-designed.c-type-fury .r-card-stat{background:#873349}
+.r-card.c-designed.c-type-special .r-card-stat small{color:#efe0ff}
+.r-card.c-designed.c-type-fury .r-card-stat small{color:#ffe3bf}
+.r-card.c-designed.c-type-special .r-card-foot .c-type{color:#66368a}
+.r-card.c-designed.c-type-fury .r-card-foot .c-type{color:#96273b}
+.r-card.c-designed.c-type-special .c-speed{color:#efdfff}
+.r-card.c-designed.c-type-fury .c-speed{color:#ffe3a1}
+.c-fan .od-hand-card>.r-card.c-designed.c-type-special{box-shadow:-5px 3px 15px #0008,0 0 0 1px #bd95ff55}
+.c-fan .od-hand-card>.r-card.c-designed.c-type-fury{box-shadow:-5px 3px 15px #0008,0 0 0 1px #ffd17988,0 0 14px #df5a3933}
+/* A picked tier retains its own frame; the existing number and lift show order. */
+.c-fan .r-card.c-type-special.picked{border-color:#d5b8ff!important;outline:2px solid #bd95ff;outline-offset:2px}
+.c-fan .r-card.c-type-fury.picked{border-color:#ffe7ac!important;outline:2px solid #e25a54;outline-offset:2px}
+.lobby-fury-illustrated{border-color:#db936688!important;background:#631d30!important}
+.lobby-fury-illustrated.active{border-color:#ffd179!important;box-shadow:0 0 0 1px #ffd17955!important}
+@media(max-width:700px){.r-card.c-designed:is(.c-type-special,.c-type-fury) .r-card-head{min-height:48px;height:48px}.r-card.c-designed .r-card-head .c-tier-label{font-size:7px;line-height:9px;letter-spacing:1px}}

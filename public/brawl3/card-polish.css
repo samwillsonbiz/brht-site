@@ -1,0 +1,10 @@
+.c-designed .c-action-title{display:block;box-sizing:border-box;width:100%;padding:4px 9px;font-size:9px;font-weight:800;line-height:1.1;letter-spacing:.4px;background:#193a43;color:#fff0cd}
+.c-designed .c-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;justify-items:center;min-height:34px}
+.c-designed .c-stats>span{justify-content:center;width:100%}
+.c-designed .r-card-foot .c-income{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:auto;color:#765009;background:#f5d17d;border:1px solid #b58a3d;border-radius:12px;padding:2px 5px;font-size:10px;font-weight:900;letter-spacing:0;white-space:nowrap}
+.c-designed .r-card-foot .c-income i{font-style:normal;font-size:10px}
+.c-designed .r-card-foot{min-height:25px}.c-designed .c-dual-mark{display:none}
+/* Shared header height keeps the stat row at the same vertical position across tiers. */
+.r-card.c-designed .r-card-head{height:49px!important;min-height:49px!important;box-sizing:border-box}
+.r-revealed .r-card.c-designed .r-card-head{height:44px!important;min-height:44px!important}
+@media(max-width:700px){.r-card.c-designed .r-card-head{height:48px!important;min-height:48px!important}.r-revealed .r-card.c-designed .r-card-head{height:44px!important;min-height:44px!important}}

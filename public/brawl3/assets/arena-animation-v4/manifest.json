@@ -1,0 +1,24 @@
+{
+  "grid": [
+    12,
+    16
+  ],
+  "frames": 192,
+  "cell": [
+    128,
+    128
+  ],
+  "water": {
+    "file": "water-subtle-192.webp",
+    "seconds": 16,
+    "fixedSilhouette": true,
+    "amplitude": 0.38
+  },
+  "fire": {
+    "file": "fire-subtle-192.webp",
+    "seconds": 8,
+    "base": 224,
+    "amplitude": 0.42
+  },
+  "source": "Existing imagegen drawings registered with12 in-between samples per drawing, reduced amplitude and premultiplied interpolation."
+}

@@ -1,0 +1,18 @@
+{
+  "grid": [
+    12,
+    16
+  ],
+  "frames": 192,
+  "cell": [
+    128,
+    128
+  ],
+  "fire": {
+    "file": "fire-subtle-192.webp",
+    "seconds": 16,
+    "base": 224,
+    "amplitude": 0.18
+  },
+  "source": "Registered existing imagegen fire drawings; restrained height, reduced variation and192 interpolated frames. Water assets remain exactly at v4."
+}
