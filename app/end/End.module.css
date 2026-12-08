@@ -438,3 +438,12 @@
   .heroPicture img,.signalRoom picture img { transform:none; filter:none; }
   .cinemaHero .stageLight,.roomGlow { opacity:0; }
 }
+
+/* Keep the performers and booth clear of the live wordmark on desktop. */
+@media(min-width:1001px) {
+  .cinemaContent { padding-bottom:76px; }
+  .cinemaContent h1 { font-size:clamp(62px,6.7vw,112px); line-height:.84; }
+  .filmKicker { margin-bottom:12px; }
+  .filmTagline { margin-top:18px; }
+  .cinemaActions { margin-top:18px; }
+}
