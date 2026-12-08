@@ -93,7 +93,7 @@ function LiveDashboard({ demo }: { demo: HomeDemoData | null }) {
 
   return (
     <figure className={s.dashboardFigure}>
-      <div className={s.dashboardWindow} aria-label="Fable Fury connected business overview">
+      <div className={s.dashboardWindow} aria-label="Your company overview">
         <div className={s.windowSidebar} aria-hidden="true">
           <span className={s.windowBrand}>b<span>.</span></span>
           <span className={s.sidebarActive}><BarChart3 size={20} /></span>
@@ -105,7 +105,7 @@ function LiveDashboard({ demo }: { demo: HomeDemoData | null }) {
           <div className={s.windowTitleRow}>
             <div>
               <span className={s.windowEyebrow}>CONNECTED COMMERCE</span>
-              <h3>Fable Fury <span>Overview</span></h3>
+              <h3>Your Company <span>Overview</span></h3>
             </div>
             <span className={s.windowRange}>All time</span>
           </div>
@@ -212,9 +212,9 @@ export default function VisualHomePage({ demo }: { demo: HomeDemoData | null }) 
         <section className={s.workSection} id="work" aria-labelledby="work-title">
           <div className={s.container}>
             <div className={s.sectionHeading}>
-              <span className={s.overline}>BUILT FOR FABLE FURY</span>
+              <span className={s.overline}>Built for You</span>
               <h2 id="work-title">Less digging. More knowing.</h2>
-              <p>Revenue, inventory and advertising. Together in one view.</p>
+              <p>Revenue, inventory, advertising and more. Together in one view.</p>
             </div>
             <LiveDashboard demo={demo} />
             <SourceNames />
@@ -247,7 +247,7 @@ export default function VisualHomePage({ demo }: { demo: HomeDemoData | null }) 
 
         <section className={`${s.container} ${s.capabilitySection}`} id="capabilities" aria-labelledby="capabilities-title">
           <div className={s.sectionHeading}>
-            <h2 id="capabilities-title">See. Move. Think.</h2>
+            <h2 id="capabilities-title">Flow</h2>
             <p>Three ways to put your business data to work.</p>
           </div>
           <div className={s.capabilityGrid}>
