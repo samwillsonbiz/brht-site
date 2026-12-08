@@ -86,7 +86,8 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
 
   function clearLights() {
     const page=document.getElementById("end-page");
-    for(const name of ["bass","mid","high","drop"])page?.style.setProperty("--"+name,"0");
+    for(const name of ["bass","mid","high","drop","stage-active","stage-level","stage-hit","stage-haze","stage-drift-a","stage-drift-b"])page?.style.setProperty("--"+name,"0");
+    if(page)page.dataset.stageActive="false";
     for(const canvas of [miniCanvas.current,roomCanvas.current])canvas?.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height);
   }
   function setupAudio(){
@@ -97,7 +98,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
         const AudioCtx=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
         if(!AudioCtx)return;
         const ctx=new AudioCtx(),node=ctx.createAnalyser();
-        node.fftSize=2048;node.smoothingTimeConstant=.80;
+        node.fftSize=2048;node.smoothingTimeConstant=.66;
         const source=ctx.createMediaElementSource(el);
         source.connect(node);node.connect(ctx.destination);
         context.current=ctx;analyser.current=node;
@@ -183,7 +184,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     observer.observe(node);return()=>observer.disconnect();
   },[]);
   useEffect(()=>{
-    const handle=()=>listen();
+    const handle=(event:Event)=>{if(native)event.preventDefault();listen();};
     window.addEventListener("end:listen",handle);
     return()=>window.removeEventListener("end:listen",handle);
   });
@@ -196,23 +197,52 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
   useEffect(()=>{
     const page=document.getElementById("end-page"),node=analyser.current;
     if(!page||!node||!native||!playing||!lighting){clearLights();return;}
-    let frame=0,last=0,bass=0,mid=0,high=0,drop=0,baseline=0;
+    let frame=0,last=0,bass=0,mid=0,high=0,hit=0,baseline=0,level=0,haze=0,previousEnergy=0;
+    let warmup=0,painted=false;
     const values=new Uint8Array(node.frequencyBinCount);
+    const samples=new Float32Array(node.fftSize);
     const hzPerBin=(context.current?.sampleRate||48000)/node.fftSize;
+    const clamp=(x:number)=>Math.max(0,Math.min(1,x));
     const band=(low:number,high:number)=>{
       const from=Math.max(1,Math.floor(low/hzPerBin)),to=Math.min(values.length-1,Math.ceil(high/hzPerBin));
       let sum=0;for(let i=from;i<=to;i++)sum+=values[i];
       return sum/Math.max(1,to-from+1)/255;
     };
+    // Fast attack, slower release: no hard flashes or invented beat timestamps.
+    const smooth=(value:number,target:number,attack:number,release:number)=>value+(target-value)*(target>value?attack:release);
     const draw=(timestamp:number)=>{
-      if(!document.hidden&&!isReduced.current&&timestamp-last>=30){
-        last=timestamp;node.getByteFrequencyData(values);
+      const el=audio.current;
+      const active=!document.hidden&&!isReduced.current&&!!el&&!el.paused&&!el.ended&&el.readyState>=2&&context.current?.state==="running";
+      if(!active){
+        if(painted){clearLights();painted=false;}
+        warmup=0;last=0;hit=0;
+      }else if(timestamp-last>=32){
+        last=timestamp;
+        node.getByteFrequencyData(values);
+        node.getFloatTimeDomainData(samples);
+        let sum=0;
+        for(let i=0;i<samples.length;i++)sum+=samples[i]*samples[i];
+        const rms=Math.sqrt(sum/samples.length);
+        const loudness=clamp((20*Math.log10(rms+1e-6)+44)/34);
         const energy=band(32,145);
-        bass+=(energy-bass)*.15;mid+=(band(160,1200)-mid)*.10;high+=(band(1600,7000)-high)*.08;
-        baseline+=(energy-baseline)*.015;
-        drop=Math.max(drop*.88,Math.min(.6,Math.max(0,energy-baseline-.20)));
-        page.style.setProperty("--bass",bass.toFixed(3));page.style.setProperty("--mid",mid.toFixed(3));
-        page.style.setProperty("--high",high.toFixed(3));page.style.setProperty("--drop",drop.toFixed(3));
+        bass=smooth(bass,energy,.36,.17);
+        mid=smooth(mid,band(160,1200),.25,.12);
+        high=smooth(high,band(1600,7000),.27,.14);
+        if(warmup===0){baseline=energy;previousEnergy=energy;}
+        warmup++;
+        baseline+=(energy-baseline)*.022;
+        const transient=warmup>5?clamp(Math.max(0,bass-baseline-.045)*3.4+Math.max(0,energy-previousEnergy-.020)*2.6):0;
+        previousEnergy=energy;
+        hit=smooth(hit,transient,.44,.18);
+        level=smooth(level,clamp(loudness*.70+bass*.20+mid*.10),.24,.10);
+        haze=smooth(haze,clamp(level*.70+mid*.30),.055,.035);
+        page.dataset.stageActive="true";
+        page.style.setProperty("--stage-active","1");
+        const vars={bass,mid,high,drop:hit,"stage-level":level,"stage-hit":hit,"stage-haze":haze,
+          "stage-drift-a":Math.sin(el.currentTime*.22)*(0.20+haze*.80),
+          "stage-drift-b":Math.sin(el.currentTime*.13+1.2)*(0.20+haze*.80)};
+        for(const [key,value] of Object.entries(vars))page.style.setProperty("--"+key,value.toFixed(3));
+        painted=true;
         spectrum(miniCanvas.current,values,hzPerBin,bass,false);
         if(immersive)spectrum(roomCanvas.current,values,hzPerBin,bass,true);
       }

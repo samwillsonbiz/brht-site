@@ -31,13 +31,19 @@ function Mark() {
 }
 export default async function EndPage() {
   const catalogue=await getEndCatalogue();
-  return <main id="end-page" data-end-design="cinematic-v3" className={styles.page+" "+styles.cinematicPage}>
+  return <main id="end-page" data-end-design="cinematic-v4" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
     <header id="top" className={styles.header}>
       <div className={styles.headerInner}><Mark/><nav className={styles.nav} aria-label="Main navigation"><a href="#end-player">Music</a><a href="#about">The journey</a></nav><a className={styles.journeyNav} href="#about">The journey <ArrowDown size={13}/></a></div>
     </header>
     <section className={styles.cinemaHero+" "+styles.compactHero} aria-label="Electronic Never Dies">
       <picture className={styles.heroPicture}><source media="(max-width:700px)" srcSet="/end/stage-mobile.webp"/><img src="/end/stage.webp" alt="Two silhouetted electronic music performers at a DJ booth beneath a giant halo of light" fetchPriority="high" width={1672} height={941}/></picture>
-      <div className={styles.cinemaShade} aria-hidden="true"/><div className={styles.stageLight} aria-hidden="true"/>
+      <div className={styles.stageRig} aria-hidden="true">
+        <div className={styles.haloBloom}/>
+        <div className={styles.stageBeams}/>
+        <div className={styles.stageFog}><span/><span/></div>
+        <div className={styles.stageHighlights}/>
+      </div>
+      <div className={styles.cinemaShade} aria-hidden="true"/>
       <div className={styles.cinemaContent}><p className={styles.filmKicker}><span/> THE SOUND NEVER ENDS <span/></p><h1><span>ELECTRONIC</span><span>NEVER <em>DIES.</em></span></h1><div className={styles.cinemaActions}><ListenButton/></div></div>
       <div className={styles.frameCaption}><span>END / 001</span><span>INDEPENDENT ELECTRONIC MUSIC</span></div>
     </section>
@@ -57,7 +63,7 @@ export default async function EndPage() {
         <p className={styles.journeyEnding}>This is the journey.<br/><strong>This is the END<span>.</span></strong></p>
       </div>
     </section>
-    <section className={styles.outroPhoto}><img src="/end/light-study.webp" loading="lazy" alt="" width={718} height={677}/><div className={styles.outroCopy}><p className={styles.eyebrow}>PASS IT ON</p><h2>THE SOUND<br/>NEVER ENDS<span>.</span></h2><ShareButton className={styles.primary} label="Share Electronic Never Dies"/></div></section>
+    <section className={styles.outroPhoto}><img src="/end/outro-hd.webp" loading="lazy" decoding="async" alt="" width={1916} height={821}/><div className={styles.outroCopy}><p className={styles.eyebrow}>PASS IT ON</p><h2>THE SOUND<br/>NEVER ENDS<span>.</span></h2><ShareButton className={styles.primary} label="Share Electronic Never Dies"/></div></section>
     <footer className={styles.footer}><div className={styles.footerInner}><Mark/><span>Independent electronic music · AI-assisted creation</span><a href="/hub">A BRHT project <ArrowUpRight size={14}/></a></div></footer>
   </main>;
 }

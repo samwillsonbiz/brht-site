@@ -598,3 +598,88 @@
  .visualStatus{bottom:20%;font-size:8px;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){.visualBrand>span,.mainTransport .mainPlay{transform:none!important;filter:none!important}.roomSpectrum,.miniVisual canvas{visibility:hidden}}
+
+/* END live stage — lighting driven by the actual playing MP3, not CSS beats. */
+.cinematicPage {
+  --stage-active:0; --stage-level:0; --stage-hit:0; --stage-haze:0;
+  --stage-drift-a:0; --stage-drift-b:0;
+}
+.compactHero .heroPicture { z-index:-3; }
+.compactHero .heroPicture img {
+  transform:scale(calc(1.004 + var(--stage-hit)*.009 + var(--bass)*.005));
+  filter:brightness(calc(1 - var(--stage-active)*.31 + var(--stage-level)*.43 + var(--stage-hit)*.12))
+    contrast(calc(1 + var(--stage-active)*.025)) saturate(calc(.87 + var(--stage-level)*.13));
+  transition:filter .17s linear,transform .18s ease-out;
+}
+.stageRig {
+  position:absolute; inset:0; z-index:-2; pointer-events:none; overflow:hidden;
+  mix-blend-mode:screen; opacity:var(--stage-active);
+  transition:opacity .45s ease;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 59%,#000a 75%,transparent 99%);
+}
+.stageRig>div { position:absolute; inset:0; pointer-events:none; }
+.compactHero .cinemaShade { z-index:-1; pointer-events:none; }
+.haloBloom {
+  background:
+    radial-gradient(ellipse 24% 34% at 50% 44%,transparent 52%,#cbecff12 65%,#c5edff72 78%,#5cb0f13b 88%,transparent 100%),
+    radial-gradient(ellipse 30% 38% at 50% 44%,#70c1ef1e,transparent 73%),
+    radial-gradient(ellipse 22% 19% at 50% 10%,#c8e7ff30,transparent 88%);
+  opacity:calc(.05 + var(--stage-level)*.31 + var(--stage-hit)*.37);
+  transform:scale(calc(1 + var(--stage-hit)*.025));
+  filter:blur(7px);
+  transition:opacity .16s linear,transform .20s ease-out;
+}
+.stageBeams {
+  background:
+    conic-gradient(from 0deg at 23% 3%,transparent 0deg 151deg,#83bbf023 156deg,#d8f0ff70 162deg,#8cc3ef22 170deg,transparent 177deg 360deg),
+    conic-gradient(from 0deg at 37% 4%,transparent 0deg 162deg,#b1deff18 169deg,#e8f4ff54 177deg,#80beef23 185deg,transparent 190deg 360deg),
+    conic-gradient(from 0deg at 57% 3%,transparent 0deg 170deg,#bdeaff18 177deg,#f0f8ff62 184deg,#9ac9ef20 192deg,transparent 197deg 360deg),
+    conic-gradient(from 0deg at 77% 4%,transparent 0deg 186deg,#8bb8ec1c 193deg,#d7f2ff60 200deg,#73baf51a 209deg,transparent 217deg 360deg);
+  opacity:calc(.05 + var(--stage-level)*.30 + var(--stage-hit)*.46 + var(--high)*.08);
+  filter:blur(4px);
+  mask-image:linear-gradient(#000 1%,#000b 30%,#0005 58%,transparent 82%);
+  transition:opacity .18s ease-out;
+}
+.stageFog { opacity:calc(.08 + var(--stage-haze)*.40 + var(--stage-hit)*.12); transition:opacity .35s ease-out; }
+.stageFog span {
+  display:block; position:absolute; width:100%; height:51%;
+  background:url("/end/stage-haze.webp") center/100% 100% no-repeat;
+  filter:blur(2px);
+  will-change:transform;
+}
+.stageFog span:first-child {
+  left:-33%; top:32%; transform:translate3d(calc(var(--stage-drift-a)*7%),calc(var(--stage-drift-b)*5%),0) scale(calc(1 + var(--stage-haze)*.15));
+}
+.stageFog span:last-child {
+  right:-34%; top:40%; transform:translate3d(calc(var(--stage-drift-b)*-7%),calc(var(--stage-drift-a)*-6%),0) scaleX(-1) scale(calc(1 + var(--stage-haze)*.13));
+}
+.stageHighlights {
+  background:
+    radial-gradient(ellipse 19% 19% at 23% 58%,#cfebff55,#6cb7ea1b 43%,transparent 88%),
+    radial-gradient(ellipse 19% 19% at 77% 58%,#cfebff55,#6cb7ea1b 43%,transparent 88%),
+    radial-gradient(ellipse 23% 7% at 50% 65%,#c7ef7555,#b3e96114 53%,transparent 90%);
+  opacity:calc(var(--stage-level)*.20 + var(--stage-hit)*.54);
+  transition:opacity .17s ease-out;
+}
+.outroPhoto>img {
+  object-position:65% 50%;
+  filter:brightness(calc(.83 + var(--mid)*.075)) saturate(.88);
+}
+.outroPhoto:after { background:linear-gradient(90deg,#05080bc9 0%,#05080b94 33%,#05080b25 69%,#05080b0a 100%); }
+@media(max-width:700px){
+  .compactHero .stageRig { height:86%; }
+  .haloBloom {
+    background:radial-gradient(ellipse 48% 35% at 50% 43%,transparent 51%,#caeaff13 66%,#c3efff71 79%,#5cb0f137 90%,transparent 100%);
+  }
+  .stageBeams { transform:scaleX(1.3); transform-origin:50% 0; }
+  .stageFog span { width:125%; height:48%; }
+  .stageFog span:first-child { left:-58%; }
+  .stageFog span:last-child { right:-58%; }
+  .outroPhoto>img { object-position:69% center; }
+  .outroPhoto:after { background:linear-gradient(90deg,#05080bd6,#05080b83 50%,#05080b2e 100%); }
+}
+@media(prefers-reduced-motion:reduce){
+  .compactHero .heroPicture img { transform:none!important; filter:none!important; transition:none!important; }
+  .stageRig { display:none!important; }
+  .outroPhoto>img { filter:brightness(.83) saturate(.88); }
+}
