@@ -129,7 +129,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
         const AudioCtx=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
         if(!AudioCtx)return;
         const ctx=new AudioCtx(),node=ctx.createAnalyser();
-        node.fftSize=2048;node.smoothingTimeConstant=.66;
+        node.fftSize=2048;node.smoothingTimeConstant=.48;
         const source=ctx.createMediaElementSource(el);
         source.connect(node);node.connect(ctx.destination);
         context.current=ctx;analyser.current=node;
@@ -272,7 +272,8 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
       let sum=0;for(let i=from;i<=to;i++)sum+=values[i];
       return sum/Math.max(1,to-from+1)/255;
     };
-    // Fast attack, slower release: no hard flashes or invented beat timestamps.
+    // Let individual fixtures catch the attack, then decay into the stage haze.
+    // Every envelope still follows the playing file; the camera stays still.
     const smooth=(value:number,target:number,attack:number,release:number)=>value+(target-value)*(target>value?attack:release);
     const draw=(timestamp:number)=>{
       const el=audio.current;
@@ -290,26 +291,26 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
         const rms=Math.sqrt(sum/samples.length);
         const loudness=clamp((20*Math.log10(rms+1e-6)+50)/40);
         const energy=band(32,145);
-        bass=smooth(bass,energy,.36,.17);
-        mid=smooth(mid,band(160,1200),.25,.12);
-        high=smooth(high,band(1600,7000),.27,.14);
+        bass=smooth(bass,energy,.55,.20);
+        mid=smooth(mid,band(160,1200),.40,.16);
+        high=smooth(high,band(1600,7000),.45,.18);
         // Six independently lit, logarithmically spaced frequency bands. Higher
         // frequencies receive mild compensation to reflect their lower energy.
-        sub=smooth(sub,clamp(band(32,85)*1.10),.21,.09);
-        low=smooth(low,clamp(band(85,250)*1.08),.21,.09);
-        lowmid=smooth(lowmid,clamp(band(250,700)*1.15),.19,.085);
-        middle=smooth(middle,clamp(band(700,2000)*1.22),.19,.085);
-        presence=smooth(presence,clamp(band(2000,5500)*1.33),.19,.085);
-        air=smooth(air,clamp(band(5500,12000)*1.45),.19,.085);
-        wide=smooth(wide,(sub+low+lowmid+middle+presence+air)/6,.19,.085);
+        sub=smooth(sub,clamp(band(32,85)*1.10),.48,.16);
+        low=smooth(low,clamp(band(85,250)*1.08),.46,.16);
+        lowmid=smooth(lowmid,clamp(band(250,700)*1.15),.42,.15);
+        middle=smooth(middle,clamp(band(700,2000)*1.22),.44,.16);
+        presence=smooth(presence,clamp(band(2000,5500)*1.33),.50,.18);
+        air=smooth(air,clamp(band(5500,12000)*1.45),.54,.20);
+        wide=smooth(wide,(sub+low+lowmid+middle+presence+air)/6,.32,.12);
         if(warmup===0){baseline=energy;previousEnergy=energy;}
         warmup++;
-        baseline+=(energy-baseline)*.022;
-        const transient=warmup>5?clamp(Math.max(0,bass-baseline-.045)*3.4+Math.max(0,energy-previousEnergy-.020)*2.6):0;
+        baseline+=(energy-baseline)*.03;
+        const transient=warmup>5?clamp(Math.max(0,bass-baseline-.03)*4.8+Math.max(0,energy-previousEnergy-.015)*3.4):0;
         previousEnergy=energy;
-        hit=smooth(hit,transient,.44,.18);
-        level=smooth(level,clamp(loudness*.68+wide*.32),.19,.085);
-        haze=smooth(haze,clamp(level*.65+wide*.35),.055,.035);
+        hit=smooth(hit,transient,.65,.16);
+        level=smooth(level,clamp(loudness*.68+wide*.32),.32,.12);
+        haze=smooth(haze,clamp(level*.65+wide*.35),.12,.05);
         page.dataset.stageActive="true";
         page.style.setProperty("--stage-active","1");
         const vars={bass,mid,high,drop:hit,"stage-level":level,"stage-hit":hit,"stage-haze":haze,"stage-wide":wide,
@@ -442,7 +443,15 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
       })}
     </div>}
     {immersive&&track&&<div role="dialog" aria-modal="false" aria-label="Enter the signal" className={styles.signalRoom+" "+styles.visualRoom}>
-      <picture><source media="(max-width:700px)" srcSet="/end/stage-mobile.webp"/><img src="/end/stage.webp" alt=""/></picture><div className={styles.roomGlow} aria-hidden="true"/>
+      <picture><source media="(max-width:700px)" srcSet="/end/stage-mobile.webp"/><img src="/end/stage.webp" alt=""/></picture>
+      <div className={styles.stageRig} aria-hidden="true">
+        <div className={styles.haloBloom}/>
+        <div className={styles.stageBeams}/>
+        <div className={styles.eqFixtures}><span/><span/><span/><span/><span/><span/></div>
+        <div className={styles.stageFog}><span/><span/></div>
+        <div className={styles.stageHighlights}/>
+      </div>
+      <div className={styles.roomGlow} aria-hidden="true"/>
       <div className={styles.roomHeader}><span>END / ENTER THE SIGNAL</span><button type="button" onClick={()=>setImmersive(false)} aria-label="Exit immersive listening room"><Minimize2 size={23}/></button></div>
       <div className={styles.visualBrand}><span>END<span>.</span></span><p>{track.title}</p><small>{track.album}</small></div><canvas ref={roomCanvas} className={styles.roomSpectrum} aria-hidden="true"/>
       <div className={styles.visualStatus}>{native?(mobilePlayback?"MOBILE LISTENING · BACKGROUND AUDIO":lighting?"LIVE FREQUENCY ANALYSIS":"STAGE LIGHTS OFF"):"AUDIO TEMPORARILY UNAVAILABLE"}</div>
