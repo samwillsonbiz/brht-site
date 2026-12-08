@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { list, put } from "@vercel/blob";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -83,23 +84,136 @@ async function loadDemos() {
   } finally {rmSync(dir,{recursive:true,force:true});}
 }
 
+
+const pdfBriefs = [{"stage":"V2","title":"V2 Tokyo action production brief","file":"Boss_A_023-055_Production_Brief.pdf","pages":15},{"stage":"V3","title":"V3 cinematic scope and lookbook","file":"Boss_A_V3_Cinematic_Scope_And_Lookbook.pdf","pages":18},{"stage":"V3","title":"Continuity reference review","file":"Boss_A_Continuity_Reference_Review.pdf","pages":4},{"stage":"V4","title":"V4 storyboard and edit review","file":"Boss_A_V4_Storyboard_And_Edit_Review.pdf","pages":12}];
+const referenceGroups = [{"key":"v2","title":"Original Tokyo references","description":"The three images used to establish identity, staging, and the final action pose; the waveform is the timing reference.","files":["01_Identity_And_Alley.png","02_Defensive_Exchange.png","03_Finishing_Kick.png","Boss_A_023-055_32s_Waveform.png"]},{"key":"v3-lookbook","title":"Cinematic lookbook and location research","description":"The boards and visual references that informed the expanded city, action scale, and boss/mob staging.","files":["Boss_A_V3_Action_Reference_Board.png","Boss_A_V3_City_Reference_Board.png","Boss_A_V3_Plaza_Plan.png","Existing_Heroine_Identity_Only.png","R01_Rainy_Crossing.jpg","R02_Hong_Kong_Reflections.png","R04_Shenzhen_Scale.jpg","R05_Large_Action_Reference.jpg","R06_Boss_And_Mob_Reference.jpg"]},{"key":"v3-continuity","title":"Character, setting and continuity studies","description":"Pre-production reference images used to develop consistent characters, costumes, location and the action concept. Not a separate rendered video.","files":["H01_Heroine_Identity.png","H02_Heroine_Full_Body.png","H03_Heroine_Coat_Rear.png","B01_Boss_Full_Body.png","G01_Guard_Uniform.png","L01_Plaza_Master.png","K01_Heroine_In_Crowd.png","K03_Boss_And_Mob.png","K04_Cleared_Confrontation.png","A02_Flying_Kick.png"]},{"key":"v4","title":"Approved V4 character references and storyboard frames","description":"Five character references, one plaza planning image and all 13 approved scene images. Accepted image-to-video requests used the relevant scene starting frames; the separate character and planning references were not all attached to each accepted request.","files":["H01_Heroine_Identity.png","H02_Heroine_Full_Body.png","H03_Heroine_Coat_Rear.png","B01_Boss_Full_Body.png","G01_Guard_Uniform.png","L01_Plaza_Master.png","S01_Heroine_In_Crowd.png","S02_Heroine_Close_Up.png","S03_Approach_Over_Shoulder.png","S04_Boss_And_Mob.png","S05_Boss_Close_Up.png","S06_Crowd_Clears.png","S07_Grounded_Confrontation.png","S08_Boot_And_Coat_Detail.png","S09_Launch_Keyframe.png","S10_Kick_Contact_Keyframe.png","S11_Barrier_Consequence.png","S12_Grounded_Recovery.png","S13_Final_Confrontation.png"]},{"key":"v4-review","title":"Final motion edit review","description":"The contact sheet from the finished 21-shot cut, not an input reference.","files":["Final_21_Shot_Contact_Sheet.jpg"]}];
+const archivePrefix = "end/video-demos/production-archive/";
+const archiveBase = "https://ngvopua7jz3d09vk.public.blob.vercel-storage.com/" + archivePrefix;
+type ImportFile = {name:string;url:string;size:number;sha256?:string};
+
+// Preserve original binary PDFs and original image bytes. The transfer links
+// exist only in a server-side production environment variable, never in HTML,
+// public JS, Git history or logs. Import only the explicitly named project files.
+function extractStoredZip(bytes: Buffer) {
+  const entries = new Map<string, Buffer>();
+  let offset=0;
+  while(offset+30<=bytes.length && bytes.readUInt32LE(offset)===0x04034b50){
+    const flag=bytes.readUInt16LE(offset+6), method=bytes.readUInt16LE(offset+8);
+    const packed=bytes.readUInt32LE(offset+18), size=bytes.readUInt32LE(offset+22);
+    const n=bytes.readUInt16LE(offset+26), extra=bytes.readUInt16LE(offset+28);
+    const start=offset+30+n+extra, end=start+packed;
+    if(method!==0 || (flag&8)!==0 || packed!==size || end>bytes.length) throw new Error("Invalid stored reference ZIP");
+    const name=bytes.subarray(offset+30,offset+30+n).toString("utf8");
+    if(!/^[a-zA-Z0-9_.-]+$/.test(name) || entries.has(name)) throw new Error("Unexpected archive entry");
+    entries.set(name,bytes.subarray(start,end));offset=end;
+  }
+  return entries;
+}
+async function ensureProductionArchive() {
+  const targets = [
+    ...pdfBriefs.map(d=>"pdf/"+d.file),
+    ...referenceGroups.flatMap(g=>["packs/"+g.key+"-references.zip",...g.files.map(f=>g.key+"/"+f)])
+  ];
+  if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error("BRHT archive storage unavailable");
+  const existing=await list({prefix:archivePrefix,limit:1000,abortSignal:AbortSignal.timeout(10000)});
+  const saved=new Set(existing.blobs.filter(b=>b.size>0).map(b=>b.pathname));
+  if(targets.every(path=>saved.has(archivePrefix+path))) return;
+  if(process.env.VERCEL_ENV!=="production") return;
+  const raw=process.env.BOSS_DEMO_PUBLISH_INPUTS;
+  if(!raw) throw new Error("Production archive has missing assets");
+  const inputs=JSON.parse(raw) as ImportFile[];
+  const byName=new Map(inputs.map(x=>[x.name,x]));
+  async function readInput(name:string) {
+    const input=byName.get(name);
+    if(!input || input.size<1 || input.size>60*1024*1024) throw new Error("Missing archive input "+name);
+    let bytes:Buffer;
+    try{
+      const response=await fetch(input.url,{cache:"no-store",signal:AbortSignal.timeout(45000)});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      bytes=Buffer.from(await response.arrayBuffer());
+    }catch{throw new Error("Unable to transfer approved file "+name);}
+    if(bytes.length!==input.size || (input.sha256 && createHash("sha256").update(bytes).digest("hex")!==input.sha256))throw new Error("Archive integrity check failed: "+name);
+    return bytes;
+  }
+  async function archive(path:string, bytes:Buffer, mime:string) {
+    const pathname=archivePrefix+path;
+    if(saved.has(pathname))return;
+    try{await put(pathname,bytes,{access:"public",addRandomSuffix:false,allowOverwrite:false,contentType:mime,multipart:bytes.length>5*1024*1024,abortSignal:AbortSignal.timeout(45000)});}
+    catch{const r=await list({prefix:pathname,limit:5,abortSignal:AbortSignal.timeout(5000)});if(!r.blobs.some(b=>b.pathname===pathname&&b.size===bytes.length))throw new Error("Archive upload failed: "+path);}
+    saved.add(pathname);
+  }
+  const jobs=[
+    ...pdfBriefs.map(async d=>{
+      if(saved.has(archivePrefix+"pdf/"+d.file))return;
+      const data=await readInput(d.file);
+      if(data.subarray(0,4).toString()!=="%PDF")throw new Error("Not a PDF: "+d.file);
+      await archive("pdf/"+d.file,data,"application/pdf");
+      console.log("[video-demos] verified original PDF "+d.file);
+    }),
+    ...referenceGroups.map(async g=>{
+      const zip=g.key+"-references.zip";
+      if([ "packs/"+zip,...g.files.map(f=>g.key+"/"+f)].every(path=>saved.has(archivePrefix+path)))return;
+      const data=await readInput(zip), entries=extractStoredZip(data);
+      if(entries.size!==g.files.length || !g.files.every(f=>entries.has(f)))throw new Error("Reference pack inventory mismatch: "+g.key);
+      await Promise.all([archive("packs/"+zip,data,"application/zip"),...g.files.map(f=>archive(g.key+"/"+f,entries.get(f)!,f.endsWith(".png")?"image/png":"image/jpeg"))]);
+      console.log("[video-demos] verified original reference pack "+g.key+" ("+g.files.length+" images)");
+    })
+  ];
+  await Promise.all(jobs);
+  if(!targets.every(path=>saved.has(archivePrefix+path)))throw new Error("Archive is incomplete");
+  console.log("[video-demos] complete original production archive: "+targets.length+" objects");
+}
+function readableName(file:string) {
+  return file.replace(/\.[^.]+$/,"").replace(/^Boss_A_/,"").replace(/_/g," ");
+}
+function BriefLinks({stage}:{stage:string}) {
+  const files=pdfBriefs.filter(f=>f.stage===stage);
+  if(!files.length)return null;
+  return <div className="space-y-2 border-t border-white/10 px-4 py-5 sm:px-6">
+    <h3 className="text-xs font-semibold uppercase tracking-widest text-white/55">Original PDF briefs</h3>
+    {files.map(d=><a key={d.file} href={archiveBase+"pdf/"+d.file} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3 hover:bg-white/10"><div><p className="text-sm font-semibold text-white">{d.title}</p><p className="mt-1 text-xs text-white/50">Original PDF · {d.pages} pages</p></div><span className="shrink-0 text-xs text-white/70">Open PDF ↗</span></a>)}
+  </div>;
+}
+function ReferenceGallery({groupKey,only,title}:{groupKey:string;only?:string[];title?:string}) {
+  const group=referenceGroups.find(g=>g.key===groupKey)!;
+  const files=only??group.files;
+  return <details className="border-t border-white/10" open={only?true:undefined}>
+    <summary className="cursor-pointer px-4 py-4 text-sm font-semibold text-white/90 sm:px-6">{title??group.title} · {files.length} {files.length===1?"image":"images"}</summary>
+    <div className="space-y-4 border-t border-white/10 px-4 py-5 sm:px-6">
+      <p className="text-xs leading-relaxed text-white/60">{only?"Primary identity and original alley reference for the first render. The same image was carried forward into V2.":group.description}</p>
+      {!only&&<a className="inline-block text-xs font-semibold underline underline-offset-4" href={archiveBase+"packs/"+group.key+"-references.zip"}>Download original image pack (ZIP) ↗</a>}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {files.map(f=><a key={f} href={archiveBase+group.key+"/"+f} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-lg border border-white/10 bg-black/25"><img src={archiveBase+group.key+"/"+f} alt={readableName(f)} loading="lazy" decoding="async" className="block h-auto w-full object-contain" /><p className="px-3 py-2 text-xs leading-snug text-white/65">{readableName(f)} <span className="text-white/40">↗</span></p></a>)}
+      </div>
+    </div>
+  </details>;
+}
+function PreproductionStage() {
+  return <article id="v3" className="scroll-mt-6 overflow-hidden rounded-xl border border-white/15 bg-[#121419]">
+    <div className="p-5 sm:p-6"><p className="text-xs tracking-widest text-white/50">V3 · PRE-PRODUCTION</p><h2 className="mt-2 text-2xl font-semibold">Cinematic scope and continuity</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Expand the film beyond the narrow alley: a larger rain-soaked city plaza, a coherent heroine and boss, reference boards and action staging. This is the intermediate design phase before V4, not a separate motion export.</p></div>
+    <BriefLinks stage="V3"/>
+    <ReferenceGallery groupKey="v3-lookbook"/>
+    <ReferenceGallery groupKey="v3-continuity"/>
+  </article>;
+}
+
 function Document({title,content}:{title:string;content:string}) {
   return <details className="border-t border-white/10"><summary className="cursor-pointer px-4 py-4 text-sm font-semibold text-white/90 sm:px-6">{title}</summary><pre className="max-h-[65vh] overflow-auto whitespace-pre-wrap break-words border-t border-white/10 bg-black/30 p-4 font-sans text-sm leading-relaxed text-white/75 sm:p-6">{content}</pre></details>;
 }
 
 export default async function VideoDemosPage() {
-  const items=await loadDemos();
+  const [items]=await Promise.all([loadDemos(),ensureProductionArchive()]);
   return <main style={{colorScheme:"dark"}} className="min-h-screen bg-[#090a0d] px-4 py-10 text-white sm:px-8 sm:py-16">
     <div className="mx-auto max-w-4xl">
       <header className="mb-10 border-b border-white/15 pb-8">
         <a href="/end" className="inline-block text-sm font-bold tracking-[0.26em] text-white/65">ELECTRONIC NEVER DIES</a>
         <h1 className="mt-6 text-6xl font-bold tracking-tighter sm:text-8xl">BOSS<span className="text-white/40">.</span></h1>
         <p className="mt-3 text-xl font-medium text-white/85">Music video development archive</p>
-        <p className="mt-2 text-sm leading-relaxed text-white/55">8 December 2026 · Three experimental cuts, original direction, and the decisions that shaped each iteration. Tap play for sound; expand the documents for the full working prompts.</p>
-        <nav aria-label="Version timeline" className="mt-6 flex flex-wrap gap-2">{items.map(d=><a key={d.version} href={"#"+d.version.toLowerCase()} className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">{d.version}</a>)}<a href="#reset" className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">Creative reset</a></nav>
+        <p className="mt-2 text-sm leading-relaxed text-white/55">8 December 2026 · Three experimental cuts, original PDF briefs, reference artwork, exact motion direction and production decisions. Tap play for sound; expand the documents and image galleries to review the original assets.</p>
+        <nav aria-label="Version timeline" className="mt-6 flex flex-wrap gap-2">{["V1","V2","V3","V4"].map(v=><a key={v} href={"#"+v.toLowerCase()} className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">{v}</a>)}<a href="#reset" className="rounded-md border border-white/20 px-4 py-2 text-sm font-medium">Creative reset</a></nav>
       </header>
       <div className="space-y-10">
-        {items.map(d=><article id={d.version.toLowerCase()} key={d.version} className="scroll-mt-6 overflow-hidden rounded-xl border border-white/15 bg-[#121419]">
+        {items.map(d=><div key={d.version} className="space-y-10">{d.version==="V4"&&<PreproductionStage/>}<article id={d.version.toLowerCase()} key={d.version} className="scroll-mt-6 overflow-hidden rounded-xl border border-white/15 bg-[#121419]">
           <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
             <span className="rounded border border-white/25 px-2.5 py-1 text-xs font-semibold tracking-widest">{d.version}</span>
             <div className="min-w-0 flex-1"><h2 className="text-lg font-semibold">{d.title}</h2><p className="mt-0.5 text-xs text-white/55">{d.detail}</p></div>
@@ -113,8 +227,12 @@ export default async function VideoDemosPage() {
             <p><strong className="text-white">Result: </strong><span className="text-white/70">{d.outcome}</span></p>
             {d.version==="V4"&&<p className="text-white/60">V3 was the intervening cinematic lookbook and continuity preparation, not a separate finished motion cut.</p>}
           </div>
+          <BriefLinks stage={d.version}/>
+          {d.version==="V1"&&<ReferenceGallery groupKey="v2" only={["01_Identity_And_Alley.png"]} title="Original Runway visual reference"/>}
+          {d.version==="V2"&&<ReferenceGallery groupKey="v2"/>}
+          {d.version==="V4"&&<><ReferenceGallery groupKey="v4"/><ReferenceGallery groupKey="v4-review"/></>}
           {d.docs.map(doc=><Document key={doc.title} {...doc}/>)}
-        </article>)}
+        </article></div>)}
       </div>
       <section id="reset" className="mt-10 scroll-mt-6 overflow-hidden rounded-xl border border-white/15 bg-[#121419]">
         <div className="p-5 sm:p-6"><p className="text-xs tracking-widest text-white/50">NEXT ITERATION</p><h2 className="mt-2 text-2xl font-semibold">Creative reset after V4</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Retain the approved music, heroine and city concept. Retire the current edit as a creative template. Establish stronger action and performance before spending on surrounding coverage.</p><a className="mt-4 inline-block text-sm underline underline-offset-4" href="https://www.youtube.com/watch?v=uo6uTiXsfEY" target="_blank" rel="noopener noreferrer">Watch the reference tutorial ↗</a></div>
