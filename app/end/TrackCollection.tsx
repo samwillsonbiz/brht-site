@@ -86,7 +86,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
 
   function clearLights() {
     const page=document.getElementById("end-page");
-    for(const name of ["bass","mid","high","drop","stage-active","stage-level","stage-hit","stage-haze","stage-drift-a","stage-drift-b"])page?.style.setProperty("--"+name,"0");
+    for(const name of ["bass","mid","high","drop","stage-active","stage-level","stage-hit","stage-haze","stage-drift-a","stage-drift-b","stage-wide","eq-sub","eq-low","eq-lowmid","eq-mid","eq-presence","eq-air"])page?.style.setProperty("--"+name,"0");
     if(page)page.dataset.stageActive="false";
     for(const canvas of [miniCanvas.current,roomCanvas.current])canvas?.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height);
   }
@@ -199,6 +199,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     if(!page||!node||!native||!playing||!lighting){clearLights();return;}
     let frame=0,last=0,bass=0,mid=0,high=0,hit=0,baseline=0,level=0,haze=0,previousEnergy=0;
     let warmup=0,painted=false;
+    let sub=0,low=0,lowmid=0,middle=0,presence=0,air=0,wide=0;
     const values=new Uint8Array(node.frequencyBinCount);
     const samples=new Float32Array(node.fftSize);
     const hzPerBin=(context.current?.sampleRate||48000)/node.fftSize;
@@ -216,6 +217,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
       if(!active){
         if(painted){clearLights();painted=false;}
         warmup=0;last=0;hit=0;
+        bass=0;mid=0;high=0;level=0;haze=0;sub=0;low=0;lowmid=0;middle=0;presence=0;air=0;wide=0;
       }else if(timestamp-last>=32){
         last=timestamp;
         node.getByteFrequencyData(values);
@@ -223,22 +225,32 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
         let sum=0;
         for(let i=0;i<samples.length;i++)sum+=samples[i]*samples[i];
         const rms=Math.sqrt(sum/samples.length);
-        const loudness=clamp((20*Math.log10(rms+1e-6)+44)/34);
+        const loudness=clamp((20*Math.log10(rms+1e-6)+50)/40);
         const energy=band(32,145);
         bass=smooth(bass,energy,.36,.17);
         mid=smooth(mid,band(160,1200),.25,.12);
         high=smooth(high,band(1600,7000),.27,.14);
+        // Six independently lit, logarithmically spaced frequency bands. Higher
+        // frequencies receive mild compensation to reflect their lower energy.
+        sub=smooth(sub,clamp(band(32,85)*1.10),.21,.09);
+        low=smooth(low,clamp(band(85,250)*1.08),.21,.09);
+        lowmid=smooth(lowmid,clamp(band(250,700)*1.15),.19,.085);
+        middle=smooth(middle,clamp(band(700,2000)*1.22),.19,.085);
+        presence=smooth(presence,clamp(band(2000,5500)*1.33),.19,.085);
+        air=smooth(air,clamp(band(5500,12000)*1.45),.19,.085);
+        wide=smooth(wide,(sub+low+lowmid+middle+presence+air)/6,.19,.085);
         if(warmup===0){baseline=energy;previousEnergy=energy;}
         warmup++;
         baseline+=(energy-baseline)*.022;
         const transient=warmup>5?clamp(Math.max(0,bass-baseline-.045)*3.4+Math.max(0,energy-previousEnergy-.020)*2.6):0;
         previousEnergy=energy;
         hit=smooth(hit,transient,.44,.18);
-        level=smooth(level,clamp(loudness*.70+bass*.20+mid*.10),.24,.10);
-        haze=smooth(haze,clamp(level*.70+mid*.30),.055,.035);
+        level=smooth(level,clamp(loudness*.68+wide*.32),.19,.085);
+        haze=smooth(haze,clamp(level*.65+wide*.35),.055,.035);
         page.dataset.stageActive="true";
         page.style.setProperty("--stage-active","1");
-        const vars={bass,mid,high,drop:hit,"stage-level":level,"stage-hit":hit,"stage-haze":haze,
+        const vars={bass,mid,high,drop:hit,"stage-level":level,"stage-hit":hit,"stage-haze":haze,"stage-wide":wide,
+          "eq-sub":sub,"eq-low":low,"eq-lowmid":lowmid,"eq-mid":middle,"eq-presence":presence,"eq-air":air,
           "stage-drift-a":Math.sin(el.currentTime*.22)*(0.20+haze*.80),
           "stage-drift-b":Math.sin(el.currentTime*.13+1.2)*(0.20+haze*.80)};
         for(const [key,value] of Object.entries(vars))page.style.setProperty("--"+key,value.toFixed(3));

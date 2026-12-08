@@ -31,7 +31,7 @@ function Mark() {
 }
 export default async function EndPage() {
   const catalogue=await getEndCatalogue();
-  return <main id="end-page" data-end-design="cinematic-v4" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
+  return <main id="end-page" data-end-design="cinematic-v5" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
     <header id="top" className={styles.header}>
       <div className={styles.headerInner}><Mark/><nav className={styles.nav} aria-label="Main navigation"><a href="#end-player">Music</a><a href="#about">The journey</a></nav><a className={styles.journeyNav} href="#about">The journey <ArrowDown size={13}/></a></div>
     </header>
@@ -40,6 +40,7 @@ export default async function EndPage() {
       <div className={styles.stageRig} aria-hidden="true">
         <div className={styles.haloBloom}/>
         <div className={styles.stageBeams}/>
+        <div className={styles.eqFixtures}><span/><span/><span/><span/><span/><span/></div>
         <div className={styles.stageFog}><span/><span/></div>
         <div className={styles.stageHighlights}/>
       </div>
