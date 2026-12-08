@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 const projects: Project[] = [
-  { title: "Fable Fury Intelligence", category: "Fable Fury", kind: "Dashboard", href: "/dashboards/fable-fury", description: "The studio's operating dashboard for sales, inventory, marketing and Kickstarter performance.", cover: "STUDIO / DATA", theme: "cyan", links: [{ label: "All dashboards", href: "/dashboards" }] },
-  { title: "Fable Fury Brawl 3", category: "Fable Fury", kind: "Playtest", href: "/brawl3", description: "The third Brawl prototype: a cinematic arena, four distinct fighters and tactical card combat.", cover: "BRAWL / 03", theme: "gold", image: "/brawl3/assets/briarwood-battlefield-v2.webp", hero: "/brawl3/assets/hero-ninja.webp" },
-  { title: "BRHT Home Page", category: "Business", kind: "Website", href: "/", description: "The main business intelligence, workflow automation and AI platform website.", cover: "BRHT / HOME", theme: "cyan" },
-  { title: "Loan Practice", category: "Business", kind: "Tool", href: "/loan-practice", description: "An interactive amortisation and loan calculation learning tool.", cover: "LOAN / LAB", theme: "green" },
-  { title: "Outside the Feed", category: "Media & games", kind: "Platform", href: "/outside-the-feed", description: "An alternative way to discover content and explore topics outside algorithmic feeds.", cover: "OUTSIDE / THE FEED", theme: "purple", links: [{ label: "Search", href: "/outside-the-feed/search" }, { label: "Membership", href: "/outside-the-feed/membership" }] },
-  { title: "SAM 20XX", category: "Media & games", kind: "Experiment", href: "/sam", description: "An experimental fictional AI campaign website and political satire concept.", cover: "SAM / 20XX", theme: "orange", image: "/sam/hero-rally.jpg" },
-  { title: "Electronic Never Dies", category: "Media & games", kind: "Music", href: "/end", description: "Independent electronic music, AI-assisted production and the END collection.", cover: "ELECTRONIC / NEVER DIES", theme: "green", image: "/end/end-cover.svg" },
+  { title: "Fable Fury Intelligence", href: "/dashboards/fable-fury", description: "The studio's operating dashboard for sales, inventory, marketing and Kickstarter performance.", theme: "cyan" },
+  { title: "Fable Fury Brawl 3", href: "/brawl3", description: "The third Brawl prototype: a cinematic arena, four distinct fighters and tactical card combat.", theme: "gold", image: "/brawl3/assets/briarwood-battlefield-v2.webp", hero: "/brawl3/assets/hero-ninja.webp" },
+  { title: "BRHT Home Page", href: "/", description: "The main business intelligence, workflow automation and AI platform website.", theme: "cyan" },
+  { title: "Loan Practice", href: "/loan-practice", description: "An interactive amortisation and loan calculation learning tool.", theme: "green" },
+  { title: "Outside the Feed", href: "/outside-the-feed", description: "An alternative way to discover content and explore topics outside algorithmic feeds.", theme: "purple" },
+  { title: "SAM 20XX", href: "/sam", description: "An experimental fictional AI campaign website and political satire concept.", theme: "orange", image: "/sam/hero-rally.jpg" },
+  { title: "Electronic Never Dies", href: "/end", description: "Independent electronic music, AI-assisted production and the END collection.", theme: "green", image: "/end/end-cover.svg" },
 ];
 
 // Show only the seven explicitly selected projects. Do not auto-discover other routes.
