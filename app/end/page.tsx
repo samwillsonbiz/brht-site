@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowDown, ArrowUpRight, AudioLines, Disc3, Headphones, Play, Radio } from "lucide-react";
 import ShareButton from "./ShareButton";
 import TrackCollection from "./TrackCollection";
@@ -6,6 +8,9 @@ import { sourcePlaylist, tracks } from "./tracks";
 import styles from "./End.module.css";
 
 const SITE = "https://www.brht.ai/end";
+const publicRoot = join(process.cwd(), "public", "end");
+const stageAvailable = existsSync(join(publicRoot, "stage.webp"));
+const nativeAudioIds = tracks.filter(track => existsSync(join(publicRoot, "audio", track.id + ".mp3"))).map(track => track.id);
 
 // Set END_SUNO_PLAYLIST_URL to the artist's shareable playlist, or edit
 // this single fallback. No private API or scraped audio URLs are needed.
@@ -54,19 +59,20 @@ function SignalArtwork({ compact = false }: { compact?: boolean }) {
 }
 
 export default function EndPage() {
-  return <main id="top" className={styles.page}>
-    <header className={styles.header}>
+  return <main className={styles.page} id="end-page">
+    <header id="top" className={styles.header}>
       <div className={styles.headerInner}>
         <Mark/>
         <nav className={styles.nav} aria-label="Main navigation"><a href="#music">Music</a><a href="#about">About</a></nav>
         {playlist ? <a className={styles.headerButton} href="#tracks">Listen now <ArrowDown size={15}/></a> : <ShareButton className={styles.headerButton} label="Share"/>}
       </div>
     </header>
-    <section className={styles.hero}>
-      <SignalArtwork/>
+    <section className={styles.hero + (stageAvailable ? " " + styles.stageHero : "")}>
+      {stageAvailable ? <img className={styles.stagePhoto} src="/end/stage.webp" alt="Two futuristic DJs performing beneath an illuminated halo before a festival crowd" fetchPriority="high"/> : <SignalArtwork/>}
+      <div className={styles.stageLight} aria-hidden="true"/>
       <div className={styles.heroContent}>
         <div className={styles.heroKicker}><span className={styles.liveDot}/> INDEPENDENT ELECTRONIC MUSIC</div>
-        <h1>ELECTRONIC<br/>NEVER<span className={styles.heroAccent}>DIES.</span></h1>
+        <h1>ELECTRONIC<br/>NEVER <span className={styles.heroAccent}>DIES.</span></h1>
         <p className={styles.heroTagline}>Human stories. Electric energy.</p>
         <p className={styles.heroDescription}>For the late nights, the long drives, and the moments that make you feel alive.</p>
         <div className={styles.actions}>
@@ -87,7 +93,7 @@ export default function EndPage() {
           <p>Warm vocals, cinematic synths, driving bass and the kind of melodies that stay with you.</p>
         </div>
         <article className={styles.release}>
-          <div className={styles.releaseArt}><SignalArtwork compact/><div className={styles.coverTitle}>ELECTRONIC<br/>NEVER DIES<span>.</span><small>THE MUSIC COLLECTION</small></div></div>
+          <div className={styles.releaseArt}><SignalArtwork compact/><img className={styles.releasePhoto} src="https://cdn2.suno.ai/image_large_9453ea81-9009-4be9-8992-e4102cfd8495.jpeg" alt="" loading="lazy"/><div className={styles.coverTitle}>ELECTRONIC<br/>NEVER DIES<span>.</span><small>THE MUSIC COLLECTION</small></div></div>
           <div className={styles.releaseContent}>
             <div className={styles.releaseLabel}><span className={styles.liveDot}/>{playlist ? "AVAILABLE TO LISTEN" : "COLLECTION IN PREPARATION"}</div>
             <h3>The END<br/>collection.</h3>
@@ -95,7 +101,7 @@ export default function EndPage() {
             {playlist ? <><a href={playlist} target="_blank" rel="noopener noreferrer" className={styles.primary}><Play size={17} fill="currentColor"/> Open the playlist <ArrowUpRight size={15}/></a><p className={styles.smallNote}>{tracks.length} tracks available · Listen here or on Suno.</p></> : <div className={styles.releasePending}><Radio size={19}/><div><strong>Music link coming soon.</strong><span>The playlist is being prepared for this page.</span></div></div>}
           </div>
         </article>
-        {playlist && <TrackCollection playlist={playlist}/>}
+        {playlist && <TrackCollection playlist={playlist} nativeAudioIds={nativeAudioIds}/>}
         <div className={styles.sounds}>
           <div><span>01.</span><h3>Electronic</h3><p>Synths, rhythm and the release of a great drop.</p></div>
           <div><span>02.</span><h3>Human</h3><p>Real emotions at the centre of every song.</p></div>
