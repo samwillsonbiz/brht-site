@@ -5,6 +5,34 @@ import { AudioLines, ChevronDown, ChevronUp, Pause, Play, SkipBack, SkipForward,
 import type { MusicCatalogue, PlayerTrack } from "./catalogue-model";
 import styles from "./End.module.css";
 
+// Do not attach mobile media to a Web Audio graph: it can be suspended
+// independently of the HTML media session when the device is locked.
+function isMobileAudioDevice() {
+  if(typeof navigator==="undefined")return false;
+  const nav=navigator as Navigator&{userAgentData?:{mobile?:boolean}};
+  return nav.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)||
+    (/Macintosh|MacIntel/i.test(nav.userAgent+" "+nav.platform)&&nav.maxTouchPoints>1);
+}
+function configureMobileAudioSession() {
+  if(!isMobileAudioDevice())return;
+  const session=(navigator as Navigator&{audioSession?:{type:string}}).audioSession;
+  // Explicit playback category where the browser supports Audio Session.
+  try{if(session&&session.type!=="playback")session.type="playback";}catch{}
+}
+function updateMobileMediaPosition(el:HTMLAudioElement|null) {
+  if(!isMobileAudioDevice()||!el||!("mediaSession" in navigator))return;
+  if(!Number.isFinite(el.duration)||el.duration<=0||!Number.isFinite(el.currentTime)||el.playbackRate<=0)return;
+  try{navigator.mediaSession.setPositionState({duration:el.duration,position:Math.min(el.duration,Math.max(0,el.currentTime)),playbackRate:el.playbackRate});}catch{}
+}
+function clearMobileMediaSession() {
+  if(!isMobileAudioDevice()||!("mediaSession" in navigator))return;
+  const session=navigator.mediaSession;
+  try{session.metadata=null;session.playbackState="none";session.setPositionState();}catch{}
+  for(const action of ["play","pause","nexttrack","previoustrack","seekto","seekbackward","seekforward"] as MediaSessionAction[]){
+    try{session.setActionHandler(action,null);}catch{}
+  }
+}
+
 function formatTime(seconds:number) {
   if(!Number.isFinite(seconds)||seconds<0)return "0:00";
   return Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
@@ -57,6 +85,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
   const [selected,setSelected]=useState(0);
   const [engaged,setEngaged]=useState(false);
   const [playing,setPlaying]=useState(false);
+  const [mobilePlayback,setMobilePlayback]=useState(false);
   const [position,setPosition]=useState(0);
   const [duration,setDuration]=useState(0);
   const [durations,setDurations]=useState<Record<string,number>>({});
@@ -93,6 +122,8 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
   function setupAudio(){
     const el=audio.current;
     if(!el)return;
+    // Check at the actual playback gesture, not just after React hydration.
+    if(isMobileAudioDevice()){configureMobileAudioSession();return;}
     if(!context.current){
       try {
         const AudioCtx=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
@@ -109,9 +140,16 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
   function playElement(id:string){
     const el=audio.current;
     if(!el)return;
-    setupAudio();
-    void el.play().catch(err=>{
-      if(currentId.current===id&&err?.name!=="AbortError")setMessage("Tap play again to start audio.");
+    const mobile=isMobileAudioDevice();
+    if(mobile)configureMobileAudioSession();
+    else setupAudio();
+    void el.play().then(()=>{
+      if(mobile&&currentId.current===id&&!el.paused){setPlaying(true);updateMobileMediaPosition(el);}
+    }).catch(err=>{
+      if(currentId.current===id&&err?.name!=="AbortError"){
+        if(mobile)setPlaying(false);
+        setMessage("Tap play again to start audio.");
+      }
     });
   }
   function select(index:number, retry=false) {
@@ -119,12 +157,22 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     if(!next||!el)return;
     setSelected(index);setEngaged(true);setExpanded(true);setMessage("");
     setPlaying(false);setPosition(0);setDuration(0);clearLights();
-    el.pause();
+    const mobile=isMobileAudioDevice();
     const canPlay=!!next.audioUrl&&(retry||!failed.includes(next.id));
+    if(mobile){
+      setMobilePlayback(true);
+      configureMobileAudioSession();
+      // Native playback needs no analyser or CORS-readable media data.
+      el.removeAttribute("crossorigin");
+      el.loop=repeat;
+      try{navigator.mediaSession?.setPositionState();}catch{}
+      // Keep the same element and avoid a pause/load cycle between songs.
+      if(!canPlay)el.pause();
+    }else el.pause();
     if(retry)setFailed(prev=>prev.filter(id=>id!==next.id));
     if(canPlay){
       currentId.current=next.id;
-      if(el.getAttribute("src")!==next.audioUrl){el.src=next.audioUrl!;el.load();}
+      if(el.getAttribute("src")!==next.audioUrl){el.src=next.audioUrl!;if(!mobile)el.load();}
       else {try{el.currentTime=0;}catch{}}
       try{el.volume=volume;}catch{}
       playElement(next.id);
@@ -164,6 +212,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     const el=audio.current;
     currentId.current=null;
     if(el){el.pause();el.removeAttribute("src");el.load();}
+    clearMobileMediaSession();
     setPlaying(false);setEngaged(false);setImmersive(false);setPosition(0);setDuration(0);setMessage("");clearLights();
   }
   function enterSignal(){
@@ -179,6 +228,18 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     setMessage("Audio is temporarily unavailable. Tap play to retry.");
   }
 
+  useEffect(()=>{
+    const mobile=isMobileAudioDevice();
+    setMobilePlayback(mobile);
+    if(!mobile)return;
+    configureMobileAudioSession();
+    const visible=()=>{if(!document.hidden){configureMobileAudioSession();updateMobileMediaPosition(audio.current);}};
+    document.addEventListener("visibilitychange",visible);
+    return()=>{document.removeEventListener("visibilitychange",visible);clearMobileMediaSession();};
+  },[]);
+  useEffect(()=>{
+    if(isMobileAudioDevice()&&audio.current)audio.current.loop=repeat;
+  },[repeat]);
   useEffect(()=>{
     const node=host.current;
     if(!node)return;
@@ -274,10 +335,13 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     return()=>{document.body.style.overflow=old;window.removeEventListener("keydown",key);};
   },[immersive]);
   useEffect(()=>{
-    if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined"||!track||!native||!engaged)return;
+    if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;
+    const mobile=isMobileAudioDevice();
+    if(!track||!native||!engaged){if(mobile)clearMobileMediaSession();return;}
     const session=navigator.mediaSession;
     session.metadata=new MediaMetadata({title:track.title,artist:"Electronic Never Dies",album:track.album,artwork:[{src:new URL(track.artwork,window.location.href).href}]});
     session.playbackState=playing?"playing":"paused";
+    if(mobile)updateMobileMediaPosition(audio.current);
     const handlers: [MediaSessionAction,MediaSessionActionHandler][]=[
       ["play",()=>{if(audio.current?.paused)togglePlayback();}],["pause",()=>audio.current?.pause()],
       ["nexttrack",()=>select(nextIndex(selected))],["previoustrack",previous],
@@ -286,6 +350,9 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
       ["seekforward",details=>{if(audio.current)audio.current.currentTime=Math.min(audio.current.duration||0,audio.current.currentTime+(details.seekOffset||10));}]
     ];
     for(const [action,handler] of handlers){try{session.setActionHandler(action,handler);}catch{}}
+    // Keep mobile lock-screen controls registered across track/play-state updates.
+    // The mobile lifecycle effect clears them only when leaving the player.
+    if(mobile)return;
     return()=>{session.metadata=null;session.playbackState="none";for(const [action] of handlers){try{session.setActionHandler(action,null);}catch{}}};
   },[track,native,engaged,playing,selected,shuffle,repeat]);
   useEffect(()=>()=>{if(context.current)void context.current.close().catch(()=>undefined);},[]);
@@ -303,12 +370,12 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     setSearch("");
   };
   return <section id="tracks" className={styles.trackCollection+" "+styles.albumCollection} aria-label="The END music collection">
-    <audio ref={audio} crossOrigin="anonymous" preload="none" onPlay={()=>{setPlaying(true);setMessage("");}} onPause={()=>setPlaying(false)}
-      onTimeUpdate={()=>setPosition(audio.current?.currentTime||0)}
-      onLoadedMetadata={()=>{const d=audio.current?.duration||0;setDuration(d);if(currentId.current&&Number.isFinite(d)){const id=currentId.current;setDurations(prev=>({...prev,[id]:d}));}}}
-      onDurationChange={()=>setDuration(audio.current?.duration||0)} onError={onError}
+    <audio ref={audio} crossOrigin={mobilePlayback?undefined:"anonymous"} preload="none" onPlay={()=>{setPlaying(true);setMessage("");updateMobileMediaPosition(audio.current);}} onPause={()=>{setPlaying(false);updateMobileMediaPosition(audio.current);}}
+      onTimeUpdate={()=>{setPosition(audio.current?.currentTime||0);updateMobileMediaPosition(audio.current);}}
+      onLoadedMetadata={()=>{const d=audio.current?.duration||0;setDuration(d);if(currentId.current&&Number.isFinite(d)){const id=currentId.current;setDurations(prev=>({...prev,[id]:d}));}updateMobileMediaPosition(audio.current);}}
+      onDurationChange={()=>{setDuration(audio.current?.duration||0);updateMobileMediaPosition(audio.current);}} onSeeked={()=>updateMobileMediaPosition(audio.current)} onRateChange={()=>updateMobileMediaPosition(audio.current)} onError={onError}
       onEnded={()=>{if(repeat&&native&&audio.current){audio.current.currentTime=0;playElement(track.id);}else if(shuffle||selected+1<tracks.length)select(nextIndex(selected));else{setPlaying(false);clearLights();}}}/>
-    <div ref={host} id="end-player" className={styles.inlineHost} data-player-ready="true" data-storage={catalogue.storage}>
+    <div ref={host} id="end-player" className={styles.inlineHost} data-player-ready="true" data-storage={catalogue.storage} data-playback-mode={mobilePlayback?"native-mobile":"web-audio"}>
       <div className={styles.inlinePlayer+(dock?" "+styles.floatingPlayer:"")+(dock&&!expanded?" "+styles.compactPlayer:"")} aria-label="END music player">
         <div className={styles.playerMain}>
           <div className={styles.nowTrack}><div className={styles.nowArt}>{selectedArt}</div><div className={styles.nowCopy}><p className={styles.nowKicker}><span className={playing&&native?styles.liveDot:styles.offDot}/>{playing&&native?"ON AIR · CHOOSE SONG":"CHOOSE SONG"}</p><div className={styles.songPicker}>
@@ -322,7 +389,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
             </select>
             <ChevronDown size={15} className={styles.songChevron} aria-hidden="true"/>
           </div><small>{track?.album||"END"}{track?.genre?" / "+track.genre:""}</small></div></div>
-          <div className={styles.miniVisual} aria-hidden="true"><canvas ref={miniCanvas}/><span>{native&&lighting?"FREQUENCY ANALYSIS":"END / SIGNAL"}</span></div>
+          <div className={styles.miniVisual} aria-hidden="true"><canvas ref={miniCanvas}/><span>{mobilePlayback?"BACKGROUND AUDIO":native&&lighting?"FREQUENCY ANALYSIS":"END / SIGNAL"}</span></div>
           <div className={styles.mainTransport}>
             <button type="button" onClick={previous} disabled={!track} aria-label="Previous track" title="Previous track"><SkipBack size={21}/></button>
             <button type="button" className={styles.mainPlay} onClick={togglePlayback} disabled={!track} aria-label={playLabel} title={playLabel}>{native&&playing?<Pause size={25} fill="currentColor"/>:<Play size={25} fill="currentColor"/>}</button>
@@ -335,7 +402,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
         </div>
         {showDetails&&<div className={styles.playerOptions}>
           {native?<><div className={styles.timeBar}><span>{formatTime(position)}</span><input type="range" min={0} max={actualDuration||1} value={Math.min(position,actualDuration||1)} step={.1} disabled={!actualDuration} aria-label="Seek through track" onChange={e=>{if(audio.current){audio.current.currentTime=Number(e.target.value);setPosition(Number(e.target.value));}}}/><span>{actualDuration?formatTime(actualDuration):"−:−−"}</span></div>
-            <div className={styles.playerSettings}><button type="button" aria-label="Shuffle" aria-pressed={shuffle} onClick={()=>setShuffle(!shuffle)} title="Shuffle"><Shuffle size={16}/></button><button type="button" aria-label="Repeat track" aria-pressed={repeat} onClick={()=>setRepeat(!repeat)} title="Repeat track"><Repeat size={16}/></button><label className={styles.volume}><Volume2 size={16}/><input type="range" min={0} max={1} step={.05} value={volume} aria-label="Volume" onChange={e=>{const v=Number(e.target.value);setVolume(v);try{if(audio.current)audio.current.volume=v;}catch{}}}/></label><button className={styles.reactiveToggle} type="button" aria-pressed={lighting} onClick={()=>setLighting(!lighting)}><span className={lighting?styles.liveDot:styles.offDot}/> Lights {lighting?"on":"off"}</button></div></>:
+            <div className={styles.playerSettings}><button type="button" aria-label="Shuffle" aria-pressed={shuffle} onClick={()=>setShuffle(!shuffle)} title="Shuffle"><Shuffle size={16}/></button><button type="button" aria-label="Repeat track" aria-pressed={repeat} onClick={()=>setRepeat(!repeat)} title="Repeat track"><Repeat size={16}/></button><label className={styles.volume}><Volume2 size={16}/><input type="range" min={0} max={1} step={.05} value={volume} aria-label="Volume" onChange={e=>{const v=Number(e.target.value);setVolume(v);try{if(audio.current)audio.current.volume=v;}catch{}}}/></label>{!mobilePlayback&&<button className={styles.reactiveToggle} type="button" aria-pressed={lighting} onClick={()=>setLighting(!lighting)}><span className={lighting?styles.liveDot:styles.offDot}/> Lights {lighting?"on":"off"}</button>}</div></>:
             <p className={styles.playerNote}>{track?"Select play to retry this audio file.":"The music library is temporarily unavailable. Please refresh to try again."}</p>}
           {message&&<p className={styles.playerNote} role="status">{message}</p>}
         </div>}
@@ -378,7 +445,7 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
       <picture><source media="(max-width:700px)" srcSet="/end/stage-mobile.webp"/><img src="/end/stage.webp" alt=""/></picture><div className={styles.roomGlow} aria-hidden="true"/>
       <div className={styles.roomHeader}><span>END / ENTER THE SIGNAL</span><button type="button" onClick={()=>setImmersive(false)} aria-label="Exit immersive listening room"><Minimize2 size={23}/></button></div>
       <div className={styles.visualBrand}><span>END<span>.</span></span><p>{track.title}</p><small>{track.album}</small></div><canvas ref={roomCanvas} className={styles.roomSpectrum} aria-hidden="true"/>
-      <div className={styles.visualStatus}>{native?(lighting?"LIVE FREQUENCY ANALYSIS":"STAGE LIGHTS OFF"):"AUDIO TEMPORARILY UNAVAILABLE"}</div>
+      <div className={styles.visualStatus}>{native?(mobilePlayback?"MOBILE LISTENING · BACKGROUND AUDIO":lighting?"LIVE FREQUENCY ANALYSIS":"STAGE LIGHTS OFF"):"AUDIO TEMPORARILY UNAVAILABLE"}</div>
     </div>}
   </section>;
 }
