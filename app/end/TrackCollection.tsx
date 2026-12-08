@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, AudioLines, ChevronDown, ChevronUp, Disc3, Pause, Play, SkipBack, SkipForward, Volume2, X, Maximize2, Shuffle, Repeat, Minimize2 } from "lucide-react";
+import { AudioLines, ChevronDown, ChevronUp, Pause, Play, SkipBack, SkipForward, Volume2, X, Maximize2, Shuffle, Repeat, Minimize2 } from "lucide-react";
 import type { MusicCatalogue, PlayerTrack } from "./catalogue-model";
 import styles from "./End.module.css";
 
@@ -51,8 +51,9 @@ function spectrum(canvas:HTMLCanvasElement|null, values:Uint8Array, hzPerBin:num
   ctx.beginPath();ctx.moveTo(0,baseline);ctx.lineTo(width,baseline);ctx.stroke();
 }
 
-export default function TrackCollection({playlist,catalogue}:{playlist:string;catalogue:MusicCatalogue}) {
-  const tracks=catalogue.tracks;
+export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) {
+  // Only published, natively playable tracks belong in the public player.
+  const tracks=catalogue.tracks.filter(t=>!!t.audioUrl);
   const [selected,setSelected]=useState(0);
   const [engaged,setEngaged]=useState(false);
   const [playing,setPlaying]=useState(false);
@@ -67,7 +68,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
   const [inView,setInView]=useState(true);
   const [expanded,setExpanded]=useState(true);
   const [search,setSearch]=useState("");
-  const [album,setAlbum]=useState("all");
+  const [openAlbum,setOpenAlbum]=useState<string|null>(null);
   const [failed,setFailed]=useState<string[]>([]);
   const [message,setMessage]=useState("");
   const audio=useRef<HTMLAudioElement>(null);
@@ -79,7 +80,6 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
   const currentId=useRef<string|null>(null);
   const track=tracks[selected]??tracks[0];
   const native=!!track?.audioUrl&&!failed.includes(track.id);
-  const embedded=!!track?.sunoId&&!native;
   const dock=engaged&&(!inView||immersive);
   const albums=Array.from(new Set(tracks.map(t=>t.album)));
   const isReduced=useRef(false);
@@ -131,7 +131,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     }else{
       currentId.current=null;
       el.removeAttribute("src");el.load();
-      if(!next.sunoId)setMessage("This file could not be played. Try again.");
+      setMessage("This file could not be played. Try again.");
     }
   }
   function togglePlayback(){
@@ -139,7 +139,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     const el=audio.current;
     if(!el)return;
     if(!engaged||currentId.current!==track.id){
-      select(selected,!!track.audioUrl&&failed.includes(track.id)&&!track.sunoId);return;
+      select(selected,!!track.audioUrl&&failed.includes(track.id));return;
     }
     if(!native){setExpanded(true);return;}
     if(el.paused){setMessage("");playElement(track.id);}
@@ -148,7 +148,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
   function listen(){
     if(!track)return;
     if(!engaged)select(selected);
-    else if(native&&audio.current?.paused)togglePlayback();
+    else if(!native||audio.current?.paused)togglePlayback();
     else setExpanded(true);
   }
   function nextIndex(index:number) {
@@ -156,6 +156,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     return(index+1)%tracks.length;
   }
   function previous() {
+    if(!tracks.length)return;
     if(audio.current&&native&&audio.current.currentTime>3){audio.current.currentTime=0;return;}
     select((selected+tracks.length-1)%tracks.length);
   }
@@ -166,6 +167,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     setPlaying(false);setEngaged(false);setImmersive(false);setPosition(0);setDuration(0);setMessage("");clearLights();
   }
   function enterSignal(){
+    if(!track)return;
     if(!engaged)select(selected);
     setExpanded(true);setImmersive(true);
   }
@@ -174,7 +176,7 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
     if(!id)return;
     currentId.current=null;
     setFailed(prev=>prev.includes(id)?prev:[...prev,id]);setPlaying(false);clearLights();
-    setMessage("Native audio is temporarily unavailable.");
+    setMessage("Audio is temporarily unavailable. Tap play to retry.");
   }
 
   useEffect(()=>{
@@ -291,70 +293,82 @@ export default function TrackCollection({playlist,catalogue}:{playlist:string;ca
   function artwork(t:PlayerTrack,large=false){
     return <img src={t.artwork} alt="" width={large?92:44} height={large?92:44} loading={large?"eager":"lazy"} onError={e=>{if(!e.currentTarget.src.endsWith("/end/about.webp"))e.currentTarget.src="/end/about.webp";}}/>;
   }
-  const visible=tracks.map((song,index)=>({song,index})).filter(({song})=>
-    (album==="all"||song.album===album)&&(song.title+" "+song.album+" "+(song.genre||"")).toLowerCase().includes(search.trim().toLowerCase()));
-  const groups=albums.map(name=>({name,items:visible.filter(({song})=>song.album===name)})).filter(group=>group.items.length);
+  const groups=albums.map(name=>({name,items:tracks.map((song,index)=>({song,index})).filter(({song})=>song.album===name)}));
   const actualDuration=duration>0&&Number.isFinite(duration)?duration:0;
   const selectedArt=track?artwork(track,true):null;
-  const showEmbed=engaged&&embedded;
   const showDetails=(!dock||expanded);
-  const playLabel=native&&playing?"Pause":native||!track?.sunoId?"Play":"Open Suno player";
+  const playLabel=native&&playing?"Pause":"Play";
+  const toggleAlbum=(name:string)=>{
+    setOpenAlbum(current=>current===name?null:name);
+    setSearch("");
+  };
   return <section id="tracks" className={styles.trackCollection+" "+styles.albumCollection} aria-label="The END music collection">
     <audio ref={audio} crossOrigin="anonymous" preload="none" onPlay={()=>{setPlaying(true);setMessage("");}} onPause={()=>setPlaying(false)}
       onTimeUpdate={()=>setPosition(audio.current?.currentTime||0)}
       onLoadedMetadata={()=>{const d=audio.current?.duration||0;setDuration(d);if(currentId.current&&Number.isFinite(d)){const id=currentId.current;setDurations(prev=>({...prev,[id]:d}));}}}
       onDurationChange={()=>setDuration(audio.current?.duration||0)} onError={onError}
       onEnded={()=>{if(repeat&&native&&audio.current){audio.current.currentTime=0;playElement(track.id);}else if(shuffle||selected+1<tracks.length)select(nextIndex(selected));else{setPlaying(false);clearLights();}}}/>
-    <div ref={host} id="end-player" className={styles.inlineHost+(showEmbed?" "+styles.inlineHostEmbed:"")} data-player-ready="true" data-storage={catalogue.storage}>
+    <div ref={host} id="end-player" className={styles.inlineHost} data-player-ready="true" data-storage={catalogue.storage}>
       <div className={styles.inlinePlayer+(dock?" "+styles.floatingPlayer:"")+(dock&&!expanded?" "+styles.compactPlayer:"")} aria-label="END music player">
         <div className={styles.playerMain}>
-          <div className={styles.nowTrack}><div className={styles.nowArt}>{selectedArt}</div><div className={styles.nowCopy}><p className={styles.nowKicker}><span className={playing&&native?styles.liveDot:styles.offDot}/>{playing&&native?"ON AIR":catalogue.source==="blob"?"THE END MUSIC LIBRARY":"THE END COLLECTION"}</p><strong>{track?.title||"Electronic Never Dies"}</strong><small>{track?.album||"END"}{track?.genre?" / "+track.genre:""}</small></div></div>
+          <div className={styles.nowTrack}><div className={styles.nowArt}>{selectedArt}</div><div className={styles.nowCopy}><p className={styles.nowKicker}><span className={playing&&native?styles.liveDot:styles.offDot}/>{playing&&native?"ON AIR":"THE END MUSIC LIBRARY"}</p><strong>{track?.title||"Electronic Never Dies"}</strong><small>{track?.album||"END"}{track?.genre?" / "+track.genre:""}</small></div></div>
           <div className={styles.miniVisual} aria-hidden="true"><canvas ref={miniCanvas}/><span>{native&&lighting?"FREQUENCY ANALYSIS":"END / SIGNAL"}</span></div>
           <div className={styles.mainTransport}>
-            <button type="button" onClick={previous} aria-label="Previous track" title="Previous track"><SkipBack size={21}/></button>
-            <button type="button" className={styles.mainPlay} onClick={togglePlayback} aria-label={playLabel} title={playLabel}>{native&&playing?<Pause size={25} fill="currentColor"/>:<Play size={25} fill="currentColor"/>}</button>
-            <button type="button" onClick={()=>select(nextIndex(selected))} aria-label="Next track" title="Next track"><SkipForward size={21}/></button>
+            <button type="button" onClick={previous} disabled={!track} aria-label="Previous track" title="Previous track"><SkipBack size={21}/></button>
+            <button type="button" className={styles.mainPlay} onClick={togglePlayback} disabled={!track} aria-label={playLabel} title={playLabel}>{native&&playing?<Pause size={25} fill="currentColor"/>:<Play size={25} fill="currentColor"/>}</button>
+            <button type="button" onClick={()=>select(nextIndex(selected))} disabled={!track} aria-label="Next track" title="Next track"><SkipForward size={21}/></button>
           </div>
           <div className={styles.playerUtilities}>
-            <button type="button" onClick={enterSignal} aria-label="Enter the signal" title="Enter the signal"><Maximize2 size={18}/><span>Visualize</span></button>
+            <button type="button" onClick={enterSignal} disabled={!track} aria-label="Enter the signal" title="Enter the signal"><Maximize2 size={18}/><span>Visualize</span></button>
             {dock&&<><button type="button" onClick={()=>setExpanded(!expanded)} aria-label={expanded?"Minimize player":"Expand player"}>{expanded?<ChevronDown size={18}/>:<ChevronUp size={18}/>}</button><button type="button" onClick={close} aria-label="Close player"><X size={18}/></button></>}
           </div>
         </div>
         {showDetails&&<div className={styles.playerOptions}>
           {native?<><div className={styles.timeBar}><span>{formatTime(position)}</span><input type="range" min={0} max={actualDuration||1} value={Math.min(position,actualDuration||1)} step={.1} disabled={!actualDuration} aria-label="Seek through track" onChange={e=>{if(audio.current){audio.current.currentTime=Number(e.target.value);setPosition(Number(e.target.value));}}}/><span>{actualDuration?formatTime(actualDuration):"−:−−"}</span></div>
             <div className={styles.playerSettings}><button type="button" aria-label="Shuffle" aria-pressed={shuffle} onClick={()=>setShuffle(!shuffle)} title="Shuffle"><Shuffle size={16}/></button><button type="button" aria-label="Repeat track" aria-pressed={repeat} onClick={()=>setRepeat(!repeat)} title="Repeat track"><Repeat size={16}/></button><label className={styles.volume}><Volume2 size={16}/><input type="range" min={0} max={1} step={.05} value={volume} aria-label="Volume" onChange={e=>{const v=Number(e.target.value);setVolume(v);try{if(audio.current)audio.current.volume=v;}catch{}}}/></label><button className={styles.reactiveToggle} type="button" aria-pressed={lighting} onClick={()=>setLighting(!lighting)}><span className={lighting?styles.liveDot:styles.offDot}/> Lights {lighting?"on":"off"}</button></div></>:
-            <p className={styles.playerNote}>{!track?.sunoId?"Select play to retry this audio file.":engaged?"Press play in the Suno player below.":"Select a track to listen. Native playback and live audio visualization will activate as albums are published."}</p>}
+            <p className={styles.playerNote}>{track?"Select play to retry this audio file.":"The music library is temporarily unavailable. Please refresh to try again."}</p>}
           {message&&<p className={styles.playerNote} role="status">{message}</p>}
         </div>}
-        {showEmbed&&<div className={styles.playerEmbed+(!showDetails?" "+styles.hiddenEmbed:"")} aria-hidden={!showDetails} inert={!showDetails}>
-          <iframe key={track.sunoId} src={"https://suno.com/embed/"+track.sunoId} title={"Listen to "+track.title+" on Suno"} width="100%" height="160" allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin"/>
-          <a href={"https://suno.com/song/"+track.sunoId} target="_blank" rel="noopener noreferrer">Open on Suno <ArrowUpRight size={12}/></a>
-        </div>}
+
       </div>
     </div>
-    <div className={styles.libraryHead}>
-      <div><p className={styles.eyebrow}>THE MUSIC / 01</p><h2>{catalogue.source==="blob"?"Albums":"The collection"}<span>.</span></h2><p>{tracks.length} tracks{catalogue.source==="blob"?" · "+albums.length+(albums.length===1?" album":" albums"):" · Suno collection"}</p></div>
-      <a className={styles.archiveLink} href={playlist} target="_blank" rel="noopener noreferrer">{catalogue.source==="blob"?"Suno archive":"Full playlist on Suno"} <ArrowUpRight size={15}/></a>
-    </div>
-    <div className={styles.libraryTools}><label htmlFor="end-search">Find your frequency</label><div className={styles.libraryFilters}>{albums.length>1&&<select aria-label="Filter albums" value={album} onChange={e=>setAlbum(e.target.value)}><option value="all">All albums</option>{albums.map(a=><option key={a} value={a}>{a}</option>)}</select>}<input id="end-search" type="search" placeholder="Search tracks" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
-    {groups.map(group=><div className={styles.albumGroup} key={group.name}>{catalogue.source==="blob"&&<div className={styles.albumGroupTitle}><Disc3 size={17}/><h3>{group.name}</h3><span>{group.items.length} tracks</span></div>}<ol className={styles.trackList}>
-      {group.items.map(({song,index})=>{
-        const active=selected===index&&engaged;
-        return <li className={styles.trackItem+(active?" "+styles.trackActive:"")} key={song.id}><div className={styles.trackRow}>
-          <button type="button" className={styles.trackSelect} onClick={()=>{if(active&&native)togglePlayback();else if(active&&embedded)setExpanded(true);else select(index,!song.sunoId&&failed.includes(song.id));}} aria-pressed={active} aria-label={(active&&native&&playing?"Pause ":"Select ")+song.title}>
-            <span className={styles.trackNumber}>{String(song.number).padStart(2,"0")}</span><span className={styles.trackArt}>{artwork(song)}<span className={styles.trackPlay} aria-hidden="true">{active&&native&&playing?<Pause size={15} fill="currentColor"/>:active?<AudioLines size={17}/>:<Play size={15} fill="currentColor"/>}</span></span>
-            <span className={styles.trackInfo}><strong>{song.title}</strong><small>{song.genre||song.album}{active?(native&&playing?" · Playing":" · Selected"):""}</small></span><span className={styles.trackDuration}>{durations[song.id]?formatTime(durations[song.id]):song.duration||"−:−−"}</span>
-          </button>
-          {song.sunoId&&<a className={styles.trackExternal} href={"https://suno.com/song/"+song.sunoId} target="_blank" rel="noopener noreferrer" aria-label={"Open "+song.title+" on Suno"}><ArrowUpRight size={17}/></a>}
-        </div></li>;
+    {groups.length>0&&<div className={styles.compactLibrary} aria-label="Albums">
+      <div className={styles.compactLibraryHead}><h2>Albums<span>.</span></h2><span>{tracks.length} tracks · {albums.length} {albums.length===1?"album":"albums"}</span></div>
+      {groups.map((group,groupIndex)=>{
+        const isOpen=openAlbum===group.name;
+        const panelId="end-album-tracks-"+groupIndex;
+        const matches=group.items.filter(({song})=>(song.title+" "+(song.genre||"")).toLowerCase().includes(search.trim().toLowerCase()));
+        return <div className={styles.albumAccordion} key={group.name}>
+          <h3 className={styles.albumSummaryHeading}><button type="button" className={styles.albumSummary} aria-expanded={isOpen} aria-controls={panelId} onClick={()=>toggleAlbum(group.name)}>
+            <span className={styles.albumThumb}>{artwork(group.items[0].song)}</span>
+            <span className={styles.albumSummaryTitle}><strong>{group.name}</strong><small>{group.items.length} {group.items.length===1?"track":"tracks"}{playing&&track?.album===group.name?" · Now playing":""}</small></span>
+            <span className={styles.albumDisclosure}>{isOpen?"Hide tracks":"Show tracks"}<ChevronDown size={21}/></span>
+          </button></h3>
+          <div id={panelId} className={styles.albumPanel} hidden={!isOpen} aria-label={group.name+" tracklist"}>
+            {isOpen&&<>
+              {group.items.length>6&&<div className={styles.albumSearch}><input type="search" aria-label={"Search "+group.name+" tracks"} placeholder="Find a track..." value={search} onChange={e=>setSearch(e.target.value)}/></div>}
+              <ol className={styles.trackList}>
+              {matches.map(({song,index})=>{
+                const active=selected===index&&engaged;
+                return <li className={styles.trackItem+(active?" "+styles.trackActive:"")} key={song.id}><div className={styles.trackRow}>
+                  <button type="button" className={styles.trackSelect} onClick={()=>{if(active&&native)togglePlayback();else select(index,failed.includes(song.id));}} aria-pressed={active} aria-label={(active&&native&&playing?"Pause ":"Select ")+song.title}>
+                    <span className={styles.trackNumber}>{String(song.number).padStart(2,"0")}</span><span className={styles.trackArt}>{artwork(song)}<span className={styles.trackPlay} aria-hidden="true">{active&&native&&playing?<Pause size={15} fill="currentColor"/>:active?<AudioLines size={17}/>:<Play size={15} fill="currentColor"/>}</span></span>
+                    <span className={styles.trackInfo}><strong>{song.title}</strong><small>{song.genre||song.album}{active?(native&&playing?" · Playing":" · Selected"):""}</small></span><span className={styles.trackDuration}>{durations[song.id]?formatTime(durations[song.id]):song.duration||"−:−−"}</span>
+                  </button>
+                </div></li>;
+              })}
+              </ol>
+              {!matches.length&&<p className={styles.emptySearch}>No tracks match your search.</p>}
+            </>}
+          </div>
+        </div>;
       })}
-    </ol></div>)}
-    {!groups.length&&<p className={styles.emptySearch}>No tracks match your search.</p>}
+    </div>}
     {immersive&&track&&<div role="dialog" aria-modal="false" aria-label="Enter the signal" className={styles.signalRoom+" "+styles.visualRoom}>
       <picture><source media="(max-width:700px)" srcSet="/end/stage-mobile.webp"/><img src="/end/stage.webp" alt=""/></picture><div className={styles.roomGlow} aria-hidden="true"/>
       <div className={styles.roomHeader}><span>END / ENTER THE SIGNAL</span><button type="button" onClick={()=>setImmersive(false)} aria-label="Exit immersive listening room"><Minimize2 size={23}/></button></div>
       <div className={styles.visualBrand}><span>END<span>.</span></span><p>{track.title}</p><small>{track.album}</small></div><canvas ref={roomCanvas} className={styles.roomSpectrum} aria-hidden="true"/>
-      <div className={styles.visualStatus}>{native?(lighting?"LIVE FREQUENCY ANALYSIS":"STAGE LIGHTS OFF"):"SUNO PLAYBACK / LIVE VISUALIZATION REQUIRES NATIVE AUDIO"}</div>
+      <div className={styles.visualStatus}>{native?(lighting?"LIVE FREQUENCY ANALYSIS":"STAGE LIGHTS OFF"):"AUDIO TEMPORARILY UNAVAILABLE"}</div>
     </div>}
   </section>;
 }

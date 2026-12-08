@@ -3,21 +3,12 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import ShareButton from "./ShareButton";
 import ListenButton from "./ListenButton";
 import TrackCollection from "./TrackCollection";
-import { sourcePlaylist } from "./tracks";
 import { getEndCatalogue } from "./catalogue";
 import styles from "./End.module.css";
 
 const SITE = "https://www.brht.ai/end";
 export const dynamic="force-dynamic";
 
-function getPlaylistUrl(value:string):string {
-  try {
-    const url=new URL(value);
-    if(url.protocol==="https:" && ["suno.com","www.suno.com"].includes(url.hostname) && /^\/(?:playlist|s)\/[A-Za-z0-9-]+\/?$/.test(url.pathname)) return url.toString();
-  } catch {}
-  return sourcePlaylist;
-}
-const playlist=getPlaylistUrl(process.env.END_SUNO_PLAYLIST_URL || sourcePlaylist);
 export const metadata: Metadata = {
   title:{absolute:"Electronic Never Dies — END"},
   description:"Electronic Never Dies. Discover the music and the journey behind END.",
@@ -31,7 +22,7 @@ function Mark() {
 }
 export default async function EndPage() {
   const catalogue=await getEndCatalogue();
-  return <main id="end-page" data-end-design="cinematic-v5" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
+  return <main id="end-page" data-end-design="cinematic-v6" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
     <header id="top" className={styles.header}>
       <div className={styles.headerInner}><Mark/><nav className={styles.nav} aria-label="Main navigation"><a href="#end-player">Music</a><a href="#about">The journey</a></nav><a className={styles.journeyNav} href="#about">The journey <ArrowDown size={13}/></a></div>
     </header>
@@ -49,7 +40,7 @@ export default async function EndPage() {
       <div className={styles.frameCaption}><span>END / 001</span><span>INDEPENDENT ELECTRONIC MUSIC</span></div>
     </section>
     <section id="music" className={styles.music+" "+styles.playerSection}>
-      <div className={styles.container}><TrackCollection playlist={playlist} catalogue={catalogue}/></div>
+      <div className={styles.container}><TrackCollection catalogue={catalogue}/></div>
     </section>
     <section id="about" className={styles.editorial+" "+styles.journey}>
       <div className={styles.editorialImage}><img src="/end/about.webp" loading="lazy" alt="Silhouettes of the two END artists standing under atmospheric blue-white lights" width={1672} height={941}/></div>
