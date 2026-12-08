@@ -299,7 +299,7 @@ export default function VisualHomePage({ demo }: { demo: HomeDemoData | null }) 
             <aside className={s.workAside}>
               <span className={s.overline}>LIVE CASE STUDY</span>
               <h3>Less digging.<br /><em>More knowing.</em></h3>
-              <p>Multiple businesses systems, reconciled into one place to see revenue, inventory and what needs attention.</p>
+              <p>Multiple business systems, reconciled into one place to see revenue, inventory and what needs attention.</p>
               <div className={s.connectedSources}>
                 {sources.map((source) => (
                   <div key={source.name} title={source.name}>
@@ -461,7 +461,6 @@ export default function VisualHomePage({ demo }: { demo: HomeDemoData | null }) 
           <p>Business intelligence, automation and AI.<br />Built around the way you work.</p>
         </div>
         <div className={s.footerLinks}>
-          <a href="/hub">Project hub</a>
           <a href={demoUrl}>Live build</a>
           <a href="mailto:samwillsonbiz@gmail.com">Email BRHT <ArrowUpRight size={14} /></a>
           <span>© {new Date().getUTCFullYear()} BRHT Intelligence</span>
