@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomePage from "@/components/marketing/HomePage";
+import VisualHomePage from "@/components/marketing/VisualHomePage";
 import { toHomeDemo } from "@/components/marketing/home-data";
 import { getOrganizationDashboardData } from "@/lib/brht-dashboard/data";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: "BRHT Intelligence — Business Intelligence, Automation & AI",
   },
   description:
-    "BRHT connects scattered business systems into a custom intelligence layer: live dashboards, workflow automation and AI built around how your company actually operates.",
+    "BRHT connects your systems into one working operating layer: live business intelligence, automation and AI, built around your business.",
   alternates: { canonical: "https://www.brht.ai" },
 };
 
@@ -18,7 +18,7 @@ export default async function Page() {
   try {
     demo = toHomeDemo(await getOrganizationDashboardData("fable-fury", "max"));
   } catch {
-    // The marketing page stays available even if the data service fails.
+    // Keep the marketing page available when the data service is unavailable.
   }
-  return <HomePage demo={demo} />;
+  return <VisualHomePage demo={demo} />;
 }
