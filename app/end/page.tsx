@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowDown, ArrowUpRight, AudioLines, Disc3, Headphones, Play, Radio } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Play, Maximize2 } from "lucide-react";
 import ShareButton from "./ShareButton";
 import TrackCollection from "./TrackCollection";
 import { sourcePlaylist, tracks } from "./tracks";
@@ -9,123 +9,93 @@ import styles from "./End.module.css";
 
 const SITE = "https://www.brht.ai/end";
 const publicRoot = join(process.cwd(), "public", "end");
-const stageAvailable = existsSync(join(publicRoot, "stage.webp"));
 const nativeAudioIds = tracks.filter(track => existsSync(join(publicRoot, "audio", track.id + ".mp3"))).map(track => track.id);
 
-// Set END_SUNO_PLAYLIST_URL to the artist's shareable playlist, or edit
-// this single fallback. No private API or scraped audio URLs are needed.
-const playlistCandidate = process.env.END_SUNO_PLAYLIST_URL || sourcePlaylist;
-function getPlaylistUrl(value: string): string | null {
+// Fail the build rather than silently deploying the old artwork again.
+for (const name of ["stage.webp", "stage-mobile.webp", "performance.webp", "light-study.webp"]) {
+  if (!existsSync(join(publicRoot, name))) throw new Error("Missing required END artwork: " + name);
+}
+
+function getPlaylistUrl(value: string): string {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || !["suno.com", "www.suno.com"].includes(url.hostname)) return null;
-    if (!/^\/(?:playlist|s)\/[A-Za-z0-9-]+\/?$/.test(url.pathname)) return null;
-    return url.toString();
-  } catch { return null; }
+    if (url.protocol === "https:" && ["suno.com","www.suno.com"].includes(url.hostname) && /^\/(?:playlist|s)\/[A-Za-z0-9-]+\/?$/.test(url.pathname)) return url.toString();
+  } catch {}
+  return sourcePlaylist;
 }
-const playlist = getPlaylistUrl(playlistCandidate);
+const playlist = getPlaylistUrl(process.env.END_SUNO_PLAYLIST_URL || sourcePlaylist);
 
 export const metadata: Metadata = {
-  title: { absolute: "Electronic Never Dies — Independent Electronic Music" },
-  description: "Electronic Never Dies. Human stories, electric energy. An independent electronic music project.",
+  title: { absolute: "Electronic Never Dies — END" },
+  description: "Electronic Never Dies. A new frequency. Explore the END music collection.",
   alternates: { canonical: SITE },
-  openGraph: {
-    type: "website", url: SITE, title: "Electronic Never Dies",
-    description: "Human stories. Electric energy. Discover Electronic Never Dies.",
-    images: [{ url: "/end/end-cover.svg", width: 1200, height: 1200, alt: "Electronic Never Dies signal artwork" }],
-  },
-  twitter: { card: "summary_large_image", title: "Electronic Never Dies", description: "Human stories. Electric energy.", images: ["/end/end-cover.svg"] },
-  // Keep the unfinished launch page out of search until its music is linked.
-  robots: playlist ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: { type: "website", url: SITE, title: "Electronic Never Dies", description: "The sound never ends.", images: [{ url: "https://www.brht.ai/end/stage.webp", width: 1672, height: 941, alt: "END cinematic stage artwork" }] },
+  twitter: { card: "summary_large_image", title: "Electronic Never Dies", description: "The sound never ends.", images: ["https://www.brht.ai/end/stage.webp"] },
+  robots: { index: true, follow: true },
 };
 
 function Mark() {
-  return <a href="#top" className={styles.mark} aria-label="Electronic Never Dies home"><span className={styles.markIcon}>E<span>N</span>D<span className={styles.markPeriod}>.</span></span><span className={styles.markText}>ELECTRONIC<br/>NEVER DIES</span></a>;
-}
-
-function SignalArtwork({ compact = false }: { compact?: boolean }) {
-  return <div className={compact ? styles.coverGraphic : styles.signalGraphic} aria-hidden="true">
-    <div className={styles.signalGrid}/>
-    <div className={styles.signalGlow}/>
-    <div className={styles.ringOuter}/>
-    <div className={styles.ringMiddle}/>
-    <div className={styles.signalDisc}/>
-    <div className={styles.signalCore}/>
-    <div className={styles.signalCross}/>
-    <div className={styles.signalLine}/>
-    <span className={styles.signalLabel}>E / N / D</span>
-    <span className={styles.signalCoordinate}>TRANSMISSION<br/>01 · ∞</span>
-  </div>;
+  return <a href="#top" className={styles.mark} aria-label="Electronic Never Dies home"><span className={styles.markIcon}>END<span className={styles.markPeriod}>.</span></span><span className={styles.markText}>ELECTRONIC<br/>NEVER DIES</span></a>;
 }
 
 export default function EndPage() {
-  return <main className={styles.page} id="end-page">
+  return <main id="end-page" data-end-design="cinematic-v2" className={styles.page + " " + styles.cinematicPage}>
     <header id="top" className={styles.header}>
       <div className={styles.headerInner}>
         <Mark/>
-        <nav className={styles.nav} aria-label="Main navigation"><a href="#music">Music</a><a href="#about">About</a></nav>
-        {playlist ? <a className={styles.headerButton} href="#tracks">Listen now <ArrowDown size={15}/></a> : <ShareButton className={styles.headerButton} label="Share"/>}
+        <nav className={styles.nav} aria-label="Main navigation"><a href="#tracks">Music</a><a href="#about">The duo</a></nav>
+        <a className={styles.headerButton} href="#tracks">Listen <ArrowDown size={15}/></a>
       </div>
     </header>
-    <section className={styles.hero + (stageAvailable ? " " + styles.stageHero : "")}>
-      {stageAvailable ? <img className={styles.stagePhoto} src="/end/stage.webp" alt="Two futuristic DJs performing beneath an illuminated halo before a festival crowd" fetchPriority="high"/> : <SignalArtwork/>}
+    <section className={styles.cinemaHero} aria-label="Electronic Never Dies">
+      <picture className={styles.heroPicture}>
+        <source media="(max-width: 700px)" srcSet="/end/stage-mobile.webp"/>
+        <img src="/end/stage.webp" alt="Cinematic concept artwork of two robotic electronic music performers at a DJ booth, silhouetted against a giant halo of light" fetchPriority="high" width={1672} height={941}/>
+      </picture>
+      <div className={styles.cinemaShade} aria-hidden="true"/>
       <div className={styles.stageLight} aria-hidden="true"/>
-      <div className={styles.heroContent}>
-        <div className={styles.heroKicker}><span className={styles.liveDot}/> INDEPENDENT ELECTRONIC MUSIC</div>
-        <h1>ELECTRONIC<br/>NEVER <span className={styles.heroAccent}>DIES.</span></h1>
-        <p className={styles.heroTagline}>Human stories. Electric energy.</p>
-        <p className={styles.heroDescription}>For the late nights, the long drives, and the moments that make you feel alive.</p>
-        <div className={styles.actions}>
-          {playlist ? <a className={styles.primary} href="#tracks"><Play size={19} fill="currentColor"/> Listen now <ArrowDown size={15}/></a> : <a href="#music" className={styles.primary}><Headphones size={19}/> Discover the music <ArrowDown size={15}/></a>}
-          <ShareButton className={styles.secondary} label="Share END"/>
+      <div className={styles.cinemaContent}>
+        <p className={styles.filmKicker}><span/> THE SOUND NEVER ENDS <span/></p>
+        <h1><span>ELECTRONIC</span><span>NEVER <em>DIES.</em></span></h1>
+        <p className={styles.filmTagline}>Human stories. Electric energy.</p>
+        <div className={styles.cinemaActions}>
+          <a className={styles.primary} href="#tracks"><Play size={17} fill="currentColor"/> Listen now</a>
+          <a className={styles.secondary} href="#signal"><Maximize2 size={16}/> Enter the signal</a>
         </div>
       </div>
-      <div className={styles.heroBottom}><span>END <span className={styles.mutedSlash}>/</span> A NEW FREQUENCY</span><a href="#music">EXPLORE <ArrowDown size={15}/></a><span>FEEL EVERYTHING <span className={styles.mutedSlash}>/</span> 01</span></div>
+      <div className={styles.frameCaption}><span>END / 001</span><a href="#music" aria-label="Scroll to music"><ArrowDown size={19}/></a><span>INDEPENDENT ELECTRONIC MUSIC</span></div>
     </section>
-    <div className={styles.ticker} aria-hidden="true">
-      {[0,1,2].map((n) => <div className={styles.tickerGroup} key={n}><span>FEEL EVERYTHING</span><span>✳</span><span>ELECTRONIC NEVER DIES</span><span>✳</span><span>TURN IT UP</span><span>✳</span></div>)}
-    </div>
 
     <section id="music" className={styles.music}>
       <div className={styles.container}>
-        <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}><Disc3 size={15}/> 01 / THE MUSIC</p><h2>Press play.<br/><span>Feel something.</span></h2></div>
-          <p>Warm vocals, cinematic synths, driving bass and the kind of melodies that stay with you.</p>
+        <div className={styles.musicIntro}>
+          <div><p className={styles.eyebrow}>01 — THE MUSIC</p><h2>Press play.<br/><span>Feel everything.</span></h2></div>
+          <p>From the quiet hours to the euphoric ones. Explore the END collection — {tracks.length} tracks, one signal.</p>
         </div>
-        <article className={styles.release}>
-          <div className={styles.releaseArt}><SignalArtwork compact/><img className={styles.releasePhoto} src="https://cdn2.suno.ai/image_large_9453ea81-9009-4be9-8992-e4102cfd8495.jpeg" alt="" loading="lazy"/><div className={styles.coverTitle}>ELECTRONIC<br/>NEVER DIES<span>.</span><small>THE MUSIC COLLECTION</small></div></div>
-          <div className={styles.releaseContent}>
-            <div className={styles.releaseLabel}><span className={styles.liveDot}/>{playlist ? "AVAILABLE TO LISTEN" : "COLLECTION IN PREPARATION"}</div>
-            <h3>The END<br/>collection.</h3>
-            <p>Electronic music with a human pulse. A collection of songs exploring love, loss, hope and the freedom of a dance floor.</p>
-            {playlist ? <><a href={playlist} target="_blank" rel="noopener noreferrer" className={styles.primary}><Play size={17} fill="currentColor"/> Open the playlist <ArrowUpRight size={15}/></a><p className={styles.smallNote}>{tracks.length} tracks available · Listen here or on Suno.</p></> : <div className={styles.releasePending}><Radio size={19}/><div><strong>Music link coming soon.</strong><span>The playlist is being prepared for this page.</span></div></div>}
-          </div>
-        </article>
-        {playlist && <TrackCollection playlist={playlist} nativeAudioIds={nativeAudioIds}/>}
-        <div className={styles.sounds}>
-          <div><span>01.</span><h3>Electronic</h3><p>Synths, rhythm and the release of a great drop.</p></div>
-          <div><span>02.</span><h3>Human</h3><p>Real emotions at the centre of every song.</p></div>
-          <div><span>03.</span><h3>Limitless</h3><p>Electro-funk, dance music and sounds that don't fit neatly in a box.</p></div>
-        </div>
+        <TrackCollection playlist={playlist} nativeAudioIds={nativeAudioIds}/>
       </div>
     </section>
 
-    <section id="about" className={styles.about}>
-      <div className={styles.container}>
-        <p className={styles.eyebrow}><AudioLines size={16}/> 02 / THE IDEA</p>
-        <h2>Music is a feeling.<br/><span>Not a formula.</span></h2>
-        <div className={styles.aboutText}>
-          <p>Electronic Never Dies is an independent music project exploring the space between human storytelling and the possibilities of electronic sound.</p>
-          <p>Created through human direction and AI-assisted production, END is about making songs that connect: the ones you put on repeat, turn up a little louder, and take with you into the world.</p>
-        </div>
-        <div className={styles.manifesto}>THE SOUND NEVER ENDS<span>.</span></div>
+    <section id="about" className={styles.editorial}>
+      <div className={styles.editorialImage}>
+        <img src="/end/performance.webp" loading="lazy" alt="END's two cybernetic artist characters performing together behind a mixing console" width={769} height={230}/>
+        <span>THE DUO / VISUAL CONCEPT</span>
+      </div>
+      <div className={styles.editorialCopy}>
+        <p className={styles.eyebrow}>02 — THE DUO</p>
+        <h2>Human at heart.<br/><span>Electric by nature.</span></h2>
+        <p>Electronic Never Dies is an independent music project exploring the space between human stories and electronic sound. Two creators, one shared love of the music that stays with you.</p>
+        <p>Human direction. AI-assisted production. Music made to be felt.</p>
+        <ShareButton className={styles.secondary} label="Share END"/>
       </div>
     </section>
-    <section className={styles.shareSection}>
-      <div className={styles.container}>
-        <p className={styles.eyebrow}>03 / PASS IT ON</p>
-        <h2>Good music<br/>travels.</h2>
-        <p>Send the signal to someone who needs a new soundtrack.</p>
+
+    <section className={styles.outroPhoto}>
+      <img src="/end/light-study.webp" loading="lazy" alt="" width={718} height={677}/>
+      <div className={styles.outroCopy}>
+        <p className={styles.eyebrow}>03 — PASS IT ON</p>
+        <h2>THE SOUND<br/>NEVER ENDS<span>.</span></h2>
+        <p>Good music travels.</p>
         <ShareButton className={styles.primary} label="Share Electronic Never Dies"/>
       </div>
     </section>

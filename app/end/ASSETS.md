@@ -1,8 +1,7 @@
-# END artwork and native audio
+# END cinematic release
 
-The route automatically detects these optional committed assets at build time.
+The four committed WebP assets in public/end/ are mandatory at build time. The wide and mobile views use the approved cinematic DJ concept; supporting crops use the recovered concept artwork. They are concept imagery, not a claim of past performances. Never deploy the old disc as a fallback.
 
-- `public/end/stage.webp`: the approved wide festival stage image (no baked-in text). When missing, the original signal artwork remains visible.
-- `public/end/audio/<Suno song UUID>.mp3`: artist-owned, properly licensed MP3 exports. The UUID for each song is in `app/end/tracks.ts`. When an export is present, the track uses native playback, seek, automatic next-track playback and measured bass/mid-frequency lighting. Otherwise it uses the Suno embedded player, with a persistent selectable dock. No private Suno endpoints are used.
-- Rebuild after adding files. Native audio exports must be made from the owner's authorized Suno downloads; do not guess private CDN URLs or use captured credentials.
-- Stage lighting is driven by Web Audio only and respects the user's reduced-motion preference. It deliberately does not simulate beat detection for cross-origin Suno embeds.
+For native music, put the artist-owned authorized export at public/end/audio/<Suno UUID>.mp3, using the IDs in tracks.ts, then rebuild. The build automatically identifies available exports. Without them, use the supported Suno embed and external track links, since the separate-origin embed does not expose audio samples or player state. Native playback supports seek, automatic next, shuffle, repeat, volume, metadata on supported mobile devices, and measured Web Audio lighting. No fake beat detection, restricted CDN endpoints, or embedded credentials.
+
+The listening room uses the same persistent player, preserving playback when toggled, and honors reduced motion. Any new source artwork should be optimized, reviewed on both desktop and mobile, and committed.
