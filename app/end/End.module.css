@@ -775,3 +775,30 @@
   .cinematicPage .albumPanel .trackSelect { min-height:60px; }
 }
 @media(prefers-reduced-motion:reduce) { .albumDisclosure svg { transition:none; } }
+
+/* Native song chooser: available even while the persistent player is minimized.
+   The browser's own select menu is reliable on touch devices and keyboards. */
+.nowCopy { flex:1; min-width:0; }
+.songPicker { position:relative; width:100%; min-width:0; }
+.songSelect {
+  display:block; width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+  appearance:none; -webkit-appearance:none; color-scheme:dark;
+  background:#ffffff06; color:#eef3f2; border:1px solid #ffffff29;
+  border-radius:5px; padding:5px 27px 5px 8px;
+  font-family:inherit; font-weight:690; font-size:clamp(16px,1.55vw,20px);
+  line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer;
+}
+.songSelect:hover { border-color:#d2fa6170; background:#ffffff0c; }
+.songSelect:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+.songSelect option,.songSelect optgroup { background:#11191e; color:#eef3f2; }
+.songSelect:disabled { cursor:default; opacity:.6; }
+.songChevron { position:absolute; right:7px; top:50%; transform:translateY(-50%); color:var(--signal); pointer-events:none; }
+.floatingPlayer .songSelect { font-size:16px; padding:4px 24px 4px 6px; }
+@media(max-width:700px) {
+  .songSelect { font-size:16px; min-height:34px; padding-left:6px; padding-right:21px; }
+  .songChevron { right:4px; width:14px; height:14px; }
+  .nowCopy .nowKicker { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+  .nowCopy .nowKicker>span { display:inline-block; margin-right:5px; }
+  .floatingPlayer .songSelect { font-size:16px; min-height:31px; padding:3px 20px 3px 5px; }
+}

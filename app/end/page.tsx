@@ -22,7 +22,7 @@ function Mark() {
 }
 export default async function EndPage() {
   const catalogue=await getEndCatalogue();
-  return <main id="end-page" data-end-design="cinematic-v6" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
+  return <main id="end-page" data-end-design="cinematic-v7" data-stage-active="false" className={styles.page+" "+styles.cinematicPage}>
     <header id="top" className={styles.header}>
       <div className={styles.headerInner}><Mark/><nav className={styles.nav} aria-label="Main navigation"><a href="#end-player">Music</a><a href="#about">The journey</a></nav><a className={styles.journeyNav} href="#about">The journey <ArrowDown size={13}/></a></div>
     </header>

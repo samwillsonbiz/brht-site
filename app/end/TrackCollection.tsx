@@ -311,7 +311,17 @@ export default function TrackCollection({catalogue}:{catalogue:MusicCatalogue}) 
     <div ref={host} id="end-player" className={styles.inlineHost} data-player-ready="true" data-storage={catalogue.storage}>
       <div className={styles.inlinePlayer+(dock?" "+styles.floatingPlayer:"")+(dock&&!expanded?" "+styles.compactPlayer:"")} aria-label="END music player">
         <div className={styles.playerMain}>
-          <div className={styles.nowTrack}><div className={styles.nowArt}>{selectedArt}</div><div className={styles.nowCopy}><p className={styles.nowKicker}><span className={playing&&native?styles.liveDot:styles.offDot}/>{playing&&native?"ON AIR":"THE END MUSIC LIBRARY"}</p><strong>{track?.title||"Electronic Never Dies"}</strong><small>{track?.album||"END"}{track?.genre?" / "+track.genre:""}</small></div></div>
+          <div className={styles.nowTrack}><div className={styles.nowArt}>{selectedArt}</div><div className={styles.nowCopy}><p className={styles.nowKicker}><span className={playing&&native?styles.liveDot:styles.offDot}/>{playing&&native?"ON AIR · CHOOSE SONG":"CHOOSE SONG"}</p><div className={styles.songPicker}>
+            <select aria-label="Choose song" title="Choose song" className={styles.songSelect} value={track?String(selected):""} disabled={!track} onChange={event=>{
+              const index=Number(event.currentTarget.value);
+              const song=tracks[index];
+              if(song&&Number.isInteger(index)&&index!==selected)select(index,failed.includes(song.id));
+            }}>
+              {!track&&<option value="">No songs available</option>}
+              {groups.map(group=><optgroup key={group.name} label={group.name}>{group.items.map(({song,index})=><option key={song.id} value={String(index)}>{String(song.number).padStart(2,"0")} — {song.title}</option>)}</optgroup>)}
+            </select>
+            <ChevronDown size={15} className={styles.songChevron} aria-hidden="true"/>
+          </div><small>{track?.album||"END"}{track?.genre?" / "+track.genre:""}</small></div></div>
           <div className={styles.miniVisual} aria-hidden="true"><canvas ref={miniCanvas}/><span>{native&&lighting?"FREQUENCY ANALYSIS":"END / SIGNAL"}</span></div>
           <div className={styles.mainTransport}>
             <button type="button" onClick={previous} disabled={!track} aria-label="Previous track" title="Previous track"><SkipBack size={21}/></button>
