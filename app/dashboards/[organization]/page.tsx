@@ -43,7 +43,9 @@ export default async function OrganizationDashboardPage({
     value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
   const start = validDate(rawStart);
   const end = validDate(rawEnd);
-  const range = start && end ? "custom" : normalizeDashboardRange(query.range);
+  const range = start && end
+    ? "custom"
+    : normalizeDashboardRange(query.range ?? (organization === "fable-fury" ? "today" : undefined));
   const displayCurrency = normalizeDisplayCurrency(query.currency);
   const baseData = await getOrganizationDashboardData(organization, range, start, end);
   const usdToAudRate = displayCurrency === "AUD" ? await getUsdToAudRate() : 1;
