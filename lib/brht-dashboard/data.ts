@@ -155,7 +155,7 @@ function periodFor(
     const previousStart = addDays(previousEnd, -(days - 1));
     return { start, end, previousStart, previousEnd };
   }
-  const end = today;
+  const end = range === "yesterday" ? addDays(today, -1) : today;
   if (range === "max") {
     return {
       start: "2000-01-01",
