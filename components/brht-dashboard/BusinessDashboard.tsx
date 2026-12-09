@@ -143,6 +143,8 @@ function SourceBadge({ data }: { data: DashboardData }) {
 }
 
 function rangeLabel(range: DashboardRange) {
+  if (range === "today") return "Today";
+  if (range === "yesterday") return "Yesterday";
   if (range === "7d") return "7 days";
   if (range === "14d") return "14 days";
   if (range === "30d") return "30 days";
