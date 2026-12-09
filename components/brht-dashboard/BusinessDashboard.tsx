@@ -261,6 +261,22 @@ export function BusinessDashboard({
     ...data.channels.map((channel) => Math.max(channel.revenue, channel.spend)),
   );
   const maxProduct = Math.max(1, ...data.products.map((product) => product.unitsSold));
+  const amazonChannel = data.channels.find((channel) => /amazon/i.test(channel.channel));
+  const shopifyChannel = data.channels.find((channel) => /shopify/i.test(channel.channel));
+  const amazonAgeHours = amazonChannel?.latestMetricAt
+    ? (new Date(data.generatedAt).getTime() - new Date(amazonChannel.latestMetricAt).getTime()) / 3_600_000
+    : null;
+  const amazonSalesStale = data.connection === "connected" && (
+    !amazonChannel || amazonAgeHours === null || amazonAgeHours > 24
+  );
+  const sourceTimestamp = (value: string | null | undefined) => value
+    ? new Intl.DateTimeFormat("en-AU", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Australia/Perth",
+      }).format(new Date(value))
+    : "No recent sales data";
+
   const displayCurrency = data.organization.currency === "AUD" ? "AUD" : "USD";
   const currencyQuery = `currency=${displayCurrency}`;
   const customDates =
@@ -452,6 +468,20 @@ export function BusinessDashboard({
               <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#f0c36a] bg-[#fffaf0] px-4 py-3 text-sm text-[#7a4a00]">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <div>{data.warnings.join(" ")}</div>
+              </div>
+            ) : null}
+
+            {amazonSalesStale ? (
+              <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-950">
+                <div className="flex items-center gap-2 font-semibold">
+                  <AlertTriangle className="h-4 w-4" />
+                  Combined sales may be incomplete — Amazon feed delayed
+                </div>
+                <p className="mt-2 leading-6">
+                  Shopify last updated: {sourceTimestamp(shopifyChannel?.latestMetricAt)}.
+                  {" "}Amazon last updated: {sourceTimestamp(amazonChannel?.latestMetricAt)}.
+                  {" "}The combined figure only reflects records received by BRHT, not necessarily all orders placed.
+                </p>
               </div>
             ) : null}
 
