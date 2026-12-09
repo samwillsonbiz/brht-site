@@ -1,4 +1,4 @@
-export const DASHBOARD_RANGES = ["7d", "14d", "30d", "90d", "180d", "365d", "max"] as const;
+export const DASHBOARD_RANGES = ["today", "yesterday", "7d", "14d", "30d", "90d", "180d", "365d", "max"] as const;
 
 export type DashboardPresetRange = (typeof DASHBOARD_RANGES)[number];
 export type DashboardRange = DashboardPresetRange | "custom";
@@ -159,6 +159,7 @@ export type DashboardData = {
 
 export function rangeToDays(range: DashboardRange): number {
   if (range === "custom") return 0;
+  if (range === "today" || range === "yesterday") return 1;
   if (range === "max") return 36500;
   return Number.parseInt(range.replace("d", ""), 10);
 }
