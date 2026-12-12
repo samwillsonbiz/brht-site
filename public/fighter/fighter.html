@@ -111,7 +111,7 @@ body {
 
 		<script src="fighter.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"fighter","experimentalVK":false,"fileSizes":{"fighter.pck":84182740,"fighter.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"fighter","experimentalVK":false,"fileSizes":{"fighter.pck":101822168,"fighter.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -200,7 +200,7 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		// Stream the release parts into one buffer for Godot's virtual file system.
-		const parts = ["briarwood-91ba1990c53ba53c.bin", "briarwood-bf795392c8b8e30a.bin", "briarwood-bdc1bb7f6a8d333a.bin"];
+		const parts = ["briarwood-0160d55f301e4305.bin", "briarwood-8e3ad4525d0fdb22.bin", "briarwood-575de16ecdd88be2.bin", "briarwood-06faa9e7b3c933af.bin"];
 		async function loadPack() {
 			const bytes = new Uint8Array(GODOT_CONFIG.fileSizes['fighter.pck']);
 			let offset = 0;
