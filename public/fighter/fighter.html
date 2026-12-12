@@ -111,7 +111,7 @@ body {
 
 		<script src="fighter.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"fighter","experimentalVK":false,"fileSizes":{"fighter.pck":93223236,"fighter.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"fighter","experimentalVK":false,"fileSizes":{"fighter.pck":109723328,"fighter.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -199,16 +199,31 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
+		// Stream the release parts into one buffer for Godot's virtual file system.
+		const parts = ["briarwood-a32f45e1f7b0f588.bin", "briarwood-baf844917daa0cf1.bin", "briarwood-f5881d9ac9d26564.bin", "briarwood-59f80696465a3c5f.bin"];
+		async function loadPack() {
+			const bytes = new Uint8Array(GODOT_CONFIG.fileSizes['fighter.pck']);
+			let offset = 0;
+			statusProgress.max = bytes.length;
+			statusProgress.value = 0;
+			for (const part of parts) {
+				const response = await fetch(part);
+				if (!response.ok) throw new Error('Game download failed. Reload to retry.');
+				const reader = response.body.getReader();
+				while (true) {
+					const {done, value} = await reader.read();
+					if (done) break;
+					bytes.set(value, offset);
+					offset += value.length;
+					statusProgress.value = offset;
 				}
-			},
+			}
+			if (offset !== bytes.length) throw new Error('Incomplete game download. Reload to retry.');
+			return bytes;
+		}
+		Promise.all([engine.init('fighter'), loadPack()]).then(([, bytes]) => {
+			engine.copyToFS('fighter.pck', bytes);
+			return engine.start({args: ['--main-pack', 'fighter.pck']});
 		}).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
