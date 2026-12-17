@@ -1,4 +1,13 @@
-// Only the email is retained. A duplicate gets the same response as a new signup.
+// One mailbox per row. In particular, never let a comma or line break add a recipient.
+export function singleMailbox(email) {
+  if (typeof email !== "string" || email.length > 254) return false;
+  const parts = email.split("@");
+  if (parts.length !== 2 || parts[0].length > 64 || email.includes("..")) return false;
+  return /^[a-z0-9!#$%&'*+/=?^_{|}~\x60-]+(?:\.[a-z0-9!#$%&'*+/=?^_{|}~\x60-]+)*$/i.test(parts[0])
+    && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(parts[1]);
+}
+
+// A duplicate gets the same response as a new signup without resetting its confirmation.
 export async function register(request, save, preview = false) {
   const result = (status) =>
     Response.json(
@@ -20,8 +29,7 @@ export async function register(request, save, preview = false) {
     if (body.length > 1024) return result(413);
     const data = JSON.parse(body);
     email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
-    if (data.company || email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email))
-      return result(400);
+    if (data.company || !singleMailbox(email)) return result(400);
   } catch {
     return result(400);
   }
@@ -33,11 +41,11 @@ export async function register(request, save, preview = false) {
   }
 }
 
-export async function saveInvite(email) {
+export async function owlPost(path, body, prefer) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("Invitations unavailable");
-  const response = await fetch(new URL("/rest/v1/owl_playtest?on_conflict=email", url), {
+  const response = await fetch(new URL("/rest/v1/" + path, url), {
     method: "POST",
     cache: "no-store",
     redirect: "error",
@@ -46,9 +54,14 @@ export async function saveInvite(email) {
       "Content-Type": "application/json",
       apikey: key,
       ...(key.startsWith("sb_secret_") ? {} : { Authorization: "Bearer " + key }),
-      Prefer: "resolution=ignore-duplicates,return=minimal",
+      ...(prefer ? { Prefer: prefer } : {}),
     },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error("Registration failed");
+  return response;
+}
+
+export async function saveInvite(email) {
+  await owlPost("owl_playtest?on_conflict=email", { email }, "resolution=ignore-duplicates,return=minimal");
 }
