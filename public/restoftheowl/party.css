@@ -1,0 +1,761 @@
+/* Rest of the Owl • party edition */
+.festival {
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: clamp(34px, 3.3vw, 60px) 0 clamp(92px, 7.8vw, 140px);
+}
+.festival:before {
+  position: absolute;
+  content: "";
+  bottom: calc(100% - 2px);
+  left: 0;
+  right: 0;
+  height: clamp(28px, 3.4vw, 58px);
+  background: var(--ink);
+  mask: url(tear.svg) center/100% 100%;
+}
+.festival:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background: radial-gradient(circle, #514956 1.6px, transparent 2px) center/11px 11px;
+  mask: linear-gradient(124deg, black, transparent 27%, transparent 71%, black);
+  opacity: 0.62;
+}
+.festival h2 {
+  display: flex;
+  gap: 0.3em;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(50px, 5.8vw, 98px);
+}
+.festival h2 svg {
+  width: 0.83em;
+  height: 0.79em;
+  color: var(--yellow);
+}
+.festival h2 svg:first-child {
+  transform: scaleX(-1);
+}
+.festival .deck {
+  margin: 24px auto clamp(30px, 3.6vw, 56px);
+  font-size: clamp(18px, 1.58vw, 25px);
+  max-width: 34em;
+  text-wrap: balance;
+}
+.spotlight {
+  display: grid;
+  grid-template-columns: 60% 34%;
+  gap: 6%;
+  align-items: center;
+  text-align: left;
+}
+.screenprint {
+  position: relative;
+  background: var(--ink);
+  border: 4px solid var(--paper);
+  border-radius: 8px;
+  transform: rotate(-1.2deg);
+  box-shadow: 7px 8px 0 var(--yellow);
+  isolation: isolate;
+}
+.screenprint video {
+  border-radius: 4px;
+  object-fit: cover;
+}
+.screenprint:before {
+  content: "";
+  position: absolute;
+  width: 21%;
+  height: 10%;
+  top: -5%;
+  left: -5%;
+  background: #fdf6d5dd;
+  clip-path: polygon(0 0, 99% 0, 97% 24%, 99% 80%, 97% 100%, 0 98%, 3% 55%);
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+.screen-toggle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid currentColor;
+  width: 42px;
+  height: 42px;
+  font: 700 18px/1 Arial;
+}
+.screen-toggle:hover {
+  color: var(--yellow);
+}
+.mode-tags,
+.browse,
+.game-groups,
+.sample-note {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mode-tags {
+  font: 800 clamp(17px, 1.35vw, 22px)/1 Condensed;
+  text-transform: uppercase;
+  gap: 17px;
+}
+.mode-tags span:first-child {
+  color: var(--ink);
+  background: var(--sky);
+  padding: 6px 10px;
+  transform: rotate(-4deg);
+}
+.level-copy h3 {
+  font-size: clamp(42px, 4.4vw, 80px);
+  margin: 20px 0 10px;
+  transform: skew(-7deg);
+  letter-spacing: -0.02em;
+}
+#objective {
+  font-size: clamp(18px, 1.4vw, 23px);
+  max-width: 26em;
+  text-wrap: pretty;
+}
+#try-game {
+  margin-top: 22px;
+  color: var(--ink);
+  box-shadow: 4px 4px white;
+}
+.browse {
+  margin-top: clamp(24px, 2.2vw, 38px);
+}
+.browse .circle {
+  height: 40px;
+  width: 40px;
+}
+#which {
+  font: 700 17px var(--body);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.game-groups {
+  justify-content: center;
+  margin: clamp(35px, 4.2vw, 76px) 0 24px;
+  gap: clamp(12px, 1.7vw, 30px);
+}
+.game-groups button {
+  padding: 10px 20px;
+  font: 800 clamp(18px, 1.6vw, 26px)/1 Condensed;
+  text-transform: uppercase;
+  color: var(--paper);
+  position: relative;
+}
+.game-groups button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.game-groups button[aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: var(--yellow);
+  mask: url(brush.svg) 50%/100% 100%;
+  transform: rotate(-3deg);
+  z-index: -1;
+}
+.game-groups button[aria-pressed="false"]:hover {
+  color: var(--yellow);
+}
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(10px, 1.2vw, 20px);
+}
+.level-grid button {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #332f3a;
+  border: 3px solid #48414f;
+  border-radius: 8px;
+  color: var(--paper);
+  transition: transform 0.2s;
+  min-width: 0;
+}
+.level-grid button:hover {
+  transform: translateY(-5px);
+}
+.level-grid button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+  transform: rotate(-2deg) scale(1.05);
+  box-shadow: 4px 4px #080714;
+}
+.level-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.level-grid span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font: 800 clamp(15px, 1.25vw, 21px)/1.1 Condensed;
+  text-transform: uppercase;
+  padding: 9px 0 10px;
+}
+.sample-note {
+  justify-content: center;
+  margin: 34px auto 0;
+  gap: 10px 18px;
+  font-size: 18px;
+}
+.sample-note button {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+#roster button {
+  min-width: 0;
+  width: min(8.5%, 105px);
+}
+#rig-tools:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+#rig-tools button {
+  font: 700 16px var(--body);
+  color: var(--yellow);
+  border: 1px solid #fff5;
+  padding: 6px 13px;
+  border-radius: 7px;
+}
+#rig-tools button[aria-pressed="true"] {
+  background: var(--sky);
+  color: var(--ink);
+}
+.fighters .viewer-status {
+  pointer-events: none;
+}
+#arcade {
+  width: min(94vw, 930px);
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  border: 4px solid var(--paper);
+  border-radius: 13px;
+  box-shadow: 8px 9px var(--ink);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+#arcade::backdrop {
+  background: #0e0d15e8;
+}
+#arcade .close {
+  display: flex;
+  right: 12px;
+  top: 12px;
+  color: var(--ink);
+}
+#demo-body {
+  text-align: center;
+  min-height: 270px;
+  padding: 36px clamp(16px, 3.6vw, 46px);
+  background: radial-gradient(#ffffff10 1px, transparent 1.5px) center/10px 10px;
+}
+#arcade h2 {
+  font-size: clamp(34px, 4vw, 63px);
+  margin: 0 auto;
+  max-width: 90%;
+  color: var(--yellow);
+}
+#arcade p {
+  font-size: clamp(16px, 1.25vw, 20px);
+  margin: 15px auto;
+  text-wrap: balance;
+  max-width: 38em;
+}
+#arcade .btn {
+  color: var(--ink);
+  box-shadow: 3px 4px var(--pink);
+  font-size: 20px;
+}
+#arcade .link {
+  font: 700 17px var(--body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 10px;
+}
+.picks,
+.players,
+.end-actions,
+.tools,
+.swatches,
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px auto;
+}
+.picks button {
+  display: grid;
+  background: var(--paper);
+  border-radius: 9px;
+  overflow: hidden;
+  text-align: left;
+  color: var(--ink);
+  border: 3px solid var(--paper);
+  transition: 0.18s;
+}
+.picks button:hover {
+  background: var(--yellow);
+  transform: rotate(-2deg);
+  border-color: var(--yellow);
+}
+.picks img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.picks strong {
+  display: block;
+  text-align: center;
+  text-transform: uppercase;
+  font: 400 clamp(21px, 2vw, 28px) var(--head);
+  padding: 11px 4px;
+}
+#arcade .tape {
+  font: normal 20px/1.15 var(--pen);
+  color: var(--sky);
+  margin-bottom: 12px;
+  display: block;
+}
+#arcade .seats {
+  margin: 15px auto;
+}
+.seats button,
+.tools button,
+.players button {
+  border: 2px solid #ffffff70;
+  border-radius: 8px;
+  padding: 7px 13px;
+  background: #37313e;
+  color: white;
+  font-weight: 700;
+}
+.festival #try-game,
+#arcade .btn {
+  display: inline-flex;
+}
+#arcade button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.players {
+  align-items: stretch;
+}
+.players button {
+  width: 17%;
+  padding: 3px 1px 9px;
+  font:
+    800 clamp(14px, 1.8vw, 18px)/1.15 Condensed,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.players img,
+.players canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+}
+.players button[aria-pressed="true"],
+.seats button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+.players .custom {
+  background: var(--paper);
+  color: var(--ink);
+}
+.players .custom b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  font: 400 3em var(--pen);
+}
+.end-actions {
+  margin-top: 21px;
+}
+#arcade .key-tip {
+  font-size: 16px;
+  color: #fffbf0de;
+}
+#inkpad {
+  display: block;
+  background: #fffaf0;
+  border-radius: 8px;
+  width: min(48dvh, 100%, 370px);
+  aspect-ratio: 1;
+  margin: 15px auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+.swatches button {
+  background: var(--swatch);
+  width: 34px;
+  height: 34px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.tools {
+  margin: 17px 0;
+}
+#demo-body.live {
+  padding: 0;
+}
+#demo-body.live h2 {
+  font-size: clamp(18px, 2.4vw, 30px);
+  color: var(--paper);
+  transform: skew(-6deg);
+  margin: 0 0 0 18px;
+  text-align: left;
+}
+#demo-body.live .gamebar {
+  height: 61px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-right: 62px;
+}
+.gamebar button {
+  font: 800 17px Condensed;
+  text-transform: uppercase;
+  border: 1px solid #fff6;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.gamebar h2 {
+  flex: 1;
+}
+#board {
+  width: 100%;
+  aspect-ratio: 16/10;
+  display: block;
+  max-height: calc(94dvh - 117px);
+  object-fit: contain;
+  touch-action: none;
+  outline: none;
+}
+#demo-body.live .key-tip {
+  margin: 11px auto;
+}
+.playtouch {
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 8px;
+  touch-action: none;
+  user-select: none;
+}
+#stick {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  background: #ffffff28;
+  border: 2px solid #fff8;
+  border-radius: 50%;
+  touch-action: none;
+}
+#stick span {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 3px var(--ink);
+  pointer-events: none;
+}
+#jump {
+  background: var(--yellow);
+  border-radius: 50%;
+  color: var(--ink);
+  width: 76px;
+  height: 76px;
+  font: 400 19px var(--head);
+  box-shadow: 0 4px #b38312;
+  touch-action: none;
+}
+#arcade:has(.live) {
+  overflow: hidden;
+}
+#arcade .mid {
+  display: grid;
+  align-content: center;
+  min-height: min(45dvh, 420px);
+}
+#arcade .scores {
+  font: 400 clamp(36px, 5vw, 68px)/1.1 var(--head);
+  letter-spacing: 0.03em;
+}
+#arcade .scores b:first-child {
+  color: var(--sky);
+}
+#arcade .scores b:last-child {
+  color: var(--pink);
+}
+@media (max-width: 1040px) {
+  .spotlight {
+    grid-template-columns: 55% 40%;
+    gap: 5%;
+  }
+  .level-copy h3 {
+    font-size: 40px;
+    margin: 14px auto 8px;
+  }
+  .level-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .browse {
+    margin-top: 18px;
+  }
+  .hero-copy p {
+    width: 85%;
+  }
+}
+@media (max-width: 800px) {
+  .spotlight {
+    grid-template-columns: 100%;
+    gap: 28px;
+    text-align: center;
+  }
+  .mode-tags,
+  .browse {
+    justify-content: center;
+  }
+  #objective {
+    margin: auto;
+    max-width: 32em;
+  }
+  .screenprint {
+    margin: 0 2%;
+  }
+  .festival .deck {
+    font-size: 17px;
+    margin: 16px auto 28px;
+  }
+  .festival h2 {
+    font-size: clamp(33px, 9.2vw, 62px);
+  }
+  .level-grid {
+    gap: 9px;
+  }
+  .level-grid span {
+    font-size: clamp(12px, 3.15vw, 18px);
+  }
+  .game-groups {
+    margin: 25px auto 18px;
+    gap: 1.5vw;
+  }
+  .game-groups button {
+    padding: 8px 3vw;
+    font-size: clamp(17px, 4.3vw, 21px);
+  }
+  .sample-note {
+    margin: 24px auto 0;
+    font-size: 16px;
+    gap: 9px;
+  }
+  .sample-note:before {
+    content: "";
+    display: none;
+  }
+  #roster {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  #roster button {
+    width: 100%;
+  }
+  .turntable:has(#rig-tools:not([hidden])) {
+    padding-bottom: 126px;
+  }
+  .turntable:has(#rig-tools:not([hidden])) .viewoptions {
+    bottom: 68px;
+  }
+  #rig-tools:not([hidden]) {
+    position: absolute;
+    bottom: 22px;
+    width: 156%;
+    left: -58%;
+  }
+  .hero-copy p {
+    width: 97%;
+  }
+  .hero-copy .btn {
+    padding-inline: 0.7em;
+  }
+  .players {
+    gap: 6px;
+  }
+  .players button {
+    width: 18%;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  #demo-body {
+    padding: 32px 12px 24px;
+  }
+  .players button {
+    width: 29%;
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .players canvas,
+  .players img,
+  .players .custom b {
+    width: min(100%, 11dvh);
+  }
+  .sample-note span {
+    width: 100%;
+    text-align: center;
+  }
+  .swatches {
+    gap: 9px;
+  }
+  .swatches button {
+    width: 29px;
+    height: 29px;
+  }
+  #arcade .tape {
+    font-size: 17px;
+  }
+  #arcade .picks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px auto;
+  }
+  #arcade .picks button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+  }
+  .picks img {
+    width: 42%;
+  }
+  .picks strong {
+    flex: 1;
+  }
+  #arcade .end-actions {
+    margin-top: 12px;
+    gap: 9px;
+  }
+  #arcade .key-tip {
+    font-size: 14px;
+  }
+  .seats button {
+    font-size: 15px;
+  }
+  #arcade .close {
+    height: 34px;
+    width: 34px;
+    right: 8px;
+    top: 9px;
+  }
+  #arcade h2 {
+    max-width: 82%;
+  }
+  .gamebar button {
+    font-size: 15px;
+    padding: 5px 8px;
+  }
+  #demo-body.live .gamebar {
+    height: 53px;
+    gap: 5px;
+    padding-right: 49px;
+  }
+  #demo-body.live h2 {
+    margin-left: 9px;
+  }
+  .screen-toggle {
+    width: 36px;
+    height: 36px;
+    right: 6px;
+    bottom: 6px;
+  }
+}
+@media (pointer: coarse), (max-width: 640px) {
+  .playtouch {
+    display: flex;
+  }
+  #board {
+    max-height: calc(94dvh - 226px);
+  }
+  #demo-body.live .key-tip {
+    margin: 6px auto 12px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #arcade:has(.live) {
+    width: min(98vw, 1000px);
+  }
+  #demo-body.live .gamebar {
+    height: 51px;
+  }
+  #arcade .close {
+    width: 34px;
+    height: 34px;
+    top: 6px;
+  }
+  #board {
+    height: calc(93dvh - 60px);
+    max-height: none;
+  }
+  .playtouch {
+    position: absolute;
+    bottom: 5%;
+    width: 100%;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .playtouch button {
+    pointer-events: auto;
+  }
+  #demo-body.live .key-tip {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .level-grid button,
+  .picks button {
+    transition: none;
+  }
+}

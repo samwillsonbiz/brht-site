@@ -7,11 +7,14 @@
     <title>Rest of the Owl — Draw anything. Play everything.</title>
     <meta
       name="description"
-      content="Draw a fighter, watch it come to life in 3D and brawl with up to three friends. See real sketches and gameplay from Rest of the Owl."
+      content="Turn a drawing into a 3D character and take on 18 mini-games with friends. Play three free browser demos, watch the trailer or join the next playtest."
     />
     <link rel="canonical" href="https://www.brht.ai/restoftheowl" />
     <meta property="og:title" content="Rest of the Owl — Draw anything. Play everything." />
-    <meta property="og:description" content="A couch party brawler starring your worst drawings." />
+    <meta
+      property="og:description"
+      content="18 mini-games. Up to four players. All starring your drawings."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.brht.ai/restoftheowl" />
     <meta property="og:image" content="https://www.brht.ai/restoftheowl/media/cover.jpg" />
@@ -20,7 +23,9 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/anton-400.woff2" />
     <link rel="preload" as="image" href="./media/title.webp" fetchpriority="high" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./party.css" />
     <script defer src="./site.js"></script>
+    <script defer src="./party.js"></script>
   </head>
   <body id="home">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -52,7 +57,7 @@
           ><img src="./mark.svg" width="58" height="55" alt="" /><span>Rest of the Owl</span></a
         >
         <nav id="links" aria-label="Main">
-          <a href="#how">How it works</a><a href="#fighters">Fighters</a><a href="#modes">Game modes</a
+          <a href="#mini-games">Mini-games</a><a href="#how">How it works</a><a href="#fighters">Characters</a
           ><a href="#faq">FAQ</a>
         </nav>
         <a href="#playtest" class="btn small yellow"
@@ -79,11 +84,14 @@
           <div class="hero-copy">
             <svg class="hstar"><use href="#star" /></svg>
             <h1 id="tagline"><span>Draw anything.</span> <span class="paint">Play everything.</span></h1>
-            <p>Turn your doodles into 3D fighters and battle up to three friends in a couch party brawler.</p>
+            <p>
+              Turn your doodle into a <strong>3D character</strong> and take on up to three friends in
+              <strong>18 mini-games</strong>.
+            </p>
             <div class="actions">
-              <a href="#playtest" class="btn dark"
-                ><svg class="pad"><use href="#pad" /></svg>Join the playtest</a
-              >
+              <button type="button" class="btn dark" data-arcade="pick">
+                <svg class="pad"><use href="#pad" /></svg>Play mini-games
+              </button>
               <button class="btn cream" data-watch>
                 <svg class="play"><use href="#play" /></svg>Watch trailer
               </button>
@@ -95,6 +103,63 @@
               <path d="M6 63c27 26 76 31 81 7 4-23-33-18-22 0 15 23 70 9 88-57m-25 17 27-21 6 32" />
             </svg>
           </div>
+        </div>
+      </section>
+      <section class="festival" id="mini-games" aria-labelledby="festival-title">
+        <div class="wrap">
+          <h2 id="festival-title">
+            <svg aria-hidden="true"><use href="#rays" /></svg><span><em>18</em> mini-games</span
+            ><svg aria-hidden="true"><use href="#rays" /></svg>
+          </h2>
+          <p class="deck">
+            Fight for the crown in 15 competitive games or team up for three co-op challenges.
+          </p>
+          <div class="spotlight">
+            <div class="screenprint">
+              <video
+                id="game-film"
+                muted
+                playsinline
+                loop
+                preload="none"
+                poster="./party/7.webp"
+                aria-label="Paintquake gameplay"
+              ></video>
+              <button type="button" class="screen-toggle" aria-label="Play gameplay preview">
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <div class="level-copy">
+              <div class="mode-tags"><span id="kind">Turf war</span><span id="seats">1–4 players</span></div>
+              <h3 id="level-title" aria-live="polite">Paintquake</h3>
+              <p id="objective">
+                Run to paint tiles. Jump to splash your colour. Dodge the rollers and own the most tiles when
+                time runs out.
+              </p>
+              <button class="btn yellow" id="try-game">
+                <svg class="pad"><use href="#pad" /></svg><span>Play Paintquake</span>
+              </button>
+              <div class="browse">
+                <button class="circle back" data-step="-1" aria-label="Previous mini-game">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+                <span id="which">07 / 18</span
+                ><button class="circle" data-step="1" aria-label="Next mini-game">
+                  <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="game-groups" role="group" aria-label="Mini-game collections">
+            <button data-pack="0" aria-pressed="false">Classics</button
+            ><button data-pack="1" aria-pressed="true">Arcade</button
+            ><button data-pack="2" aria-pressed="false">Adventures</button>
+          </div>
+          <div class="level-grid" role="group" aria-label="Choose a gameplay preview"></div>
+          <p class="sample-note">
+            <span>Try three quick games here</span> <button data-arcade="7">Paintquake</button>
+            <button data-arcade="8">Disco UFO</button> <button data-arcade="5">Thin Ice</button>
+          </p>
         </div>
       </section>
       <section class="paper how" id="how">
@@ -139,32 +204,37 @@
                 /><svg class="spark"><use href="#star" /></svg><svg class="zap"><use href="#bolt" /></svg>
               </div>
               <h3><b>2</b> Bring it to life.</h3>
-              <p>AI builds a 3D character from your sketch. Those four fists help shape its moves.</p>
+              <p>
+                Choose a faithful version or let the Owl add detail. AI builds a 3D model, then the game fits
+                a skeleton to the shape you drew.
+              </p>
             </article>
             <article>
               <div class="example">
                 <button class="snap" data-watch aria-label="Watch the gameplay trailer">
                   <img
-                    src="./media/group269.webp"
+                    src="./party/7.webp"
                     width="1100"
                     height="618"
                     loading="lazy"
-                    alt="Jawbreaker faces three other fighters in Ink City"
+                    alt="Jawbreaker paints tiles against three rivals in Paintquake"
                   /><span
                     ><svg><use href="#play" /></svg
                   ></span>
                 </button>
               </div>
-              <h3><b>3</b> Fight with it.</h3>
-              <p>Knock your friends off the stage, then keep your fighter for the rematch.</p>
+              <h3><b>3</b> Play with it.</h3>
+              <p>
+                Take those four fists bobsledding, bounce across melting ice or throw a punch in the arena.
+              </p>
             </article>
           </div>
         </div>
       </section>
       <section id="fighters" class="fighters">
         <div class="wrap">
-          <h2>Meet the <em>fighters</em></h2>
-          <p class="intro">Pick a doodle to see how it made it into the game.</p>
+          <h2>Meet the <em>characters</em></h2>
+          <p class="intro">Start with a sketch. Spin the 3D model and follow the joints as it moves.</p>
           <div id="roster" role="group" aria-label="Choose a fighter"></div>
           <div class="comparison" aria-live="polite">
             <div class="original">
@@ -172,8 +242,8 @@
                 <img
                   id="sketch"
                   loading="lazy"
-                  src="./cast/king-sploot-sketch.webp"
-                  alt="Original sketch of King Sploot"
+                  src="./cast/monkey-bot-pbr-sketch.webp"
+                  alt="Original sketch of Monkey Bot"
                 />
               </div>
               <span>Original drawing</span>
@@ -183,25 +253,29 @@
                 <img
                   id="render"
                   loading="lazy"
-                  src="./cast/king-sploot.webp"
-                  alt="King Sploot, a green blob wearing a crown"
+                  src="./cast/monkey-bot-pbr.webp"
+                  alt="Monkey Bot with purple hair and orange hooks"
                 />
                 <div id="mesh" hidden></div>
                 <video id="moves" hidden muted controls playsinline preload="none"></video>
               </div>
               <div class="viewoptions" role="group" aria-label="Preview type">
                 <button data-view="art" aria-pressed="false">AI art</button>
-                <button data-view="render" aria-pressed="true">Fighter</button>
-                <button data-view="model" aria-pressed="false">Spin 3D</button>
+                <button data-view="render" aria-pressed="true">Render</button>
+                <button data-view="model" aria-pressed="false">Live 3D</button>
                 <button data-view="moves" aria-pressed="false">Moves</button>
+              </div>
+              <div id="rig-tools" hidden>
+                <button type="button" aria-pressed="false" id="skeleton">Show rig</button
+                ><button type="button" id="motion">Pause</button>
               </div>
               <span class="viewer-status" role="status"></span>
             </div>
             <div class="bio">
-              <h3 id="fighter-name">King Sploot</h3>
-              <p id="bio">A crown, two teeth and a whole lot of bounce.</p>
+              <h3 id="fighter-name">Monkey Bot</h3>
+              <p id="bio">Two hooks, one pink button and a very serious expression.</p>
               <h4>Signature move</h4>
-              <p id="move">Blob Bounce</p>
+              <p id="move">Orange Hook</p>
               <div class="paging">
                 <button class="circle back" data-change="-1" aria-label="Previous fighter">
                   <svg><use href="#arrow" /></svg></button
@@ -221,27 +295,32 @@
           </h2>
           <div class="modesplit">
             <div class="mode-list">
-              <details open name="modes" data-img="group39">
-                <summary>Quick Draw Arena</summary>
+              <details open name="modes" data-img="party-mode">
+                <summary>Party Mode</summary>
                 <p>
-                  <strong>Couch Party in the prototype</strong> Pass the controller and draw in 60 seconds,
-                  120 seconds or your own time. A shared reveal follows. Simultaneous drawing and online
-                  lobbies are planned.
+                  Pick two to four characters. Play 3, 5, 7 or all 15 competitive rounds in a shuffled order.
+                  Every finish counts towards the crown.
                 </p>
               </details>
-              <details name="modes" data-img="sketchbook">
-                <summary>Sketch Room</summary>
+              <details name="modes" data-img="../party/10">
+                <summary>Couch Co-op</summary>
                 <p>
-                  <strong>Sketchbook in the prototype</strong> Take your time, resume an unfinished solo
-                  drawing or remix a saved sketch. A community collection where players can publish, collect
-                  and remix eligible fighters is planned.
+                  Break out of jail together, punch cannonballs back at a kraken or grab the gold before the
+                  docks collapse. You win or lose as a team.
                 </p>
               </details>
-              <details name="modes" data-img="custom">
-                <summary>Classic Arena</summary>
+              <details name="modes" data-img="../party/13">
+                <summary>Pick a Game</summary>
                 <p>
-                  <strong>Saved Fighters in the prototype</strong> Pick an unlocked fighter for another round
-                  without generating a new one. Practise solo, take on CPUs or fill the couch with friends.
+                  Choose any of the 18 games and fill empty seats with CPUs. For a break from the scoreboard,
+                  head to Free Play and throw things around the desk.
+                </p>
+              </details>
+              <details name="modes" data-img="group39">
+                <summary>Arena Battles</summary>
+                <p>
+                  Bring your character into a brawl across 12 arenas. Practise against CPUs, play on the couch
+                  or join a private online match with an invite.
                 </p>
               </details>
             </div>
@@ -251,8 +330,8 @@
                 width="1100"
                 height="618"
                 id="mode-img"
-                src="./media/group39.webp"
-                alt="Four fighters on the Ink City stage"
+                src="./media/party-mode.webp"
+                alt="Choosing the players and number of rounds for Party Mode"
               />
               <figcaption>Prototype gameplay</figcaption>
             </figure>
@@ -301,15 +380,16 @@
             <details>
               <summary>How many people can play?</summary>
               <p>
-                One to four on the same screen. Mix friends and computer opponents in a free-for-all or team
-                match. Online multiplayer is planned.
+                The full game supports up to four players, including computer opponents. Play on one screen or
+                use a private playtest invite for online play. Our web demos support one player or two sharing
+                a keyboard.
               </p>
             </details>
             <details>
               <summary>Can I draw on my phone or iPad?</summary>
               <p>
-                For now, draw with a mouse or controller on the game screen. A graphics tablet that acts as a
-                mouse may work. Dedicated phone and iPad drawing is planned.
+                You can draw a sticker with your finger for the web demos. In the full game, use a mouse or
+                controller to draw a character for 3D generation.
               </p>
             </details>
             <details>
@@ -323,8 +403,8 @@
             <details>
               <summary>When can I play?</summary>
               <p>
-                The game is in development on Mac. Join the playtest list for a chance to try it. Release
-                dates, supported platforms and pricing are still being decided.
+                Play the three free browser demos now. Join the playtest list for a chance to try the full
+                game, including 3D character creation. Release dates and pricing are still being decided.
               </p>
             </details>
           </div>
@@ -354,8 +434,8 @@
                 >Company<input type="text" autocomplete="off" tabindex="-1" name="company"
               /></label>
               <small
-                >We’ll only email you to confirm your signup and send Rest of the Owl playtest
-                invitations. A spot isn’t guaranteed.</small
+                >We’ll only email you to confirm your signup and send Rest of the Owl playtest invitations. A
+                spot isn’t guaranteed.</small
               >
             </form>
             <p id="status" role="status" tabindex="-1"></p>
@@ -372,6 +452,12 @@
         <button id="credits">Credits</button><a href="#home">Back to top ↑</a>
       </div>
     </footer>
+    <dialog id="arcade" aria-labelledby="demo-title">
+      <button class="close" aria-label="Close game">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div id="demo-body"></div>
+    </dialog>
     <dialog id="cinema" aria-label="Rest of the Owl gameplay trailer">
       <button class="close" aria-label="Close trailer">
         <svg><use href="#close" /></svg>
@@ -381,9 +467,11 @@
         playsinline
         preload="none"
         poster="./media/cover.jpg"
-        src="./media/trailer.mp4"
-        aria-label="A sketch becomes Bloopi, faces Finn on Desk Jockey and gives way to a four-fighter battle in Ink City."
-      ></video>
+        src="./media/party-trailer.mp4"
+        aria-label="A sketch becomes Monkey Bot in 3D, then four characters compete and team up in 18 mini-games."
+      >
+        <track kind="captions" src="./media/party-trailer.vtt" label="English" srclang="en" />
+      </video>
     </dialog>
     <dialog id="sources" aria-labelledby="source-title">
       <button class="close" aria-label="Close credits">
@@ -400,7 +488,8 @@
         gameplay animation by Fable Fury Studios.
       </p>
       <p>
-        Web preview powered by <a href="./three-LICENSE.txt">Three.js</a>. Type by the Anton, Barlow and
+        The three web demos are shorter adaptations with simplified controls. Gameplay footage shows the full
+        game. Web preview powered by <a href="./three-LICENSE.txt">Three.js</a>. Type by the Anton, Barlow and
         Permanent Marker projects.
       </p>
     </dialog>

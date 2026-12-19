@@ -3,7 +3,7 @@ const el = (selector) => document.querySelector(selector);
 const all = (selector) => document.querySelectorAll(selector);
 const assets = new URL(".", document.currentScript.src);
 const local = (path) => new URL(path, assets).href;
-const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
+const slug = (name) => (name === "Monkey Bot" ? "monkey-bot-pbr" : name.toLowerCase().replaceAll(" ", "-"));
 const count = (i, total) => [i + 1, total].map((n) => String(n).padStart(2, "0")).join(" / ");
 const menu = el(".menu");
 function toggleMenu(open) {
@@ -41,6 +41,8 @@ el("#cinema").onclose = () => movie.pause();
 el("#credits").onclick = () => el("#sources").showModal();
 
 const fighters = [
+  ["Monkey Bot", "Orange Hook", "Two hooks, one pink button and a very serious expression.", "#ffbb4b"],
+  ["Disco Centipede", "Colorful Snap", "Fourteen arms. Two feet. Still gets the steps right.", "#68def5"],
   ["King Sploot", "Blob Bounce", "A crown, two teeth and a whole lot of bounce.", "#94d2ff"],
   ["Jawbreaker", "Fury Fin Swipe", "Four boxing gloves. Two wings. Still technically a fish.", "#ffce21"],
   ["Toast Malone", "Bread Bash", "Six limbs and one very burnt piece of toast.", "#8ce7fe"],
@@ -90,6 +92,7 @@ async function showView(next) {
   all("[data-view]").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.view === next)));
   viewer?.dispose();
   viewer = null;
+  el("#rig-tools").hidden = true;
   mesh.hidden = true;
   image.hidden = false;
   const artwork = view === "art";
@@ -99,6 +102,7 @@ async function showView(next) {
   status.textContent = "";
   const reel = el("#moves");
   reel.pause();
+  reel.loop = true;
   reel.hidden = next !== "moves";
   if (next === "moves") {
     reel.setAttribute("aria-label", name + " running and attacking in the game engine");
@@ -118,10 +122,24 @@ async function showView(next) {
       return;
     }
     viewer = scene;
+    el("#rig-tools").hidden = false;
+    const bones = el("#skeleton"),
+      motion = el("#motion");
+    bones.setAttribute("aria-pressed", "false");
+    bones.textContent = "Show rig";
+    bones.onclick = () => {
+      const active = scene.toggleRig();
+      bones.setAttribute("aria-pressed", String(active));
+      bones.textContent = active ? "Hide rig" : "Show rig";
+    };
+    motion.textContent = scene.running() ? "Pause" : "Animate";
+    motion.onclick = () => {
+      motion.textContent = scene.toggleMotion() ? "Pause" : "Animate";
+    };
     mesh.hidden = false;
     scene.mount(mesh);
     image.hidden = true;
-    status.textContent = "Drag or use ← → to rotate";
+    status.textContent = scene.count + " joints · Drag or use ← → to rotate";
   } catch {
     if (request !== version) return;
     showView("render");
@@ -133,6 +151,9 @@ all("[data-view]").forEach((btn) => (btn.onclick = () => showView(btn.dataset.vi
 all("[data-change]").forEach((btn) => (btn.onclick = () => choose(current + Number(btn.dataset.change))));
 
 const descriptions = {
+  "party-mode": "Choosing a lineup in Party Mode",
+  "../party/10": "Friends returning cannonballs in Kraken Volley",
+  "../party/13": "Four characters bobsledding in Bob & Weave",
   group39: "Four fighters in Ink City",
   sketchbook: "Saved drawings in Sketchbook",
   custom: "Selecting a fighter in Custom Match",
