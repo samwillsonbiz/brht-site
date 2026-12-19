@@ -207,5 +207,11 @@
     dispose = null;
     el("#demo-body").replaceChildren();
   });
+  // Allow a campaign link to take a visitor straight to the game picker.
+  function openFromLink() {
+    if (location.hash === "#arcade" && !document.querySelector("dialog[open]")) openDemo("pick");
+  }
+  window.addEventListener("hashchange", openFromLink);
+  openFromLink();
   all("[data-arcade]").forEach((btn) => (btn.onclick = () => openDemo(btn.dataset.arcade)));
 })();

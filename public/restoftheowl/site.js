@@ -42,7 +42,7 @@ el("#credits").onclick = () => el("#sources").showModal();
 
 const fighters = [
   ["Monkey Bot", "Orange Hook", "Two hooks, one pink button and a very serious expression.", "#ffbb4b"],
-  ["Disco Centipede", "Colorful Snap", "Fourteen arms. Two feet. Still gets the steps right.", "#68def5"],
+  ["Disco Centipede", "Colorful Snap", "All those arms and still no idea how to clap.", "#68def5"],
   ["King Sploot", "Blob Bounce", "A crown, two teeth and a whole lot of bounce.", "#94d2ff"],
   ["Jawbreaker", "Fury Fin Swipe", "Four boxing gloves. Two wings. Still technically a fish.", "#ffce21"],
   ["Toast Malone", "Bread Bash", "Six limbs and one very burnt piece of toast.", "#8ce7fe"],
@@ -147,6 +147,22 @@ async function showView(next) {
   }
 }
 choose(0);
+// Start the animated comparison as it comes into view. Respect manual choices
+// and keep the lightweight still for people who prefer less motion or data.
+const firstView = version;
+const reveal = new IntersectionObserver(
+  ([entry]) => {
+    if (!entry.isIntersecting) return;
+    reveal.disconnect();
+    if (
+      version === firstView &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !navigator.connection?.saveData
+    ) showView("model");
+  },
+  { rootMargin: "140px 0px" },
+);
+reveal.observe(el("#viewer"));
 all("[data-view]").forEach((btn) => (btn.onclick = () => showView(btn.dataset.view)));
 all("[data-change]").forEach((btn) => (btn.onclick = () => choose(current + Number(btn.dataset.change))));
 

@@ -243,6 +243,22 @@
   background: var(--sky);
   color: var(--ink);
 }
+#mesh canvas:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -26px;
+  border-radius: 50%;
+}
+@media (min-width: 721px) {
+  .turntable .viewer-status:not(:empty) {
+    display: block;
+    position: static;
+    margin-top: 9px;
+  }
+  .turntable .viewoptions {
+    position: relative;
+    z-index: 1;
+  }
+}
 .fighters .viewer-status {
   pointer-events: none;
 }
@@ -604,18 +620,6 @@
   #roster button {
     width: 100%;
   }
-  .turntable:has(#rig-tools:not([hidden])) {
-    padding-bottom: 126px;
-  }
-  .turntable:has(#rig-tools:not([hidden])) .viewoptions {
-    bottom: 68px;
-  }
-  #rig-tools:not([hidden]) {
-    position: absolute;
-    bottom: 22px;
-    width: 156%;
-    left: -58%;
-  }
   .hero-copy p {
     width: 97%;
   }
@@ -628,6 +632,20 @@
   .players button {
     width: 18%;
     font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  .turntable:has(#rig-tools:not([hidden])) {
+    padding-bottom: 126px;
+  }
+  .turntable:has(#rig-tools:not([hidden])) .viewoptions {
+    bottom: 68px;
+  }
+  #rig-tools:not([hidden]) {
+    position: absolute;
+    bottom: 22px;
+    width: 156%;
+    left: -58%;
   }
 }
 @media (max-width: 600px) {
