@@ -28,7 +28,7 @@ nav>*:hover,.save a,footer>a:hover{color:var(--gold)}
 .outline{background:#0d1c2a9c;border:1px solid #fff4cf85}
 .hero{isolation:isolate;min-height:clamp(740px,96svh,1050px);display:flex;align-items:center;position:relative;overflow:hidden;padding:148px var(--page) 120px}
 .scene,.scene:after{position:absolute;inset:0;z-index:-1}
-.scene img{position:absolute;width:100%;height:100%;inset:0 auto 0 18%;object-fit:cover;object-position:50% 48%;mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.scene img{position:absolute;width:100%;height:100%;inset:0 auto 0 0;object-fit:cover;object-position:50% 48%;mask-image:linear-gradient(90deg,transparent,#000 33%)}
 .scene:after{content:"";z-index:0;background:linear-gradient(180deg,#061524db,transparent 24%,transparent 68%,var(--ink) 100%),linear-gradient(90deg,#081524 4%,#081524d9 25%,#08152475 43%,transparent 63%)}
 .copy{max-width:560px}
 .eyebrow,.tag,.scroll,figcaption,footer>a:last-child{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;gap:16px}
@@ -77,14 +77,24 @@ body:has(dialog[open]){overflow:hidden}
 video{display:block;width:100%;aspect-ratio:2;background:black}
 #close{position:absolute;right:0;top:0;width:45px;height:45px;border-radius:50%;background:#203447;color:white;font-size:30px;line-height:1}
 @media(max-width:950px){
-.hero{min-height:735px}.scene img{left:23%}.copy{max-width:460px}.copy p{max-width:380px}.btn{padding:0 17px}.spread{grid-template-columns:43% 52%}.stages button{grid-template-columns:32px 1fr 20px}.modes{gap:18px}article div{padding:24px}article p{min-height:6em}
+.hero{min-height:735px}.scene img{left:0;object-position:39% 50%}.copy{max-width:460px}.copy p{max-width:380px}.btn{padding:0 17px}.spread{grid-template-columns:43% 52%}.stages button{grid-template-columns:32px 1fr 20px}.modes{gap:18px}article div{padding:24px}article p{min-height:6em}
 }
 @media(max-width:760px){
 nav,.scroll{display:none}header{height:74px}.brand{font-size:22px;gap:5px}.brand svg{width:34px}.small{font-size:14px;height:38px;padding:0 12px}
-.hero{padding:clamp(285px,76vw,440px) var(--page) 56px;min-height:0;display:block}.scene img{left:0;top:0;width:100%;height:clamp(395px,100vw,610px);object-position:51% 50%;mask-image:linear-gradient(black 56%,transparent 100%)}
+.hero{padding:clamp(285px,76vw,440px) var(--page) 56px;min-height:0;display:block}.scene img{left:0;top:0;width:100%;height:clamp(395px,100vw,610px);object-position:78% 50%;mask-image:linear-gradient(black 56%,transparent 100%)}
 .scene:after{background:linear-gradient(180deg,#061524dd,transparent 19%,transparent 29%,#08152488 44%,var(--ink) 67%)}h1{font-size:clamp(78px,20vw,112px);line-height:.87;margin:20px 0}.copy{max-width:none}.copy p{font-size:18px}
 .eyebrow{font-size:10px}.actions{gap:10px;margin-top:25px}.actions .btn{font-size:15px;height:48px;gap:7px;padding:0 14px}.btn span{display:none}
 .chapter,.demo{padding:58px var(--page)}.spread,.modes{grid-template-columns:1fr;margin-top:28px}.stages{order:2;margin-top:24px}.stages button{padding:16px 0}h2{font-size:43px}.keys{gap:12px}.modes{gap:24px;margin-bottom:32px}article p{min-height:0;margin-bottom:14px}footer{height:90px}figcaption{font-size:9px;bottom:12px;left:12px}.demo p{font-size:16px}
 }
 @media(max-width:370px){.actions .btn{padding:0 10px;font-size:13px}.small svg{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+.night{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(460px,44vw,720px);padding:70px var(--page);overflow:hidden}
+.night>img,.night:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.night>img{left:19%}
+.night:before{content:"";background:linear-gradient(90deg,#081524 20%,#081524db 36%,transparent 65%),linear-gradient(var(--ink),transparent 20%,transparent 74%,var(--ink));z-index:-1}
+.night>div{max-width:440px}.night p{color:#d9e4f6;margin:24px 0}.night h2{margin-top:18px}
+figure img{aspect-ratio:2}
+@media(max-width:760px){.night{padding:53vw var(--page) 35px}.night>img{left:0;height:55vw}.night:before{background:linear-gradient(transparent 30vw,var(--ink) 55vw)}}
+nav{filter:drop-shadow(0 1px 3px #021624)}
+@media(min-width:761px){.scene:after{background:linear-gradient(180deg,#061524ed,transparent 23%,transparent 68%,var(--ink) 100%),linear-gradient(90deg,#081524 4%,#081524d9 25%,#08152475 43%,transparent 63%)}}

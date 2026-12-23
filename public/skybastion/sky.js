@@ -11,7 +11,7 @@ film.onclick = e => { if (e.target === film) film.close(); };
 film.onclose = () => video.pause();
 const stages = document.querySelectorAll('[data-shot]');
 const view = document.querySelector('#view');
-const names = ['The starting island', 'Wind-powered workshop', 'Wind Ridge', 'The foundry'];
+const names = ['The starting island', 'The kiln', 'Wind-powered workshop', 'The copper line'];
 stages.forEach((stage, i) => {
   stage.onclick = () => {
     for (const s of stages) s.setAttribute('aria-expanded', String(s === stage));

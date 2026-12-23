@@ -3,28 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sky Bastion · First Heat</title>
-<meta name="description" content="Jump between floating islands, mine individual blocks and build a workshop among the clouds.">
+<title>Sky Bastion · 0.30.1</title>
+<meta name="description" content="Start with one tree and build a wind-powered copper factory in the clouds.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="sun.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1724;color:#fff5d8;font:1rem system-ui;overflow:hidden}
 main,#loading{position:fixed;inset:0;display:grid;place-items:center}
 canvas{width:min(100vw,200dvh);height:auto;aspect-ratio:2;display:block;outline:none;touch-action:none}
-#loading{background:radial-gradient(ellipse at 50% 48%,#0d2135e6,#1020388c 48%,#09253830),url("sky.png") center/cover;text-shadow:0 2px 7px #10152e;text-align:center;padding:1rem}
+#loading{background:radial-gradient(ellipse at 50% 48%,#0d2135e6,#1020388c 48%,#09253830),linear-gradient(#153e78,#68bcdb);text-shadow:0 2px 7px #10152e;text-align:center;padding:1rem}
 #loading[hidden]{display:none}h1{font: bold clamp(2.3rem,6vw,5.5rem) Georgia,serif;letter-spacing:.01em;margin:.2em 0;color:#ffdc89}
 img{width:min(15vh,130px);filter:drop-shadow(0 0 26px #ffcc6570)}progress{border:1px solid #edc573;background:#111b32;border-radius:6px;overflow:hidden}progress::-webkit-progress-bar{background:#111b32}progress::-webkit-progress-value{background:linear-gradient(90deg,#d48837,#ffe09b)}progress{display:block;margin:1.4rem auto;width:min(72vw,350px);height:10px;accent-color:#ffc15c}
 button{background:#fff0c3;color:#19263a;padding:.6rem 1rem;border:0;border-radius:.5rem;font:inherit;cursor:pointer}
 </style>
 </head>
 <body><audio id="score" loop preload="metadata" src="drift.mp3"></audio><main>
-<canvas id="canvas" width="1774" height="887" tabindex="0" aria-label="Sky Bastion. Move with WASD. Space jumps. Hold left to mine, right click to place. F harvests or collects. J opens the fieldbook. I opens freight. H opens the guide."></canvas>
+<canvas id="canvas" width="1774" height="887" tabindex="0" aria-label="Sky Bastion. Move with WASD. Space jumps. Hold left to mine, right click to place. E opens your backpack. R turns an output."></canvas>
 <section id="loading" aria-live="polite"><div><img src="sun.png" alt=""><h1>Sky Bastion</h1>
 <progress max="1"></progress><p id="msg">Loading the first island…</p><button hidden>Try again</button></div></section>
 </main>
 <script src="godot.js"></script>
 <script>
 const canvas=document.querySelector('canvas'),loading=document.querySelector('#loading'),msg=document.querySelector('#msg'),bar=document.querySelector('progress'),retry=document.querySelector('button');
+// Godot policy zero reads this backing size and maps pointer coordinates
+// from CSS pixels. Resize only after the window has settled.
+function sizeCanvas(){
+ const h=Math.max(320,Math.min(1440,Math.round(canvas.getBoundingClientRect().width*(window.devicePixelRatio||1)/2)));
+ if(canvas.width!==2*h||canvas.height!==h){canvas.width=2*h;canvas.height=h}
+}
+sizeCanvas();
+let resizing;
+new ResizeObserver(()=>{clearTimeout(resizing);resizing=setTimeout(sizeCanvas,180)}).observe(canvas);
+window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(sizeCanvas,180)});
 retry.onclick=()=>location.reload();
 function fail(err){console.error(err); loading.hidden=false;bar.hidden=true;msg.textContent=String(err);retry.hidden=false}
 // A trusted gesture unlocks the browser audio device. Resume from the same
@@ -51,9 +61,13 @@ async function run(){
  const nativeFetch=window.fetch.bind(window);
  window.fetch=async (url,...args)=>{
    if(url==='godot.pck'){
-     const pack=await nativeFetch('foundry.bin');
-     if(!pack.ok)throw Error('Game data could not load. Please retry.');
-     return new Response(pack.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'26883168'}});
+     const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
+       const part=await nativeFetch(file+'?v=0.30.1');
+       if(!part.ok)throw Error('Game data could not load. Please retry.');
+       return part.blob();
+     }));
+     const pack=new Blob(pieces);
+     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'34339676'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
@@ -61,11 +75,13 @@ async function run(){
    return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'39514754'}})
  };
  const engine=new Engine({executable:'godot',canvas,canvasResizePolicy:0,focusCanvas:true,
-   fileSizes:{'godot.wasm':39514754,'godot.pck':26883168},
+   fileSizes:{'godot.wasm':39514754,'godot.pck':34339676},
    onPrint(line){console.log(line);if(line.includes('Sky Bastion ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))},
    onPrintError:console.error,onExit:()=>fail('The game has closed. Reload to return to your island.')});
  const query = new URLSearchParams(location.search);
- const args=query.has("industry")?["--industry"]:query.has("routes")?["--routes"]:query.has("power")?["--power"]:query.has("expansion")?["--expansion"]:query.has("plans")?["--plans"]:query.has("water")?["--water"]:query.has("freight")?["--freight"]:query.has("frontier")?["--frontier"]:query.has("orchard")?["--orchard"]:query.has("rigs")?["--rigs"]:query.has("hero")?["--hero"]:query.has("classic")?["--classic"]:query.has("playground")?["--playground"]:query.has("quarry")?["--quarry"]:query.has("workshop")?["--workshop"]:[];
+ const args=query.has("clockwork")?["--first-tree","--fresh","--clockwork"]:query.has("fresh")?["--first-tree","--fresh"]:query.has("grove")?["--grove"]:query.has("industry")?["--industry"]:query.has("routes")?["--routes"]:query.has("power")?["--power"]:query.has("expansion")?["--expansion"]:query.has("plans")?["--plans"]:query.has("water")?["--water"]:query.has("freight")?["--freight"]:query.has("frontier")?["--frontier"]:query.has("orchard")?["--orchard"]:query.has("rigs")?["--rigs"]:query.has("hero")?["--hero"]:query.has("classic")?["--classic"]:query.has("playground")?["--playground"]:query.has("quarry")?["--quarry"]:query.has("workshop")?["--workshop"]:["--first-tree"];
+ const quality=query.get("quality");
+ if(['auto','performance','balanced','ultra','cinematic'].includes(quality))args.push('--quality',quality);
  if(query.has("dusk"))args.push("--dusk");
  await engine.startGame({args:args.length?["--",...args]:[],onProgress(n,total){if(total){bar.value=n/total;msg.textContent=n>=total?'Preparing the island…':'Loading the first island · '+Math.floor(n/total*100)+'%'}}});
  window.fetch=nativeFetch;

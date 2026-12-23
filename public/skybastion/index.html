@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sky Bastion · A factory above the clouds</title>
-<meta name="description" content="Start with one tree. Carve a floating island into a working factory, forge steel and send cargo across the sky. Watch the gameplay trailer and play Sky Bastion in your browser.">
+<meta name="description" content="Build a wind-powered factory from one tree on a floating island. Grow new ground, craft tools and automate copper production. Play Sky Bastion in your browser.">
 <meta name="theme-color" content="#091627">
 <meta property="og:title" content="Sky Bastion">
-<meta property="og:description" content="One tree. A whole sky to build in. Watch the trailer and play the browser demo.">
+<meta property="og:description" content="A single tree. A factory above the clouds. Play Sky Bastion in your browser.">
 <meta property="og:image" content="https://www.brht.ai/skybastion/share.jpg">
 <meta property="og:url" content="https://www.brht.ai/skybastion">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/skybastion/play/sun.png">
-<link rel="stylesheet" href="/skybastion/sky.css">
-<script defer src="/skybastion/sky.js"></script>
+<link rel="stylesheet" href="/skybastion/sky.css?v=18">
+<script defer src="/skybastion/sky.js?v=18"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -22,40 +22,41 @@
 <symbol id="mark" viewBox="0 0 56 56"><g fill="currentColor"><path d="m28 54-5-21 5 2 5-2Zm-8-9L9 28l10 4Zm16 0 1-13 10-4ZM5 23l13-4 10 4 10-4 13 4-23 9Z"/><path d="M28 0q1 13 12 14-11 2-12 8-1-6-12-8Q27 13 28 0Z"/><path d="m11 8 2 4 4 1-4 1-2 4-1-4-4-1 4-1zm34-4 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g></symbol>
 </defs></svg>
 <header><a class="brand" href="#home"><svg><use href="#mark"/></svg>Sky Bastion</a>
-<nav><a href="#world">The game</a><button data-film>Trailer</button><a href="#play-now">How to play</a></nav>
-<a class="btn gold small" href="#play-now"><svg><use href="#pad"/></svg>Play demo</a></header>
+<nav><a href="#world">The game</a><button data-film>Trailer</button><a href="#play-now">Controls</a></nav>
+<a class="btn gold small" href="#play-now"><svg><use href="#pad"/></svg>Play now</a></header>
 <main>
 <section class="hero" id="home">
-<div class="scene"><img src="/skybastion/hero.webp" alt="An orange-leaved tree overlooks a working brass foundry on a floating island." fetchpriority="high"></div>
+<div class="scene"><img src="/skybastion/hero.webp" alt="A hooded builder stands above the clouds beside a windmill and a lantern tree." fetchpriority="high"></div>
 <div class="copy"><div class="eyebrow"><i></i>Sky island automation</div>
 <h1>Sky<br><span>Bastion</span></h1>
-<p>One tree. A handful of dirt. Build a factory that stretches from island to island.</p>
-<div class="actions"><button class="btn gold" data-film><svg><use href="#play"/></svg>Watch trailer <span>0:35</span></button>
-<a class="btn outline" href="#play-now"><svg><use href="#pad"/></svg>Play demo</a></div></div>
-<a class="scroll" href="#world"><b>↓</b> Explore the islands</a>
+<p>Start with empty hands and a single tree. Build a factory above the clouds.</p>
+<div class="actions"><button class="btn gold" data-film><svg><use href="#play"/></svg>Watch trailer <span>0:32</span></button>
+<a class="btn outline" href="#play-now"><svg><use href="#pad"/></svg>Play now</a></div></div>
+<a class="scroll" href="#world"><b>↓</b> Explore the game</a>
 </section>
 <section class="chapter" id="world">
-<div class="eyebrow"><i></i>The game</div><h2>From a sapling to a skyline.</h2>
+<div class="eyebrow"><i></i>The game</div><h2>How much can one tree make?</h2>
 <div class="spread">
 <div class="stages">
-<button aria-expanded="true" data-shot="start"><span>01</span><strong>Make land</strong><b>+</b><small>Harvest the rowan, keep a sapling and turn leaves into fresh dirt. Lay boards over the void to give your next tree a place to grow.</small></button>
-<button aria-expanded="false" data-shot="power"><span>02</span><strong>Harness the wind</strong><b>+</b><small>Leave a clear edge for a windmill. Link its shaft to your saw and lay conveyor belts to carry the boards away. Build too close and you’ll block the wind.</small></button>
-<button aria-expanded="false" data-shot="ridge"><span>03</span><strong>Cross the clouds</strong><b>+</b><small>Weave silk on Wind Ridge and smelt ore in Deep Quarry. Pair skyports to bring sails and steel home while you work on the next island.</small></button>
-<button aria-expanded="false" data-shot="heat"><span>04</span><strong>Forge a bearing</strong><b>+</b><small>Wash gravel for iron and burn logs into charcoal. Pour your first blank while it’s hot, then turn it on the lathe. Fit that bearing to automate every pour that follows.</small></button>
+<button aria-expanded="true" data-shot="start"><span>01</span><strong>Grow the island</strong><b>+</b><small>Punch down your only tree. Save the sapling. Compost the leaves into dirt, then lay a floor of planks across the void to make room for a forest.</small></button>
+<button aria-expanded="false" data-shot="heat"><span>02</span><strong>Find copper in dirt</strong><b>+</b><small>Sift dirt for pebbles, press them into stone and crush it back down to gravel. Sift again. Those flecks of copper are the start of your first ingot.</small></button>
+<button aria-expanded="false" data-shot="power"><span>03</span><strong>Catch the wind</strong><b>+</b><small>Raise a windmill and run a shaft through your workshop. Hook up a press and watch it take over the work you’ve been doing by hand.</small></button>
+<button aria-expanded="false" data-shot="gears"><span>04</span><strong>Close the loop</strong><b>+</b><small>Set a forester to replant each harvest. Link chests, sieves and kilns until the next copper ingot arrives without you lifting a finger.</small></button>
 </div>
 <figure><img id="view" src="/skybastion/start.webp" alt="The starting island" loading="lazy"><figcaption>01 &nbsp; / &nbsp; The starting island</figcaption></figure>
 </div>
 </section>
+<section class="night"><img src="/skybastion/moon.webp" loading="lazy" alt="The workshop under a rising moon"><div><div class="eyebrow"><i></i>Life above the clouds</div><h2>Take the night shift.</h2><p>Rain sweeps in. Snow settles on the machines. As the seasons turn, listen for the steady rhythm of your workshop under the stars.</p><button class="btn outline" data-film><svg><use href="#play"/></svg>Watch trailer</button></div></section>
 <section class="demo" id="play-now">
 <div class="eyebrow"><i></i>Playable in your browser<i></i></div><h2>Where will you start?</h2>
 <p>Use a desktop keyboard and mouse. No account required.</p>
 <div class="modes">
-<article><img loading="lazy" src="/skybastion/ranger.webp" alt=""><div><span class="tag">Campaign</span><h3>One tree</h3><p>Start small and build your own island. Your progress stays in this browser.</p><a class="btn gold" href="/skybastion/play/index.html"><svg><use href="#pad"/></svg>Play campaign</a></div></article>
-<article><img loading="lazy" src="/skybastion/heat.webp" alt=""><div><span class="tag">Quick demo</span><h3>First Heat</h3><p>Step into a running foundry. Press F when the crucible glows. This demo resets on reload.</p><a class="btn gold" href="/skybastion/play/index.html?industry"><svg><use href="#pad"/></svg>Try the foundry</a></div></article>
+<article><img loading="lazy" src="/skybastion/ranger.webp" alt=""><div><span class="tag">Your island</span><h3>One tree</h3><p>Start from scratch or return to your island. Progress saves in this browser.</p><a class="btn gold" href="/skybastion/play/index.html"><svg><use href="#pad"/></svg>Play now</a></div></article>
+<article><img loading="lazy" src="/skybastion/workshop.webp" alt=""><div><span class="tag">Free play</span><h3>Clockwork</h3><p>Walk through a working copper line. Take it apart and try your own design. Resets on reload.</p><a class="btn gold" href="/skybastion/play/index.html?clockwork"><svg><use href="#pad"/></svg>Enter workshop</a></div></article>
 </div>
-<div class="keys"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>F</kbd> Interact</span><span><kbd>C</kbd> Factory</span><span><kbd>H</kbd> Guide</span></div>
+<div class="keys"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>Hold left</kbd> Harvest</span><span><kbd>Right click</kbd> Place / use</span><span><kbd>E</kbd> Inventory &amp; crafting</span><span><kbd>F</kbd> Work at station</span><span><kbd>Z / C</kbd> Orbit</span></div>
 <p class="save">Already playing on ChatGPT Sites? <a href="https://sky-bastion.samwillsonbiz.chatgpt.site/">Continue your original save ↗</a></p>
 </section></main>
 <footer><a class="brand" href="#home"><svg><use href="#mark"/></svg>Sky Bastion</a><a href="https://www.brht.ai/">BRHT.AI ↗</a></footer>
-<dialog aria-label="Sky Bastion gameplay trailer"><button id="close" aria-label="Close trailer">×</button><video controls playsinline preload="none" poster="/skybastion/hero.webp" src="/skybastion/trailer.mp4" aria-label="Sky Bastion gameplay, with instrumental music and game sounds"><track kind="captions" src="/skybastion/trailer.vtt" srclang="en" label="English"></video></dialog>
+<dialog aria-label="Sky Bastion gameplay trailer"><button id="close" aria-label="Close trailer">×</button><video controls playsinline preload="none" poster="/skybastion/hero.webp" src="/skybastion/trailer.mp4?v=18" aria-label="Sky Bastion gameplay, with instrumental music and game sounds"><track kind="captions" src="/skybastion/trailer.vtt?v=18" srclang="en" label="English"></video></dialog>
 </body></html>
