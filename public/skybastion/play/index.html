@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sky Bastion · 0.30.2</title>
+<title>Sky Bastion · 0.30.3</title>
 <meta name="description" content="Start with one tree and build a wind-powered copper factory in the clouds.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="sun.png">
@@ -62,12 +62,12 @@ async function run(){
  window.fetch=async (url,...args)=>{
    if(url==='godot.pck'){
      const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
-       const part=await nativeFetch(file+'?v=0.30.2');
+       const part=await nativeFetch(file+'?v=0.30.3');
        if(!part.ok)throw Error('Game data could not load. Please retry.');
        return part.blob();
      }));
      const pack=new Blob(pieces);
-     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'34340188'}});
+     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'34346972'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
@@ -75,7 +75,7 @@ async function run(){
    return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'39514754'}})
  };
  const engine=new Engine({executable:'godot',canvas,canvasResizePolicy:0,focusCanvas:true,
-   fileSizes:{'godot.wasm':39514754,'godot.pck':34340188},
+   fileSizes:{'godot.wasm':39514754,'godot.pck':34346972},
    onPrint(line){console.log(line);if(line.includes('Sky Bastion ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))},
    onPrintError:console.error,onExit:()=>fail('The game has closed. Reload to return to your island.')});
  const query = new URLSearchParams(location.search);
