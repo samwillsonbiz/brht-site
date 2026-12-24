@@ -1,0 +1,18 @@
+Godot Stylized Grass Asset License
+Copyright (c) 2026 Anfly
+
+You may use and modify this pack in personal and commercial games.
+You may publish, distribute and sell those games with the pack included.
+
+You may not redistribute or resell this pack or its components as standalone
+assets, whether unchanged or modified. This includes free downloads and
+bundles of reusable assets.
+
+Anfly retains ownership of the original work. This license covers Anfly's
+code and assets, including the installed copy of the GSG painter.
+
+Third-party material keeps its own terms.
+
+Kenney's card textures are CC0 1.0. See textures/cards/CREDITS.txt.
+imgui-godot by Patrick Dawson and contributors and Dear ImGui by Omar Cornut
+are provided under the MIT licenses in addons/imgui-godot/LICENSE.txt.
