@@ -106,3 +106,6 @@ h1 small,h1 span{display:flex;align-items:center;justify-content:center;color:va
 h1 small{letter-spacing:.27em;padding-left:.27em;gap:.75em}
 h1 small:before,h1 small:after{content:"";height:2px;width:1.95em;background:currentColor}
 @media(max-width:760px){h1{font-size:clamp(46px,17vw,88px)}}
+#islands{max-width:36rem;margin:32px auto 0;font-size:1rem}
+#import-islands{color:var(--gold);padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#import-status{font-size:1rem;color:var(--ivory)}
