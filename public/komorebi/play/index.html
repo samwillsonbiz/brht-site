@@ -96,12 +96,12 @@ async function run(){
  window.fetch=async (url,...args)=>{
    if(url==='godot.pck'){
      const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
-       const part=await nativeFetch(file+'?v=0.35.1');
+       const part=await nativeFetch(file+'?v=0.35.1-gaze');
        if(!part.ok)throw Error('Game data could not load. Please retry.');
        return part.blob();
      }));
      const pack=new Blob(pieces);
-     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'43872424'}});
+     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'43872840'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
@@ -109,7 +109,7 @@ async function run(){
    return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'39514754'}})
  };
  const engine=new Engine({executable:'godot',canvas,canvasResizePolicy:0,focusCanvas:true,
-   fileSizes:{'godot.wasm':39514754,'godot.pck':43872424},
+   fileSizes:{'godot.wasm':39514754,'godot.pck':43872840},
    onPrint(line){console.log(line);if(line.includes('Komorebi ready')){report(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))}},
    onPrintError:console.error,onExit:()=>fail('The game has closed. Reload to return to your island.')});
  const query = new URLSearchParams(location.search);
