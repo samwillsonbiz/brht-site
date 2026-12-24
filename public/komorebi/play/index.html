@@ -3,24 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Komorebi · 0.35.0</title>
+<title>Komorebi · 0.35.1</title>
 <meta name="description" content="Start with one tree and build a wind-powered copper factory in the clouds.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="sun.png">
+<link rel="preload" href="moonlit.png" as="image" fetchpriority="high">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1724;color:#fff5d8;font:1rem system-ui;overflow:hidden}
 main,#loading{position:fixed;inset:0;display:grid;place-items:center}
 canvas{width:min(100vw,200dvh);height:auto;aspect-ratio:2;display:block;outline:none;touch-action:none}
-#loading{background:radial-gradient(ellipse at 50% 48%,#0d2135e6,#1020388c 48%,#09253830),linear-gradient(#153e78,#68bcdb);text-shadow:0 2px 7px #10152e;text-align:center;padding:1rem}
-#loading[hidden]{display:none}h1{font: bold clamp(2.3rem,6vw,5.5rem) Georgia,serif;letter-spacing:.01em;margin:.2em 0;color:#ffdc89}
-img{width:min(15vh,130px);filter:drop-shadow(0 0 26px #ffcc6570)}progress{border:1px solid #edc573;background:#111b32;border-radius:6px;overflow:hidden}progress::-webkit-progress-bar{background:#111b32}progress::-webkit-progress-value{background:linear-gradient(90deg,#d48837,#ffe09b)}progress{display:block;margin:1.4rem auto;width:min(72vw,350px);height:10px;accent-color:#ffc15c}
+#loading{background:#031744;text-align:center;overflow:hidden;isolation:isolate;--art:max(100vw,min(137vw,133.33dvh));--track:min(68vw,66dvh);--gold:#ffcd60}
+#loading[hidden],#loading [hidden]{display:none}
+#loading:before,#loading:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:var(--art);height:100%;z-index:-1;background:url(moonlit.png) center top/100% 100% no-repeat}
+#loading:before{width:min(var(--art),204dvh);background-size:100% auto;mask-image:linear-gradient(black min(56dvh,42vw),transparent min(68dvh,61vw))}
+#loading:after{mask-image:linear-gradient(transparent 53%,black 68%);-webkit-mask-image:linear-gradient(transparent 53%,black 68%)}
+#meter{position:absolute;top:85.73%;left:50%;width:var(--track);transform:translate(-50%,-50%);height:clamp(3px,.58dvh,7px);background:#77664e;border-radius:2em}
+#loading .veil{position:absolute;top:80.9%;left:50%;transform:translateX(-50%);width:calc(var(--art)*.7);height:14%;background:linear-gradient(#052458,#021840 45%,#042056);mask-image:radial-gradient(ellipse 50% 70% at 50% 42%,black 82%,transparent 100%),linear-gradient(transparent 7%,#000 17% 68%,transparent 84%);mask-composite:intersect}
+#meter:before,#meter:after{content:"";position:absolute;top:50%;width:clamp(6px,1.1dvh,14px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff1a2,#ffc345 55%,#cb802e)}
+#meter:before{left:-2.6%}#meter:after{left:102.6%}
+#fill{display:block;position:relative;height:100%;width:0;background:linear-gradient(#ffbb36,#fff6ae 55%,#ffb426);box-shadow:0 0 7px #ef9517;border-radius:inherit;transition:width .25s ease-out}
+#fill:after{content:"";position:absolute;left:100%;top:50%;width:clamp(26px,4.75dvh,66px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(white 6%,#ffe479 23%,#ffa415 67%);clip-path:polygon(50% 0,55% 37%,75% 25%,63% 45%,100% 50%,63% 55%,75% 75%,55% 63%,50% 100%,45% 63%,25% 75%,37% 55%,0 50%,37% 45%,25% 25%,45% 37%)}
+#fill:before{content:"";position:absolute;left:100%;top:50%;width:10dvh;height:7dvh;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff2b6 2%,#ffa323a6 14%,#ec741931 42%,transparent 70%);animation:glow 1.7s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.67;scale:.94}}
+@media(prefers-reduced-motion:reduce){#fill{transition:none}#fill:before{animation:none}}
+#loading .caption{position:absolute;top:90.25%;transform:translateY(-50%);font:bold clamp(14px,min(4.4vw,3.25dvh),42px) Georgia,serif;letter-spacing:.035em;text-shadow:0 2px 5px #00092b}
+@media(max-aspect-ratio:1/1){
+ #loading{background:#031744 url(moonlit.png) center 38%/auto 280% no-repeat}
+ #loading:before{mask-image:linear-gradient(black 39vw,transparent 54vw)}
+ #loading:after{mask-image:linear-gradient(transparent 40%,black 58%)}
+}
+@media(min-aspect-ratio:204/100){
+ #loading:before{mask-image:linear-gradient(90deg,transparent,black 12% 88%,transparent),linear-gradient(black 55%,transparent 68%);mask-composite:intersect}
+}
+progress{position:absolute;opacity:0;width:1px;height:1px}
+#msg:empty{display:none}
+#msg,button{position:relative;z-index:2}
+#loading.failed .veil{width:100%;height:40%;top:70%;mask:none}
+#loading.failed .caption,#loading.failed #meter{display:none}
+#loading.failed .problem{position:absolute;bottom:5%;padding:0 5vw}
 button{background:#fff0c3;color:#19263a;padding:.6rem 1rem;border:0;border-radius:.5rem;font:inherit;cursor:pointer}
 </style>
 </head>
 <body><audio id="score" loop preload="metadata" src="drift.mp3"></audio><main>
 <canvas id="canvas" width="1774" height="887" tabindex="0" aria-label="Komorebi. Arrow keys select, Enter confirms and Escape goes back. Move with WASD. Space jumps. Hold left to mine, right click to place. E opens your backpack. R turns an output."></canvas>
-<section id="loading" aria-live="polite"><div><img src="sun.png" alt=""><h1>Komorebi</h1><div>The Gentle Machine</div>
-<progress max="1"></progress><p id="msg">Loading the first island…</p><button hidden>Try again</button></div></section>
+<section id="loading" aria-label="Komorebi · The Gentle Machine">
+<div class="veil"></div><div id="meter" aria-hidden="true"><i id="fill"></i></div>
+<span class="caption" aria-hidden="true">Preparing the island…</span>
+<progress max="1" value="0" aria-label="Preparing the island"></progress>
+<div class="problem"><p id="msg" role="alert"></p><button hidden>Try again</button></div></section>
 </main>
 <script src="godot.js"></script>
 <script>
@@ -36,7 +66,11 @@ let resizing;
 new ResizeObserver(()=>{clearTimeout(resizing);resizing=setTimeout(sizeCanvas,180)}).observe(canvas);
 window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(sizeCanvas,180)});
 retry.onclick=()=>location.reload();
-function fail(err){console.error(err); loading.hidden=false;bar.hidden=true;msg.textContent=String(err);retry.hidden=false}
+function report(value){
+ bar.value=Math.max(bar.value,Math.min(1,value));
+ document.querySelector('#fill').style.width=bar.value*100+'%';
+}
+function fail(err){console.error(err); loading.hidden=false;loading.classList.add('failed');bar.hidden=true;msg.textContent=String(err);retry.hidden=false}
 // A trusted gesture unlocks the browser audio device. Resume from the same
 // position on focus, without accumulating music players across saves.
 const score=document.querySelector("#score");
@@ -62,12 +96,12 @@ async function run(){
  window.fetch=async (url,...args)=>{
    if(url==='godot.pck'){
      const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
-       const part=await nativeFetch(file+'?v=0.35.0');
+       const part=await nativeFetch(file+'?v=0.35.1');
        if(!part.ok)throw Error('Game data could not load. Please retry.');
        return part.blob();
      }));
      const pack=new Blob(pieces);
-     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'42791984'}});
+     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'43872424'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
@@ -75,15 +109,15 @@ async function run(){
    return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'39514754'}})
  };
  const engine=new Engine({executable:'godot',canvas,canvasResizePolicy:0,focusCanvas:true,
-   fileSizes:{'godot.wasm':39514754,'godot.pck':42791984},
-   onPrint(line){console.log(line);if(line.includes('Komorebi ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))},
+   fileSizes:{'godot.wasm':39514754,'godot.pck':43872424},
+   onPrint(line){console.log(line);if(line.includes('Komorebi ready')){report(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))}},
    onPrintError:console.error,onExit:()=>fail('The game has closed. Reload to return to your island.')});
  const query = new URLSearchParams(location.search);
  const args=query.has("clockwork")?["--first-tree","--fresh","--clockwork"]:query.has("fresh")?["--first-tree","--fresh"]:query.has("grove")?["--grove"]:query.has("industry")?["--industry"]:query.has("routes")?["--routes"]:query.has("power")?["--power"]:query.has("expansion")?["--expansion"]:query.has("plans")?["--plans"]:query.has("water")?["--water"]:query.has("freight")?["--freight"]:query.has("frontier")?["--frontier"]:query.has("orchard")?["--orchard"]:query.has("rigs")?["--rigs"]:query.has("hero")?["--hero"]:query.has("classic")?["--classic"]:query.has("playground")?["--playground"]:query.has("quarry")?["--quarry"]:query.has("workshop")?["--workshop"]:["--first-tree"];
  const quality=query.get("quality");
  if(['auto','performance','balanced','ultra','cinematic'].includes(quality))args.push('--quality',quality);
  if(query.has("dusk"))args.push("--dusk");
- await engine.startGame({args:args.length?["--",...args]:[],onProgress(n,total){if(total){bar.value=n/total;msg.textContent=n>=total?'Preparing the island…':'Loading the first island · '+Math.floor(n/total*100)+'%'}}});
+ await engine.startGame({args:args.length?["--",...args]:[],onProgress(n,total){if(total)report(.95*n/total)}});
  window.fetch=nativeFetch;
 }
 run().catch(fail);
