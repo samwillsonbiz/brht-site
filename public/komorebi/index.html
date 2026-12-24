@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Komorebi · The Gentle Machine</title>
+<meta name="description" content="One tree, empty pockets and a little island above the clouds. Watch the seasons turn and build a home in the sky. Play Komorebi in your browser.">
+<meta name="theme-color" content="#091627">
+<meta property="og:title" content="Komorebi">
+<meta property="og:description" content="A single tree. The Gentle Machine. Play Komorebi in your browser.">
+<meta property="og:image" content="https://www.brht.ai/komorebi/share.jpg">
+<meta property="og:url" content="https://www.brht.ai/komorebi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/komorebi/play/sun.png">
+<link rel="stylesheet" href="/komorebi/sky.css?v=20">
+<script defer src="/komorebi/sky.js?v=20"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M8 6h8Q20 6 21 12l1 5q0 4-4 1l-2-2H8l-2 2q-4 3-4-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></g></symbol>
+<symbol id="mark" viewBox="0 0 56 56"><g fill="currentColor"><path d="m28 54-5-21 5 2 5-2Zm-8-9L9 28l10 4Zm16 0 1-13 10-4ZM5 23l13-4 10 4 10-4 13 4-23 9Z"/><path d="M28 0q1 13 12 14-11 2-12 8-1-6-12-8Q27 13 28 0Z"/><path d="m11 8 2 4 4 1-4 1-2 4-1-4-4-1 4-1zm34-4 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g></symbol>
+</defs></svg>
+<header><a class="brand" href="#home"><svg><use href="#mark"/></svg>Komorebi</a>
+<nav><a href="#world">The sky</a><button data-film>Trailer</button><a href="#play-now">Controls</a></nav>
+<a class="btn gold small" href="#play-now"><svg><use href="#pad"/></svg>Play now</a></header>
+<main>
+<section class="hero" id="home">
+<div class="scene"><img src="/komorebi/hero.webp" alt="A traveller sits beneath a lantern on the edge of a floating island, looking out over silver clouds." fetchpriority="high"></div>
+<div class="copy">
+<h1><small lang="ja">木漏れ日</small>Komorebi<span>The Gentle Machine</span></h1>
+<p>One tree. Empty pockets. A little patch of earth above the clouds.</p>
+<div class="actions"><button class="btn gold" data-film><svg><use href="#play"/></svg>Watch trailer <span>0:39</span></button>
+<a class="btn outline" href="#play-now"><svg><use href="#pad"/></svg>Play now</a></div></div>
+<a class="scroll" href="#world"><b>↓</b> Watch the sky</a>
+</section>
+<section class="chapter" id="world">
+<div class="eyebrow"><i></i>In game</div>
+<h2>Stay until moonrise.</h2>
+<div class="skyshots">
+<div class="times" role="group" aria-label="Choose a scene">
+<button data-shot="rise" aria-pressed="true">Sunrise</button>
+<button data-shot="rain" aria-pressed="false">Thunderstorm</button>
+<button data-shot="snow" aria-pressed="false">First snow</button>
+<button data-shot="blue" aria-pressed="false">Moonrise</button>
+</div>
+<video id="view" playsinline muted controls preload="none" aria-label="Sunrise" poster="/komorebi/rise.webp" src="/komorebi/rise.mp4"></video>
+</div>
+</section>
+<section class="night"><img src="/komorebi/ranger.webp" loading="lazy" alt="A traveller beneath the lantern tree"><div><div class="eyebrow"><i></i>On the island</div><h2>Save a sapling.</h2><p>Your first tree gives you wood for tools and a sapling to plant. Turn leaves into soil. Lay planks over open sky. By the time the snow comes, you might have a forest.</p></div></section>
+<section class="demo" id="play-now">
+<div class="eyebrow"><i></i>Playable in your browser<i></i></div><h2>Play Komorebi</h2>
+<p>Use a desktop keyboard and mouse. No account required.</p>
+<div class="modes">
+<article><img loading="lazy" src="/komorebi/blue.webp" alt=""><div><span class="tag">Your island</span><h3>One tree</h3><p>Start from scratch or return to your island. Progress saves in this browser.</p><a class="btn gold" href="/komorebi/play/index.html"><svg><use href="#pad"/></svg>Play now</a></div></article>
+<article><img loading="lazy" src="/komorebi/workshop.webp" alt=""><div><span class="tag">Free play</span><h3>Clockwork</h3><p>Visit a working windmill and tinker with the workshop. Resets on reload.</p><a class="btn gold" href="/komorebi/play/index.html?clockwork"><svg><use href="#pad"/></svg>Enter workshop</a></div></article>
+</div>
+<div class="keys"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>Hold left</kbd> Harvest</span><span><kbd>Right click</kbd> Place / use</span><span><kbd>E</kbd> Inventory &amp; crafting</span><span><kbd>F</kbd> Work at station</span><span><kbd>Z / C</kbd> Orbit</span></div>
+<p class="save">Prefer ChatGPT Sites? <a href="https://komorebi.samwillsonbiz.chatgpt.site/">Play there with separate saves ↗</a></p>
+</section></main>
+<footer><a class="brand" href="#home"><svg><use href="#mark"/></svg>Komorebi</a><a href="https://www.brht.ai/">BRHT.AI ↗</a></footer>
+<dialog aria-label="Komorebi gameplay trailer"><button id="close" aria-label="Close trailer">×</button><video controls playsinline preload="none" poster="/komorebi/hero.webp" src="/komorebi/trailer.mp4?v=20" aria-label="Komorebi cinematic trailer with gameplay and music"><track kind="captions" src="/komorebi/trailer.vtt?v=20" srclang="en" label="English"></video></dialog>
+</body></html>

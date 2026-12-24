@@ -14,7 +14,7 @@ const stages = document.querySelectorAll('[data-shot]');
 const view = document.querySelector('#view');
 for (const stage of stages) {
   stage.onclick = () => {
-    const src = '/skybastion/' + stage.dataset.shot
+    const src = '/komorebi/' + stage.dataset.shot
     for (const s of stages) s.setAttribute('aria-pressed', String(s === stage))
     view.pause()
     view.poster = src + '.webp'
