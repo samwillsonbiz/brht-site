@@ -98,10 +98,17 @@ async function run(){
      const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
        const part=await nativeFetch(file+'?v=0.41.0-wanderer');
        if(!part.ok)throw Error('Game data could not load. Please retry.');
-       return part.blob();
+       // Keep the split download in memory. Chrome can cancel a response
+       // when a large temporary Blob cannot be written to the profile.
+       return new Uint8Array(await part.arrayBuffer());
      }));
-     const pack=new Blob(pieces);
-     return new Response(pack.stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'46474396'}});
+     const pack=new ReadableStream({
+       start(controller){
+         for(const part of pieces)controller.enqueue(part);
+         controller.close();
+       }
+     });
+     return new Response(pack.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'46474396'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
