@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Komorebi · 0.42.0</title>
+<title>Komorebi · 0.43.0</title>
 <meta name="description" content="Start with one tree and build a wind-powered copper factory in the clouds.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="sun.png">
@@ -96,7 +96,7 @@ async function run(){
  window.fetch=async (url,...args)=>{
    if(url==='godot.pck'){
      const pieces=await Promise.all(['foundry.bin','clockwork.bin'].map(async file=>{
-       const part=await nativeFetch(file+'?v=0.42.0-home');
+       const part=await nativeFetch(file+'?v=0.43.0-zones');
        if(!part.ok)throw Error('Game data could not load. Please retry.');
        // Keep the split download in memory. Chrome can cancel a response
        // when a large temporary Blob cannot be written to the profile.
@@ -108,7 +108,7 @@ async function run(){
          controller.close();
        }
      });
-     return new Response(pack.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'46569352'}});
+     return new Response(pack.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/octet-stream','Content-Length':'46628396'}});
    }
    if(url!=='godot.wasm')return nativeFetch(url,...args);
    const response=await nativeFetch('engine.bin');
@@ -116,11 +116,14 @@ async function run(){
    return new Response(response.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm','Content-Length':'39514754'}})
  };
  const engine=new Engine({executable:'godot',canvas,canvasResizePolicy:0,focusCanvas:true,
-   fileSizes:{'godot.wasm':39514754,'godot.pck':46569352},
+   fileSizes:{'godot.wasm':39514754,'godot.pck':46628396},
    onPrint(line){console.log(line);if(line.includes('Komorebi ready')){report(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.hidden=true;canvas.focus()}))}},
    onPrintError:console.error,onExit:()=>fail('The game has closed. Reload to return to your island.')});
  const query = new URLSearchParams(location.search);
- const args=query.has("shelter")?["--first-tree","--fresh","--shelter"]:query.has("projects")?["--first-tree","--fresh","--projects"]:query.has("wanderer")?["--first-tree","--fresh","--stocked","--hillside","--resting","--paths"]:query.has("stocked")?["--first-tree","--fresh","--stocked"]:query.has("clockwork")?["--first-tree","--fresh","--clockwork"]:query.has("fresh")?["--first-tree","--fresh"]:query.has("grove")?["--grove"]:query.has("industry")?["--industry"]:query.has("routes")?["--routes"]:query.has("power")?["--power"]:query.has("expansion")?["--expansion"]:query.has("plans")?["--plans"]:query.has("water")?["--water"]:query.has("freight")?["--freight"]:query.has("frontier")?["--frontier"]:query.has("orchard")?["--orchard"]:query.has("rigs")?["--rigs"]:query.has("hero")?["--hero"]:query.has("classic")?["--classic"]:query.has("playground")?["--playground"]:query.has("quarry")?["--quarry"]:query.has("workshop")?["--workshop"]:["--first-tree"];
+ const args=query.has("pf13")?["--first-tree","--fresh","--creative","--clear-view"]:
+   query.has("creative")?["--first-tree","--fresh","--creative"]:
+   query.has("clear-view")?["--first-tree","--fresh","--clear-view"]:
+   query.has("shelter")?["--first-tree","--fresh","--shelter"]:query.has("projects")?["--first-tree","--fresh","--projects"]:query.has("wanderer")?["--first-tree","--fresh","--stocked","--hillside","--resting","--paths"]:query.has("stocked")?["--first-tree","--fresh","--stocked"]:query.has("clockwork")?["--first-tree","--fresh","--clockwork"]:query.has("fresh")?["--first-tree","--fresh"]:query.has("grove")?["--grove"]:query.has("industry")?["--industry"]:query.has("routes")?["--routes"]:query.has("power")?["--power"]:query.has("expansion")?["--expansion"]:query.has("plans")?["--plans"]:query.has("water")?["--water"]:query.has("freight")?["--freight"]:query.has("frontier")?["--frontier"]:query.has("orchard")?["--orchard"]:query.has("rigs")?["--rigs"]:query.has("hero")?["--hero"]:query.has("classic")?["--classic"]:query.has("playground")?["--playground"]:query.has("quarry")?["--quarry"]:query.has("workshop")?["--workshop"]:["--first-tree"];
  const quality=query.get("quality");
  if(['auto','performance','balanced','ultra','cinematic'].includes(quality))args.push('--quality',quality);
  if(query.has("dusk"))args.push("--dusk");
